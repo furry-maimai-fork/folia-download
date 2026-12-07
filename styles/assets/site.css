@@ -956,6 +956,12 @@ body.nav-open .mobile-nav { transform: none; opacity: 1; pointer-events: auto; }
   .console-release b, .console-release p, .console-release a { font-size: 12px; }
   .style-card figcaption span, .filter span, .ar-version i, .g-id { font-size: 11px; }
   .footer-bottom, .cta-note, .online-action small, .group-toast { font-size: 11px; }
+
+  /* Named action links need to read as actions, not as metadata. */
+  .feature-wide a, .aside-link, .quiet-link { font-size: 15px !important; font-weight: 500; }
+  .feature-wide a svg, .aside-link svg, .quiet-link svg { width: 15px; height: 15px; }
+  .mod-footer a { font-size: 14px !important; }
+  .console-foot a, .archive-bar > a, .style-row-head a { font-size: 13.5px !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
