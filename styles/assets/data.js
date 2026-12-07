@@ -1,0 +1,110 @@
+/* Shared download data for the Folia download concept pages. */
+window.FOLIA = (() => {
+  const MAIN_BASE = 'https://github.com/chthollyphile/folia-major/releases/download';
+  const LITE_BASE = 'https://github.com/furry-maimai-fork/folia-lite/releases/download';
+  const MAIN_REPO = 'https://github.com/chthollyphile/folia-major';
+  const LITE_REPO = 'https://github.com/furry-maimai-fork/folia-lite';
+  const MARKET = 'https://folium-compound.cielaniska.top';
+
+  const mainVersions = [
+    {
+      v: '0.8.2', date: '2026.11.25', latest: true, size: '255.4 MB',
+      note: 'NEBBIA 星云着色器、播放页改版、AI 主题识别提速。',
+    },
+    { v: '0.8.1', date: '2026.11.15', size: '254.8 MB', note: '修复 macOS 自动更新，优化逐字歌词时钟。' },
+    { v: '0.8.0', date: '2026.11.02', size: '252.1 MB', note: 'Folium 1.3 模组系统、系统媒体桥、外部音源。' },
+    { v: '0.7.29', date: '2026.10.21', size: '248.6 MB', note: 'Navidrome 同步、新增 12 套歌词动画。' },
+  ];
+  const liteVersions = [
+    {
+      v: '1.2.2', date: '2026.12.06', latest: true, size: '12.5 MB',
+      note: '全量模式、Android 10 黑条修复、合入社区 PR。',
+    },
+    { v: '1.2.1', date: '2026.12.03', size: '12.5 MB', note: '汽水音乐元数据修正，歌词匹配重新排序。' },
+    { v: '1.2.0', date: '2026.12.03', size: '12.5 MB', note: '悬浮窗与妙控窗，系统音频频谱。' },
+    { v: '1.1.5', date: '2026.12.02', size: '12.4 MB', note: '模组市场更新，全局帧率限制。' },
+  ];
+
+  const fileFor = (channel, platform, v) => {
+    if (channel === 'lite') {
+      return `${LITE_BASE}/v${v}/Folia-Lite-${v}.apk`;
+    }
+    const map = {
+      windows: `${MAIN_BASE}/v${v}/Folia-Setup-${v}.exe`,
+      macos: `${MAIN_BASE}/v${v}/Folia-${v}-arm64.dmg`,
+      macosIntel: `${MAIN_BASE}/v${v}/Folia-${v}-x64.dmg`,
+      linux: `${MAIN_BASE}/v${v}/folia-major-${v}-linux-amd64.deb`,
+      linuxRpm: `${MAIN_BASE}/v${v}/folia-major-${v}-linux-x86_64.rpm`,
+      linuxTar: `${MAIN_BASE}/v${v}/folia-major-${v}-linux-x64.tar.gz`,
+    };
+    return map[platform] || map.windows;
+  };
+
+  const platformMeta = {
+    windows: { label: 'Windows', detail: 'Windows 10 / 11 · x64', file: '安装包 .exe', icon: 'windows' },
+    macos: { label: 'macOS', detail: 'Apple Silicon · arm64', file: '磁盘映像 .dmg', icon: 'apple' },
+    linux: { label: 'Linux', detail: 'Debian / Ubuntu · amd64', file: '软件包 .deb', icon: 'linux' },
+    android: { label: 'Android', detail: 'Android 9 及以上', file: '安装包 .apk', icon: 'android' },
+  };
+
+  const mods = [
+    {
+      id: 'room', name: '房间', en: 'ROOM', version: '1.0.0', author: 'furry-maimai-fork',
+      category: '歌词动画', size: '113 KB', accent: '#7fe3c4', preview: 'assets/mods/room.jpg',
+      desc: '薄荷色的无尽房间，镜头跟着歌词向深处走。',
+      url: `${MARKET}/downloads/room-1.0.0.zip`,
+    },
+    {
+      id: 'wenflash', name: '文闪', en: 'WENFLASH', version: '1.1.0', author: 'furry-maimai-fork',
+      category: '歌词动画', size: '75 KB', accent: '#ffb26b', preview: 'assets/mods/wenflash.jpg',
+      desc: '横向接字、竖向换列，像一页不停闪烁的活字。',
+      url: `${MARKET}/downloads/wenflash-1.1.0.zip`,
+    },
+    {
+      id: 'particles3d', name: '粒子', en: 'PARTICLES', version: '2.1.0', author: 'furry-maimai-fork',
+      category: '背景', size: '842 KB', accent: '#8bb8ff', preview: 'assets/mods/particles3d.jpg',
+      desc: '随低频浮动的三维粒子场，可以单独当壁纸。',
+      url: `${MARKET}/downloads/particles3d-2.1.0.zip`,
+    },
+    {
+      id: 'smtc-bridge', name: '系统媒体桥', en: 'SMTC BRIDGE', version: '0.5.0', author: 'furry-maimai-fork',
+      category: '系统集成', size: '524 KB', accent: '#ff8db1', preview: 'assets/mods/smtc-bridge.jpg',
+      desc: '让 Folia 跟随 Spotify、QQ 音乐或浏览器里的歌。',
+      url: `${MARKET}/downloads/smtc-bridge-0.5.0.zip`,
+    },
+    {
+      id: 'letterpress', name: '活字印刷', en: 'LETTERPRESS', version: '1.1.8', author: 'Aria',
+      category: '歌词动画', size: '119 KB', accent: '#d8c8ff', preview: 'assets/mods/letterpress.jpg',
+      desc: '铅字排版般的逐字落下，纸面会记住每一句。',
+      url: `${MARKET}/downloads/letterpress-1.1.8.zip`,
+    },
+    {
+      id: 'lizi-552', name: '烟雨江南', en: 'RAIN PAVILION', version: '1.0.0', author: 'LIZI / woshi32s',
+      category: '歌词动画', size: '310 KB', accent: '#a9d6c6', preview: 'assets/mods/lizi-552-rainpavilion.jpg',
+      desc: '细雨、屋檐与远山，把歌词放进一幅水墨里。',
+      url: `${MARKET}/downloads/lizi-552-rainpavilion-1.0.0.zip`,
+    },
+    {
+      id: 'sonic-bg', name: '音域回响', en: 'SONIC RESONANCE', version: '2.1.3', author: 'furry-maimai-fork',
+      category: '背景', size: '336 KB', accent: '#9fc4d8', preview: 'assets/mods/sonic-bg.jpg',
+      desc: '将声音的波形铺成一片缓慢起伏的背景。',
+      url: `${MARKET}/downloads/sonic-bg-2.1.3.zip`,
+    },
+    {
+      id: 'stardrift', name: '星潮·银河', en: 'STARDRIFT', version: '1.39.0', author: 'w0w1w2',
+      category: '歌词动画', size: '93 KB', accent: '#c7b9e8', preview: 'assets/mods/stardrift.jpg',
+      desc: '歌词沿银河漂流，每个字都带着一点星尘。',
+      url: `${MARKET}/downloads/stardrift-1.39.0.zip`,
+    },
+  ];
+
+  return {
+    mainVersions, liteVersions, mods, platformMeta, fileFor,
+    mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
+    latest: { main: '0.8.2', lite: '1.2.2' },
+    limits: { main: '255.4 MB', lite: '12.5 MB' },
+    sizes: {
+      windows: '255.4 MB', macos: '286.8 MB', linux: '255.8 MB', android: '12.5 MB',
+    },
+  };
+})();

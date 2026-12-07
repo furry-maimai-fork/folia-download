@@ -1,0 +1,34 @@
+# Full font sources are local-only; the site uses subset WOFF2 files.
+styles/assets/fonts/*.ttf
+styles/assets/fonts/*.otf
+
+# Local QA / screenshot tooling
+tools/
+
+# Design explorations, not part of the deployed download site
+previews/*
+!previews/final-hero.png
+!previews/final-mobile-hero.png
+styles/aurora.html
+styles/editorial.html
+styles/brutalist.html
+styles/minimal.html
+styles/index.html
+styles/assets/aurora.css
+styles/assets/editorial.css
+styles/assets/brutalist.css
+styles/assets/minimal.css
+styles/assets/overview.css
+
+# Unused screenshot sources
+styles/assets/shots/bravais.png
+styles/assets/shots/lite-panel.png
+styles/assets/shots/mod-room.png
+styles/assets/shots/mods-page.png
+styles/assets/shots/player-dusk.png
+styles/assets/shots/player-mint.png
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
