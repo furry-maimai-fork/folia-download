@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="styles/assets/site.css" />
 <link rel="stylesheet" href="styles/assets/group.css" />
 <link rel="stylesheet" href="styles/assets/official.css" />
+<link rel="stylesheet" href="styles/assets/download.css" />
 <script>
   (function () {
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -278,7 +279,7 @@
               <a data-alt-link="linuxTar" href="https://github.com/chthollyphile/folia-major/releases/download/v0.8.2/folia-major-0.8.2-linux-x64.tar.gz">tar.gz</a>
             </p>
           </div>
-          <a class="aside-card aside-lite" href="https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.2/Folia-Lite-1.2.2.apk">
+          <a class="aside-card aside-lite" href="https://dl.folia-ce.cn/?download=lite" data-download-route="lite">
             <span class="aside-label">只想要手机版？</span>
             <b>Folia Lite <em>1.2.2</em></b>
             <p>12.5 MB · 悬浮窗 / 锁屏 / 通知栏取词</p>
@@ -613,6 +614,51 @@
   </div>
 </div>
 
+<div class="dlm" data-dlm aria-hidden="true">
+  <div class="dlm-backdrop" data-dlm-close></div>
+  <div class="dlm-dialog" role="dialog" aria-modal="true" aria-labelledby="dlmTitle">
+    <button class="dlm-close" type="button" data-dlm-close aria-label="关闭下载弹窗"><span></span><span></span></button>
+
+    <div class="dlm-view" data-dlm-view="pick">
+      <div class="dlm-kicker">DOWNLOAD ROUTE</div>
+      <h2 id="dlmTitle">选择下载线路</h2>
+      <div class="dlm-file">
+        <b data-dlm-name>Folia-Setup-0.8.2.exe</b>
+        <span data-dlm-size>255.4 MB</span>
+      </div>
+      <p class="dlm-desc">正在从浏览器实测各条 GitHub 加速线路的首字节延迟，自动选择最快的一条。测速只请求文件头部，不会下载完整安装包。</p>
+      <div class="dlm-lines" data-dlm-lines aria-label="下载线路延迟测试"></div>
+      <p class="dlm-warning">加速线路由第三方社区提供，无法保证文件未被修改。在意完整性请使用 GitHub 官方直连。</p>
+      <div class="dlm-actions">
+        <button class="dlm-ghost" type="button" data-dlm-retest>重新测速</button>
+        <button class="dlm-confirm" type="button" data-dlm-confirm disabled>正在测速…</button>
+      </div>
+      <button class="dlm-direct" type="button" data-dlm-direct>改用 GitHub 官方直连（浏览器下载，无自定义进度）</button>
+    </div>
+
+    <div class="dlm-view" data-dlm-view="progress" hidden>
+      <div class="dlm-kicker">DOWNLOADING</div>
+      <h2 data-dlm-progress-title>正在下载</h2>
+      <div class="dlm-file">
+        <b data-dlm-progress-name>Folia-Setup-0.8.2.exe</b>
+        <span data-dlm-pct>0%</span>
+      </div>
+      <div class="dlm-bar"><i data-dlm-bar></i></div>
+      <div class="dlm-stats">
+        <span data-dlm-received>0 MB</span>
+        <span data-dlm-speed>—</span>
+        <span data-dlm-eta>—</span>
+      </div>
+      <p class="dlm-route" data-dlm-route>正在连接下载线路…</p>
+      <p class="dlm-status" data-dlm-status role="status" aria-live="polite"></p>
+      <div class="dlm-actions">
+        <button class="dlm-ghost" type="button" data-dlm-cancel>取消下载</button>
+        <button class="dlm-confirm" type="button" data-dlm-close hidden>关闭</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script src="styles/assets/style-manifest.js"></script>
 <script src="styles/assets/data.js"></script>
 <script src="styles/assets/site.js"></script>
@@ -620,5 +666,6 @@
 <script src="styles/assets/live.js"></script>
 <script src="styles/assets/group.js"></script>
 <script src="styles/assets/readability.js"></script>
+<script src="styles/assets/download.js"></script>
 </body>
 </html>

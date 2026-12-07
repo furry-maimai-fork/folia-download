@@ -1,0 +1,152 @@
+/* Download route picker + in-browser progress. */
+body.dlm-open { overflow: hidden; }
+.dlm {
+  position: fixed; inset: 0; z-index: 130;
+  display: grid; place-items: center; padding: 24px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.dlm.is-open { opacity: 1; pointer-events: auto; }
+.dlm-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(17, 24, 39, 0.42);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+.dlm-dialog {
+  position: relative; width: min(620px, 100%);
+  max-height: min(86vh, 760px); overflow: hidden;
+  padding: 28px; border-radius: 20px;
+  background: #ffffff; border: 1px solid rgba(17, 24, 39, 0.12);
+  box-shadow: 0 30px 90px rgba(17, 24, 39, 0.2);
+  transform: translateY(10px);
+  transition: transform 0.22s ease;
+}
+.dlm.is-open .dlm-dialog { transform: none; }
+.dlm-close {
+  position: absolute; right: 18px; top: 18px;
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 1px solid rgba(17, 24, 39, 0.14);
+  background: #ffffff; transition: 0.16s;
+}
+.dlm-close span {
+  position: absolute; left: 10px; right: 10px; top: 16px;
+  height: 1px; background: #171717;
+}
+.dlm-close span:first-child { transform: rotate(45deg); }
+.dlm-close span:last-child { transform: rotate(-45deg); }
+.dlm-close:hover { background: #171717; border-color: #171717; }
+.dlm-close:hover span { background: #ffffff; }
+.dlm-kicker {
+  font-family: var(--mono); font-size: 12px; letter-spacing: 0.13em;
+  color: var(--faint); text-transform: uppercase;
+}
+.dlm h2 {
+  margin-top: 9px; font-family: var(--display); font-weight: 700;
+  font-size: 34px; line-height: 1.2; letter-spacing: -0.035em; color: var(--ink);
+}
+.dlm-file {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  margin-top: 18px; padding-top: 14px; border-top: 1px solid rgba(17, 24, 39, 0.1);
+}
+.dlm-file b {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--ink);
+}
+.dlm-file span { flex: none; font-family: var(--mono); font-size: 13px; color: var(--faint); }
+.dlm-desc { margin-top: 10px; font-size: 14px; line-height: 1.75; color: var(--muted); }
+.dlm-lines {
+  margin-top: 18px; border-top: 1px solid rgba(17, 24, 39, 0.1);
+  max-height: 300px; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.dlm-lines::-webkit-scrollbar { width: 5px; }
+.dlm-lines::-webkit-scrollbar-thumb { background: #d4d4d8; border-radius: 999px; }
+.dlm-line {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr) auto 8px;
+  align-items: center; gap: 10px; min-height: 62px; padding: 9px 10px;
+  border-bottom: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: 9px; cursor: pointer; transition: background 0.15s;
+}
+.dlm-line:hover { background: #f7f7f8; }
+.dlm-line.is-selected { background: #f2f2f3; }
+.dlm-line.is-unavailable { cursor: default; opacity: 0.5; }
+.dlm-line input { accent-color: #171717; width: 15px; height: 15px; }
+.dlm-line-main { min-width: 0; }
+.dlm-line-main b { display: block; font-size: 15px; font-weight: 600; color: var(--ink); }
+.dlm-line-main small {
+  display: block; margin-top: 3px; overflow: hidden; text-overflow: ellipsis;
+  font-family: var(--mono); font-size: 12px; color: var(--faint); white-space: nowrap;
+}
+.dlm-latency {
+  font-family: var(--mono); font-size: 14px; color: var(--muted);
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.dlm-latency.is-best { color: var(--ink); font-weight: 600; }
+.dlm-latency.is-fail { color: #a1a1aa; }
+.dlm-dot { width: 7px; height: 7px; border-radius: 50%; background: #d4d4d8; }
+.dlm-dot.is-ok { background: #171717; }
+.dlm-dot.is-fail { background: #d4d4d8; }
+.dlm-warning {
+  margin-top: 14px; padding: 10px 12px;
+  border-left: 2px solid #171717; border-radius: 2px;
+  background: #f5f5f6; font-size: 12.5px; line-height: 1.7; color: var(--muted);
+}
+.dlm-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.dlm-confirm,
+.dlm-ghost {
+  height: 44px; padding: 0 20px; border-radius: 999px;
+  font-family: var(--sans); font-size: 14px; font-weight: 600;
+  transition: 0.16s;
+}
+.dlm-confirm { background: #171717; color: #ffffff; border: 1px solid #171717; }
+.dlm-confirm:hover:not(:disabled) { background: #2b2b2b; }
+.dlm-confirm:disabled { opacity: 0.42; cursor: wait; }
+.dlm-ghost { background: #ffffff; color: var(--ink); border: 1px solid rgba(17, 24, 39, 0.18); }
+.dlm-ghost:hover { border-color: #171717; }
+.dlm-direct {
+  display: inline-block; margin-top: 15px; padding: 0 0 3px;
+  font-size: 13px; color: var(--faint); border-bottom: 1px solid rgba(17, 24, 39, 0.18);
+}
+.dlm-direct:hover { color: var(--ink); border-bottom-color: var(--ink); }
+.dlm-bar {
+  height: 10px; margin-top: 24px; overflow: hidden;
+  background: #ececee; border-radius: 999px;
+}
+.dlm-bar i {
+  display: block; width: 0; height: 100%; border-radius: inherit;
+  background: #171717; transition: width 0.12s linear;
+}
+.dlm-bar.is-indeterminate i { width: 34%; animation: dlmIndeterminate 1.35s ease-in-out infinite; }
+@keyframes dlmIndeterminate {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(300%); }
+}
+.dlm-stats {
+  display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px;
+  font-family: var(--mono); font-size: 13px; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.dlm-stats span:nth-child(2) { color: var(--ink); }
+.dlm-route {
+  margin-top: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--mono); font-size: 12px; color: var(--faint);
+}
+.dlm-status { min-height: 18px; margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.dlm-status.is-error { color: #9b4c35; }
+.dlm-status.is-done { color: var(--ink); }
+.dlm.is-downloading .dlm-close { display: none; }
+.dlm-view[hidden] { display: none; }
+
+@media (max-width: 640px) {
+  .dlm { padding: 0; align-items: end; }
+  .dlm-dialog {
+    width: 100%; max-height: 92svh; padding: 22px 20px 20px;
+    border-radius: 20px 20px 0 0;
+  }
+  .dlm h2 { font-size: 29px; }
+  .dlm-lines { max-height: 260px; }
+  .dlm-line { min-height: 58px; padding: 8px 6px; }
+  .dlm-actions { position: sticky; bottom: -20px; padding: 12px 0 4px; background: #ffffff; }
+  .dlm-confirm, .dlm-ghost { flex: 1; }
+}
