@@ -86,7 +86,7 @@ DNS（Cloudflare）：
 CNAME  dl     furry-maimai-fork.github.io   DNS only
 ```
 
-DNS 生效后，在仓库根目录添加 `CNAME`（内容 `dl.folia-ce.cn`），并把 GitHub Pages 的 Custom domain 设为该域名，再开启 Enforce HTTPS。当前仓库暂不提交 `CNAME`，避免 DNS 未生效时把 `github.io` 入口带偏。
+仓库根目录的 `CNAME` 已指向 `dl.folia-ce.cn`，GitHub Pages 的 Custom domain 也已设置为该域名并开启 Enforce HTTPS。
 
 ## 许可
 
