@@ -179,6 +179,7 @@
       if (root.dataset.lockchannel !== 'true') {
         qa('[data-channel-btn]').forEach((el) => { el.disabled = false; });
       }
+      window.applyTextFloor?.();
     };
 
     qa('[data-channel-btn]').forEach((btn) => {

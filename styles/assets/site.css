@@ -938,6 +938,26 @@ body.nav-open .mobile-nav { transform: none; opacity: 1; pointer-events: auto; }
   .footer-bottom { font-size: 10px; }
 }
 
+/* Final desktop readability floor: no visible supporting text below 12px. */
+@media (min-width: 961px) {
+  .brand-tag, .nav-build, .nav-build small, .hero-kicker, .hero-detect, .hero-meta,
+  .scroll-cue, .hero-foot, .eyebrow, .field-label, .console-sync, .console-note,
+  .console-foot, .aside-label, .aside-system span, .aside-link, .aside-alt,
+  .stage-bar, .stage figcaption, .stage-meta b, .stage-meta small,
+  .style-row-head, .style-row-head a, .style-card figcaption small,
+  .feature-index, .feature-tags span, .feature-wide a,
+  .lite-label, .lite-stats span, .lite-list span, .lite-list small,
+  .mod-kicker, .mod-version, .mod-foot, .mod-count, .filter,
+  .archive-head, .archive-bar > a, .ar-date, .ar-size,
+  .footer-license, .footer-cols span, .footer-bottom,
+  .cta-note, .online-action small, .group-kicker, .group-selection small, .group-toast {
+    font-size: 12px;
+  }
+  .console-release b, .console-release p, .console-release a { font-size: 12px; }
+  .style-card figcaption span, .filter span, .ar-version i, .g-id { font-size: 11px; }
+  .footer-bottom, .cta-note, .online-action small, .group-toast { font-size: 11px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .style-marquee { overflow-x: auto; }

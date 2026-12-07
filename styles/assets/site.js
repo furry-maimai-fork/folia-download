@@ -149,6 +149,7 @@
         b.setAttribute('aria-selected', String(on));
       });
     }
+    window.applyTextFloor?.();
   };
   if (table) {
     renderArchive('main');
