@@ -26,6 +26,8 @@ window.FOLIA = (() => {
   ];
 
   const fileFor = (channel, platform, v) => {
+    const live = window.FOLIA && window.FOLIA.assets && window.FOLIA.assets[channel];
+    if (live && v === window.FOLIA.latest[channel] && live[platform]) return live[platform];
     if (channel === 'lite') {
       return `${LITE_BASE}/v${v}/Folia-Lite-${v}.apk`;
     }
@@ -36,6 +38,8 @@ window.FOLIA = (() => {
       linux: `${MAIN_BASE}/v${v}/folia-major-${v}-linux-amd64.deb`,
       linuxRpm: `${MAIN_BASE}/v${v}/folia-major-${v}-linux-x86_64.rpm`,
       linuxTar: `${MAIN_BASE}/v${v}/folia-major-${v}-linux-x64.tar.gz`,
+      ios: '#download',
+      harmony: '#download',
     };
     return map[platform] || map.windows;
   };
@@ -45,6 +49,8 @@ window.FOLIA = (() => {
     macos: { label: 'macOS', detail: 'Apple Silicon · arm64', file: '磁盘映像 .dmg', icon: 'apple' },
     linux: { label: 'Linux', detail: 'Debian / Ubuntu · amd64', file: '软件包 .deb', icon: 'linux' },
     android: { label: 'Android', detail: 'Android 9 及以上', file: '安装包 .apk', icon: 'android' },
+    ios: { label: 'iOS', detail: '暂无发行版', file: '暂无安装包', icon: 'apple', available: false },
+    harmony: { label: 'HarmonyOS', detail: '暂无发行版', file: '暂无安装包', icon: 'harmony', available: false },
   };
 
   const mods = [
@@ -102,9 +108,11 @@ window.FOLIA = (() => {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
     latest: { main: '0.8.2', lite: '1.2.2' },
+    assets: {},
     limits: { main: '255.4 MB', lite: '12.5 MB' },
     sizes: {
       windows: '255.4 MB', macos: '286.8 MB', linux: '255.8 MB', android: '12.5 MB',
+      ios: '—', harmony: '—',
     },
   };
 })();

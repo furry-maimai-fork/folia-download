@@ -1,4 +1,4 @@
-/* Shared, style-agnostic download interactions. */
+/* Shared download interactions: OS detection, channel/platform/version pickers. */
 (() => {
   const D = window.FOLIA;
   if (!D) return;
@@ -6,6 +6,7 @@
   const detectOS = () => {
     const ua = navigator.userAgent || '';
     const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    if (/HarmonyOS|OpenHarmony/i.test(ua)) return 'harmony';
     if (/Android/i.test(ua)) return 'android';
     if (/iPhone|iPad|iPod/i.test(ua)) return 'ios';
     if (/Mac/i.test(platform) || /Macintosh|Mac OS X/i.test(ua)) return 'macos';
@@ -20,22 +21,30 @@
     linux: { short: 'Linux', label: 'Linux · amd64', matched: '已识别 Linux' },
     android: { short: 'Android', label: 'Android', matched: '已识别 Android' },
     ios: { short: 'iOS', label: 'iOS', matched: '已识别 iOS' },
+    harmony: { short: 'HarmonyOS', label: 'HarmonyOS', matched: '已识别 HarmonyOS' },
   };
 
-  const osCode = { windows: 'WINDOWS_X64', macos: 'MACOS_ARM64', linux: 'LINUX_AMD64', android: 'ANDROID_APK', ios: 'IOS' };
+  const osCode = {
+    windows: 'WINDOWS_X64', macos: 'MACOS_ARM64', linux: 'LINUX_AMD64',
+    android: 'ANDROID_APK', ios: 'IOS', harmony: 'HARMONYOS',
+  };
+
   document.querySelectorAll('[data-os-code]').forEach((el) => { el.textContent = osCode[os]; });
   document.querySelectorAll('[data-os-label]').forEach((el) => { el.textContent = osCopy[os].label; });
   document.querySelectorAll('[data-os-short]').forEach((el) => { el.textContent = osCopy[os].short; });
   document.querySelectorAll('[data-os-matched]').forEach((el) => { el.textContent = osCopy[os].matched; });
 
-  const fmt = (bytes) => bytes;
-  const channelDefaultPlatform = (channel) => (channel === 'lite' ? 'android' : os);
+  const initialChannel = os === 'android' ? 'lite' : 'main';
+  const initialPlatform = os === 'android' ? 'android' : (D.platformMeta[os] ? os : 'windows');
+  const channelDefaultPlatform = (channel) => (channel === 'lite' ? 'android' : (D.platformMeta[os] ? os : 'windows'));
+  const instances = [];
 
   document.querySelectorAll('[data-dl-widget]').forEach((root) => {
     const state = {
-      channel: os === 'android' ? 'lite' : 'main',
-      platform: os === 'android' ? 'android' : (os === 'ios' ? 'macos' : os),
+      channel: initialChannel,
+      platform: initialPlatform,
       version: null,
+      autoVersion: true,
     };
     const versions = () => (state.channel === 'lite' ? D.liteVersions : D.mainVersions);
     const versionData = (v) => versions().find((x) => x.v === v) || versions()[0];
@@ -43,6 +52,15 @@
 
     const q = (sel) => root.querySelector(sel);
     const qa = (sel) => Array.from(root.querySelectorAll(sel));
+    const menu = q('[data-version-menu]');
+    const toggle = q('[data-version-toggle]');
+
+    const closeMenu = () => {
+      if (!menu) return;
+      menu.classList.remove('is-open');
+      if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      root.classList.remove('menu-open');
+    };
 
     const setActive = (els, active) => {
       els.forEach((el) => {
@@ -53,34 +71,70 @@
       });
     };
 
+    const renderMenus = () => {
+      qa('[data-version-group]').forEach((group) => {
+        const channel = group.dataset.versionGroup;
+        const list = channel === 'lite' ? D.liteVersions : D.mainVersions;
+        const head = channel === 'lite' ? '安卓精简版 · 最近版本' : '桌面版 · 最近版本';
+        group.innerHTML = `<div class="ver-head">${head}</div>` + list.map((vd) => {
+          const latest = vd.v === D.latest[channel];
+          const active = vd.v === state.version;
+          return `<button type="button" class="ver-item${active ? ' is-active' : ''}" data-version="${vd.v}">
+            <b>v${vd.v}</b><span>${latest ? '最新 · ' : ''}${vd.date}</span>
+          </button>`;
+        }).join('');
+        group.hidden = channel !== state.channel;
+      });
+    };
+
     const render = () => {
       const meta = D.platformMeta[state.platform] || D.platformMeta.windows;
       const vd = versionData(state.version);
       const isLite = state.channel === 'lite';
+      const unavailable = meta.available === false;
       const name = isLite ? 'Folia Lite' : 'Folia';
-      const url = D.fileFor(state.channel, state.platform, state.version);
-      const fileLabel = isLite ? 'APK 安装包' : meta.file;
+      const url = unavailable ? '#download' : D.fileFor(state.channel, state.platform, state.version);
+      const fileLabel = unavailable ? '暂无安装包' : (isLite ? 'APK 安装包' : meta.file);
       const latestSize = isLite ? D.sizes.android : (D.sizes[state.platform] || D.limits.main);
-      const size = state.version === D.latest[state.channel] ? latestSize : (vd.size || '—');
+      const size = unavailable ? '—' : (state.version === D.latest[state.channel] ? latestSize : (vd.size || '—'));
+      const title = unavailable ? `${meta.label} 暂无发行版` : `${name} ${state.version}`;
+      const label = unavailable ? `${meta.label} 暂无发行版` : `下载 ${name} ${state.version}`;
+      const detail = unavailable ? '暂无发行版' : meta.detail;
 
       qa('[data-download]').forEach((a) => {
         a.href = url;
-        a.setAttribute('download', '');
+        a.classList.toggle('is-unavailable', unavailable);
+        a.setAttribute('aria-disabled', String(unavailable));
+        if (unavailable) {
+          a.removeAttribute('download');
+          a.setAttribute('tabindex', '-1');
+        } else {
+          a.setAttribute('download', '');
+          a.removeAttribute('tabindex');
+        }
       });
-      qa('[data-dl-title]').forEach((el) => { el.textContent = `${name} ${state.version}`; });
+      qa('[data-dl-title]').forEach((el) => { el.textContent = title; });
+      qa('[data-dl-label]').forEach((el) => { el.textContent = label; });
       qa('[data-dl-name]').forEach((el) => { el.textContent = name; });
       qa('[data-dl-version]').forEach((el) => { el.textContent = state.version; });
       qa('[data-dl-file]').forEach((el) => { el.textContent = fileLabel; });
       qa('[data-dl-size]').forEach((el) => { el.textContent = size; });
-      qa('[data-dl-platform]').forEach((el) => { el.textContent = meta.detail; });
-      qa('[data-dl-os]').forEach((el) => { el.textContent = isLite ? 'Android 安装包' : meta.detail; });
+      qa('[data-dl-platform]').forEach((el) => { el.textContent = detail; });
+      qa('[data-sha-note]').forEach((el) => { el.textContent = unavailable ? '暂无安装包' : 'SHA256 校验在 GitHub'; });
+      qa('[data-dl-os]').forEach((el) => { el.textContent = isLite && !unavailable ? 'Android 安装包' : detail; });
       qa('[data-dl-channel]').forEach((el) => { el.textContent = isLite ? '安卓精简版' : '桌面完整版'; });
       qa('[data-latest-note]').forEach((el) => { el.textContent = `最新 ${state.version} · ${vd.date}`; });
-      qa('[data-release-version]').forEach((el) => { el.textContent = `v${state.version}`; });
-      qa('[data-release-note]').forEach((el) => { el.textContent = vd.note; });
+      qa('[data-release-version]').forEach((el) => { el.textContent = unavailable ? '暂无' : `v${state.version}`; });
+      qa('[data-release-note]').forEach((el) => {
+        el.textContent = unavailable ? '该平台暂无发行版，可以先在线体验，或选择其他平台。' : vd.note;
+      });
       qa('[data-version-btn]').forEach((el) => { el.textContent = `v${state.version}`; });
       qa('[data-version-current]').forEach((el) => { el.textContent = `v${state.version}`; });
+      qa('[data-unavailable]').forEach((el) => { el.hidden = !unavailable; });
+      qa('[data-release]').forEach((el) => { el.hidden = unavailable; });
+      qa('[data-unavailable-platform]').forEach((el) => { el.textContent = meta.label; });
 
+      renderMenus();
       setActive(qa('[data-channel-btn]'), state.channel);
       setActive(qa('[data-platform-btn]'), state.channel === 'lite' ? 'android' : state.platform);
       setActive(qa('[data-version]'), state.version);
@@ -102,9 +156,10 @@
     qa('[data-channel-btn]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.channel = btn.dataset.channel;
-        state.version = versions()[0].v;
+        state.version = D.latest[state.channel];
         state.platform = channelDefaultPlatform(state.channel);
         if (state.channel === 'lite') state.platform = 'android';
+        state.autoVersion = true;
         closeMenu();
         render();
       });
@@ -112,37 +167,29 @@
 
     qa('[data-platform-btn]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        if (state.channel === 'lite' && btn.dataset.platform !== 'android') return;
-        state.platform = btn.dataset.platform;
-        if (state.platform === 'android') {
-          state.channel = 'lite';
-          state.version = D.liteVersions[0].v;
-        } else if (state.channel === 'lite') {
-          state.channel = 'main';
-          state.version = D.mainVersions[0].v;
-        }
+        const p = btn.dataset.platform;
+        if (state.channel === 'lite' && p !== 'android') return;
+        state.platform = p;
+        state.channel = p === 'android' ? 'lite' : 'main';
+        state.version = D.latest[state.channel];
+        state.autoVersion = true;
         closeMenu();
         render();
       });
     });
 
-    qa('[data-version]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
+    if (menu) {
+      menu.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-version]');
+        if (!btn) return;
         e.preventDefault();
         state.version = btn.dataset.version;
+        state.autoVersion = state.version === D.latest[state.channel];
         closeMenu();
         render();
       });
-    });
+    }
 
-    const menu = q('[data-version-menu]');
-    const toggle = q('[data-version-toggle]');
-    const closeMenu = () => {
-      if (!menu) return;
-      menu.classList.remove('is-open');
-      if (toggle) toggle.setAttribute('aria-expanded', 'false');
-      root.classList.remove('menu-open');
-    };
     if (toggle && menu) {
       toggle.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -166,7 +213,17 @@
     });
 
     render();
+    instances.push({ state, render });
   });
+
+  window.FoliaUI = {
+    refresh() {
+      instances.forEach(({ state, render }) => {
+        if (state.autoVersion) state.version = D.latest[state.channel];
+        render();
+      });
+    },
+  };
 
   const year = document.querySelectorAll('[data-year]');
   year.forEach((el) => { el.textContent = new Date().getFullYear(); });

@@ -83,11 +83,13 @@
   const archiveTabs = $('[data-archive-tabs]');
   const archiveLink = $('[data-archive-link]');
   const archiveHint = $('[data-archive-hint]');
+  let currentArchive = 'main';
 
   const platformLabel = (channel) => (channel === 'lite' ? 'Android · APK' : 'Windows · EXE');
 
   const renderArchive = (channel) => {
     if (!table) return;
+    currentArchive = channel;
     const list = channel === 'lite' ? D.liteVersions : D.mainVersions;
     if (archiveLink) {
       archiveLink.href = channel === 'lite' ? D.liteRepo + '/releases' : D.mainRepo + '/releases';
@@ -123,6 +125,110 @@
       });
     }
   }
+
+  window.FoliaSite = {
+    refreshArchive: () => renderArchive(currentArchive),
+  };
+
+  /* ---------- scroll motion ---------- */
+  const motionReady = document.documentElement.classList.contains('motion-ready');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (motionReady && !reduceMotion) {
+    document.documentElement.setAttribute('data-motion-init', 'true');
+
+    // Cards rendered after parse get the same fly-in treatment.
+    $$('.mod-card', grid || document).forEach((card, i) => {
+      if (!card.hasAttribute('data-fly')) {
+        card.setAttribute('data-fly', i % 2 === 0 ? 'left' : 'right');
+        card.style.setProperty('--fly-delay', `${Math.min(i * 45, 225)}ms`);
+      }
+    });
+
+    const flyEls = $$('[data-fly]');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.08 });
+
+    flyEls.forEach((el) => {
+      // Do not hide something already above the fold.
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.92 && r.bottom > 0) {
+        el.classList.add('is-in');
+      } else {
+        io.observe(el);
+      }
+    });
+
+    // Mod filtering should reveal cards immediately instead of waiting for an observer pass.
+    if (filters && grid) {
+      filters.addEventListener('click', () => {
+        requestAnimationFrame(() => {
+          $$('.mod-card:not([hidden])', grid).forEach((card, i) => {
+            card.style.setProperty('--fly-delay', `${Math.min(i * 40, 200)}ms`);
+            card.classList.add('is-in');
+          });
+        });
+      });
+    }
+
+    // Archive re-renders after tab switches.
+    const archiveTabsEl = $('[data-archive-tabs]');
+    if (archiveTabsEl) {
+      archiveTabsEl.addEventListener('click', () => {
+        requestAnimationFrame(() => {
+          $$('[data-archive-table] .archive-row').forEach((row, i) => {
+            row.style.setProperty('--fly-delay', `${Math.min(i * 35, 140)}ms`);
+            row.classList.add('is-in');
+          });
+        });
+      });
+    }
+  }
+
+  /* ---------- scroll progress + ghost parallax ---------- */
+  const progress = $('[data-progress]');
+  const parallaxEls = $$('[data-parallax]');
+  let ticking = false;
+
+  const updateScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if (progress) {
+      progress.style.transform = `scaleX(${p})`;
+      progress.classList.toggle('is-on', window.scrollY > 24);
+    }
+    if (p > 0.985 && motionReady && !reduceMotion) {
+      $$('[data-fly]').forEach((el) => el.classList.add('is-in'));
+    }
+    if (!reduceMotion) {
+      const vh = window.innerHeight;
+      parallaxEls.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -vh || r.top > vh * 2) return;
+        const center = r.top + r.height / 2;
+        const speed = parseFloat(el.dataset.parallax || '0');
+        const drift = Math.max(-70, Math.min(70, (center - vh / 2) * speed * 0.08));
+        el.style.setProperty('--drift', `${drift.toFixed(1)}px`);
+      });
+    }
+    ticking = false;
+  };
+
+  const onScrollMotion = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateScroll);
+    }
+  };
+
+  updateScroll();
+  window.addEventListener('scroll', onScrollMotion, { passive: true });
+  window.addEventListener('resize', onScrollMotion);
 
   /* ---------- hero pointer parallax ---------- */
   const hero = $('[data-hero]');

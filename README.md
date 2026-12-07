@@ -8,14 +8,18 @@
 
 ## 它能做什么
 
+- **最新发行版检测**：页面读取 `data/releases.json`，由 GitHub Action 每天从 GitHub Releases API 重新生成；启动时先显示内置快照，再同步最新 tag、安装包地址、体积与更新说明，失败时自动回退。
 - **在线体验**：首屏导航、Hero 文字链、独立黑金横条与页脚都提供 Bilibili Toy 在线版入口，免安装即可打开。
-- **自动识别系统**：Windows / macOS / Linux / Android，首屏按钮直接指向对应最新安装包。
+- **自动识别系统**：Windows / macOS / Linux / Android，首屏按钮直接指向对应最新安装包；iOS 与 HarmonyOS 也可以选择，会明确显示「暂无发行版」并引导到在线体验。
 - **桌面版与精简版**：桌面完整版与 Android 版（Folia Lite）一键切换，体积、文件类型、系统要求同步变化。
 - **指定历史版本**：桌面 0.8.2 / 0.8.1 / 0.8.0 / 0.7.29，精简版 1.2.2 / 1.2.1 / 1.2.0 / 1.1.5。
 - **多平台安装包**：Windows `.exe`、macOS arm64 `.dmg`、Linux `.deb`，另有 Intel Mac `.dmg` / RPM / tar.gz 入口。
+- **iOS / HarmonyOS 可选**：选中后明确显示「暂无发行版」，下载按钮变为不可用，并引导到 Bilibili Toy 在线体验。
 - **模组下载**：8 个精选社区模组，支持按「歌词动画 / 背景 / 系统集成」筛选，直接下载官方目录 zip。
 - **版本档案**：桌面版 / 精简版切换，当前版本高亮，历史备注与体积一目了然。
 - **完整展示**：全屏歌词截图、能力卡片、Lite 手机预览、版本记录与页脚资源入口。
+- **滚动动效**：区块、卡片与下载面板进入视口时以位移 + 模糊 + 缩放飞入，标题、能力卡和 CTA 分层错开；背景幽灵字与几何图形持续漂浮，滚动时产生视差，顶部有阅读进度线。
+- **QQ 交流群**：1–7 群选择弹窗，选中群后一键复制群号，并提示到 QQ 中搜索添加。
 - **响应式**：桌面、平板、手机三档布局，移动端有独立菜单与堆叠式下载面板。
 
 ## 设计说明
@@ -36,6 +40,19 @@ styles/assets/data.js       版本与模组数据
 styles/assets/fonts/        子集化字体
 styles/assets/shots/        应用截图
 styles/assets/mods/         模组预览
+data/releases.json          最新 Release 快照（自动生成）
+scripts/sync-releases.mjs   从 GitHub API 生成快照
+.github/workflows/          每日同步 + Pages
+```
+
+## 最新版本同步
+
+页面启动时先用内置快照立即渲染，再读取同源的 `data/releases.json`。这个文件由 `.github/workflows/sync-releases.yml` 每天 03:17 UTC 调用 GitHub Releases API 重新生成，自动更新版本号、下载地址、体积、发布日期与更新说明。同步失败或本地以 `file://` 打开时，自动回退到内置快照，不影响下载功能。
+
+手动触发同步：
+
+```bash
+GITHUB_TOKEN=$(gh auth token) node scripts/sync-releases.mjs
 ```
 
 ## 数据来源
@@ -54,6 +71,19 @@ styles/assets/mods/         模组预览
 ```bash
 npx serve .
 ```
+
+## 自定义域名
+
+推荐使用 **`dl.folia-ce.cn`**：短、语义明确，和主站 `folia-ce.cn` 同域。
+
+DNS（Cloudflare）：
+
+```text
+类型   名称   内容                          代理
+CNAME  dl     furry-maimai-fork.github.io   DNS only
+```
+
+DNS 生效后，在仓库根目录添加 `CNAME`（内容 `dl.folia-ce.cn`），并把 GitHub Pages 的 Custom domain 设为该域名，再开启 Enforce HTTPS。当前仓库暂不提交 `CNAME`，避免 DNS 未生效时把 `github.io` 入口带偏。
 
 ## 许可
 

@@ -1,0 +1,37 @@
+{
+  "generatedAt": "2026-12-07T08:31:56.880Z",
+  "source": "GitHub Releases API",
+  "main": {
+    "tag": "0.8.2",
+    "date": "2026.11.25",
+    "publishedAt": "2026-11-25T19:27:23Z",
+    "url": "https://github.com/chthollyphile/folia-major/releases/tag/v0.8.2",
+    "note": "修复：0.8.1 起，旧版本导入的本地文件夹在重启后读不到，本地歌曲无法播放，重新导入也无法保存。",
+    "assets": {
+      "windows": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.2/Folia-Setup-0.8.2.exe",
+      "macos": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.2/Folia-0.8.2-arm64.dmg",
+      "macosIntel": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.2/Folia-0.8.2-x64.dmg",
+      "linux": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.2/folia-major-0.8.2-linux-amd64.deb",
+      "linuxRpm": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.2/folia-major-0.8.2-linux-x86_64.rpm",
+      "linuxTar": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.2/folia-major-0.8.2-linux-x64.tar.gz"
+    },
+    "sizes": {
+      "windows": "255.4 MB",
+      "macos": "286.8 MB",
+      "linux": "255.8 MB"
+    }
+  },
+  "lite": {
+    "tag": "1.2.2",
+    "date": "2026.12.06",
+    "publishedAt": "2026-12-06T14:05:12Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v1.2.2",
+    "note": "播放页控制面板的「设置」页新增「全量模式」：点一下把界面直接切到 B 站 Toy 上的完整版 Folia（https://www.bilibili.com/toy/foila）。UA 伪装成 B 站 App 的站内环境，",
+    "assets": {
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.2/Folia-Lite-1.2.2.apk"
+    },
+    "sizes": {
+      "android": "12.5 MB"
+    }
+  }
+}
