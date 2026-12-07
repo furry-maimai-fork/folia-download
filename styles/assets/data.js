@@ -17,9 +17,10 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '1.2.2', date: '2026.12.06', latest: true, size: '12.5 MB',
-      note: '全量模式、Android 10 黑条修复、合入社区 PR。',
+      v: '1.2.3', date: '2026.12.07', latest: true, size: '12.5 MB',
+      note: '内置下载页：应用内选择加速线路、下载 APK 并拉起安装器。',
     },
+    { v: '1.2.2', date: '2026.12.06', size: '12.5 MB', note: '全量模式、Android 10 黑条修复、合入社区 PR。' },
     { v: '1.2.1', date: '2026.12.03', size: '12.5 MB', note: '歌词匹配重新排序，修复若干播放问题。' },
     { v: '1.2.0', date: '2026.12.03', size: '12.5 MB', note: '悬浮窗与妙控窗，系统音频频谱。' },
     { v: '1.1.5', date: '2026.12.02', size: '12.4 MB', note: '模组市场更新，全局帧率限制。' },
@@ -107,7 +108,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.2', lite: '1.2.2' },
+    latest: { main: '0.8.2', lite: '1.2.3' },
     assets: {},
     limits: { main: '255.4 MB', lite: '12.5 MB' },
     sizes: {

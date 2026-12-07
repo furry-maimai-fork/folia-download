@@ -51,7 +51,7 @@ scripts/sync-releases.mjs   从 GitHub API 生成快照
 
 ## 最新版本同步
 
-页面启动时先用内置快照立即渲染，再读取同源的 `data/releases.json`。这个文件由 `.github/workflows/sync-releases.yml` 每天 03:17 UTC 调用 GitHub Releases API 重新生成，自动更新版本号、下载地址、体积、发布日期与更新说明。同步失败或本地以 `file://` 打开时，自动回退到内置快照，不影响下载功能。
+页面启动时先用内置快照立即渲染，再读取同源的 `data/releases.json`。这个文件由 `.github/workflows/sync-releases.yml` 每小时调用 GitHub Releases API 重新生成，自动更新版本号、下载地址、体积、发布日期与更新说明。同步失败或本地以 `file://` 打开时，自动回退到内置快照，不影响下载功能。
 
 手动触发同步：
 

@@ -87,6 +87,7 @@ body.dlm-open { overflow: hidden; }
 .dlm-dot { width: 7px; height: 7px; border-radius: 50%; background: #d4d4d8; }
 .dlm-dot.is-ok { background: #171717; }
 .dlm-dot.is-fail { background: #d4d4d8; }
+.dlm-failed { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--faint); }
 .dlm-warning {
   margin-top: 14px; padding: 10px 12px;
   border-left: 2px solid #171717; border-radius: 2px;

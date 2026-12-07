@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T08:40:05.242Z",
+  "generatedAt": "2026-12-07T16:41:43.063Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.2",
@@ -22,13 +22,13 @@
     }
   },
   "lite": {
-    "tag": "1.2.2",
-    "date": "2026.12.06",
-    "publishedAt": "2026-12-06T14:05:12Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v1.2.2",
-    "note": "播放页控制面板的「设置」页新增「全量模式」：点一下把界面直接切到 B 站 Toy 上的完整版 Folia（https://www.bilibili.com/toy/foila）。UA 伪装成 B 站 App 的站内环境，",
+    "tag": "1.2.3",
+    "date": "2026.12.07",
+    "publishedAt": "2026-12-07T16:39:07Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v1.2.3",
+    "note": "新增：内置下载页，在应用内选择加速线路、下载 APK 并拉起系统安装器。",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.2/Folia-Lite-1.2.2.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.3/Folia-Lite-1.2.3.apk"
     },
     "sizes": {
       "android": "12.5 MB"

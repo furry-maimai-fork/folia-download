@@ -8,6 +8,7 @@
   const pickView = $('[data-dlm-view="pick"]');
   const progressView = $('[data-dlm-view="progress"]');
   const linesBox = $('[data-dlm-lines]');
+  const failedEl = $('[data-dlm-failed]');
   const confirmBtn = $('[data-dlm-confirm]');
   const retestBtn = $('[data-dlm-retest]');
   const directBtn = $('[data-dlm-direct]');
@@ -129,6 +130,8 @@
   };
 
   const renderLines = () => {
+    failedEl.hidden = true;
+    failedEl.textContent = '';
     linesBox.innerHTML = PROXIES.map((p) => `
       <label class="dlm-line${state.selected === p.id ? ' is-selected' : ''}" data-route="${p.id}">
         <input type="radio" name="dlm-route" value="${p.id}" ${state.selected === p.id ? 'checked' : ''} disabled />
@@ -162,12 +165,16 @@
   };
 
   const displayResults = () => {
-    $$('.dlm-line', linesBox).forEach((line) => {
+    let failed = 0;
+    const lines = $$('.dlm-line', linesBox);
+    lines.forEach((line) => {
       const result = state.results.find((r) => r.id === line.dataset.route);
       const input = line.querySelector('input');
       const latency = line.querySelector('[data-latency]');
       const dot = line.querySelector('.dlm-dot');
       if (!result) return;
+      if (!result.ok) failed += 1;
+      line.hidden = !result.ok;
       line.classList.toggle('is-unavailable', !result.ok);
       line.classList.toggle('is-selected', result.id === state.selected);
       input.disabled = !result.ok;
@@ -179,6 +186,15 @@
       latency.textContent = result.ok ? `${result.ms} ms` : '不可用';
       if (result.ok && result.id === state.selected) latency.textContent = `${result.ms} ms · 最快`;
     });
+    lines.sort((a, b) => {
+      const ra = state.results.find((r) => r.id === a.dataset.route);
+      const rb = state.results.find((r) => r.id === b.dataset.route);
+      if (!!ra?.ok !== !!rb?.ok) return ra?.ok ? -1 : 1;
+      if (ra?.ok && rb?.ok) return ra.ms - rb.ms;
+      return 0;
+    }).forEach((line) => linesBox.append(line));
+    failedEl.hidden = failed === 0;
+    failedEl.textContent = failed ? `其余 ${failed} 条公共加速线路在当前网络下连接失败，已隐藏。` : '';
     updateConfirm();
     window.applyTextFloor?.();
   };
@@ -196,7 +212,6 @@
       resolve(result);
     };
     fetch(proxy.prefix + state.url, {
-      headers: { Range: 'bytes=0-65535' },
       mode: 'cors',
       credentials: 'omit',
       cache: 'no-store',
