@@ -1,6 +1,6 @@
 /* Keep supporting text readable at 100% zoom without rewriting every component. */
 (() => {
-  const floorForViewport = () => (window.innerWidth >= 961 ? 13 : 11);
+  const floorForViewport = () => (window.innerWidth >= 961 ? 14 : 12);
   let scheduled = 0;
 
   const apply = () => {

@@ -873,8 +873,8 @@ body.nav-open .mobile-nav { transform: none; opacity: 1; pointer-events: auto; }
 /* Readability pass: micro labels and captions should stay legible at 100% zoom. */
 @media (min-width: 961px) {
   .eyebrow { font-size: 10.5px; }
-  .head-copy p { font-size: 17px; }
-  .head-copy > span { font-size: 10px; }
+  .head-copy p { font-size: 18px; }
+  .head-copy > span { font-size: 11px; }
   .hero-meta { font-size: 9px; }
   .hero-links { font-size: 12px; }
   .console-detect { font-size: 10.5px; }
@@ -905,8 +905,8 @@ body.nav-open .mobile-nav { transform: none; opacity: 1; pointer-events: auto; }
   .style-card figcaption span { font-size: 7.5px; }
 
   .stage-meta small { font-size: 12px; }
-  .feature-card p { font-size: 16.5px; }
-  .feature-index { font-size: 10px; }
+  .feature-card p { font-size: 17.5px; }
+  .feature-index { font-size: 11px; }
   .feature-tags span { font-size: 10.5px; }
   .feature-wide p { font-size: 14px; }
   .feature-wide a { font-size: 10.5px; }
@@ -958,10 +958,10 @@ body.nav-open .mobile-nav { transform: none; opacity: 1; pointer-events: auto; }
   .footer-bottom, .cta-note, .online-action small, .group-toast { font-size: 11px; }
 
   /* Named action links need to read as actions, not as metadata. */
-  .feature-wide a, .aside-link, .quiet-link { font-size: 15px !important; font-weight: 500; }
-  .feature-wide a svg, .aside-link svg, .quiet-link svg { width: 15px; height: 15px; }
-  .mod-footer a { font-size: 14px !important; }
-  .console-foot a, .archive-bar > a, .style-row-head a { font-size: 13.5px !important; }
+  .feature-wide a, .aside-link, .quiet-link { font-size: 16px !important; font-weight: 500; }
+  .feature-wide a svg, .aside-link svg, .quiet-link svg { width: 16px; height: 16px; }
+  .mod-footer a { font-size: 15px !important; }
+  .console-foot a, .archive-bar > a, .style-row-head a { font-size: 14.5px !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
