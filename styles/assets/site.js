@@ -51,6 +51,24 @@
     track.style.setProperty('--style-duration', `${kind === 'builtin' ? 58 : 115}s`);
   });
 
+  const warmAllStyles = () => {
+    $$('.style-card img').forEach((img) => { img.loading = 'eager'; });
+  };
+  window.addEventListener('load', () => {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(warmAllStyles, { timeout: 2500 });
+    else window.setTimeout(warmAllStyles, 1400);
+  }, { once: true });
+
+  const styleSection = $('#styles');
+  if (styleSection && 'IntersectionObserver' in window) {
+    const warmStyles = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      $$('.style-card img').forEach((img) => { img.loading = 'eager'; });
+      warmStyles.disconnect();
+    }, { rootMargin: '1600px 0px' });
+    warmStyles.observe(styleSection);
+  }
+
   /* ---------- mod grid ---------- */
   const grid = $('[data-mod-grid]');
   const filters = $('[data-mod-filters]');

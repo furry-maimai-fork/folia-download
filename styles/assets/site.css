@@ -502,8 +502,13 @@ body.nav-open .mobile-nav { transform: none; opacity: 1; pointer-events: auto; }
 .style-marquee:hover .style-track { animation-play-state: paused; }
 .style-set { display: flex; gap: 12px; padding-right: 12px; }
 .style-card { width: 300px; flex: none; margin: 0; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; background: #1e1e1a; }
-.style-img { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0a0a09; }
+.style-img {
+  display: block; aspect-ratio: 16 / 9; overflow: hidden;
+  background: linear-gradient(100deg, #171714 30%, #24241f 50%, #171714 70%);
+  background-size: 220% 100%; animation: styleShimmer 2.2s linear infinite;
+}
 .style-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+@keyframes styleShimmer { to { background-position: -220% 0; } }
 .style-card:hover .style-img img { transform: scale(1.035); }
 .style-card figcaption { display: flex; align-items: baseline; gap: 8px; padding: 10px 12px 11px; }
 .style-card figcaption b { font-family: var(--serif); font-size: 15px; font-weight: 500; color: #f3f0e8; }
