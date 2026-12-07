@@ -10,7 +10,7 @@
 ## 它能做什么
 
 - **53 种真实样式渲染**：新增横向自动滚动的样式画廊，17 种内置歌词动画 + 36 个社区模组，全部使用真实渲染帧，悬停暂停，移动端同样滚动。
-- **最新发行版检测**：页面读取 `data/releases.json`，由 GitHub Action 每天从 GitHub Releases API 重新生成；启动时先显示内置快照，再同步最新 tag、安装包地址、体积与更新说明，失败时自动回退。
+- **最新发行版检测**：页面启动后直接请求 GitHub Releases API（主仓库与 Lite 仓库各一次），实时更新 tag、安装包地址、体积与更新说明；内置快照和每小时同步的 `data/releases.json` 作为 API 被限流或网络失败时的回退。
 - **在线体验**：首屏导航、Hero 文字链、独立黑金横条与页脚都提供 Bilibili Toy 在线版入口，免安装即可打开。
 - **自动识别系统**：Windows / macOS / Linux / Android，首屏按钮直接指向对应最新安装包；iOS 与 HarmonyOS 也可以选择，会明确显示「暂无发行版」并引导到在线体验。
 - **桌面版与精简版**：桌面完整版与 Android 版（Folia Lite）一键切换，体积、文件类型、系统要求同步变化。
@@ -46,12 +46,12 @@ styles/assets/styles/       53 张真实样式渲染帧
 styles/assets/style-manifest.js  内置 / 社区样式清单
 data/releases.json          最新 Release 快照（自动生成）
 scripts/sync-releases.mjs   从 GitHub API 生成快照
-.github/workflows/          每日同步 + Pages
+.github/workflows/          每小时快照 + Pages
 ```
 
 ## 最新版本同步
 
-页面启动时先用内置快照立即渲染，再读取同源的 `data/releases.json`。这个文件由 `.github/workflows/sync-releases.yml` 每小时调用 GitHub Releases API 重新生成，自动更新版本号、下载地址、体积、发布日期与更新说明。同步失败或本地以 `file://` 打开时，自动回退到内置快照，不影响下载功能。
+页面启动时先用内置快照立即渲染，再直接请求 GitHub Releases API 获取两个仓库的 latest；同时读取同源 `data/releases.json` 作为快速兜底。这个快照由 `.github/workflows/sync-releases.yml` 每小时重新生成，即使 API 被限流或临时不可用，版本也最多落后一小时。`file://` 本地打开时跳过直连，使用内置快照。
 
 手动触发同步：
 
