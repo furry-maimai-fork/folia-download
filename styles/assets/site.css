@@ -760,103 +760,177 @@ body.nav-open .mobile-nav { transform: none; opacity: 1; pointer-events: auto; }
 
 /* Desktop reading scale: the page is intentionally larger than the mobile raster. */
 @media (min-width: 961px) {
-  .wrap { width: min(1320px, calc(100% - 96px)); }
-  .nav-inner { width: min(1380px, calc(100% - 64px)); }
-  .nav-links { gap: 27px; }
-  .nav-links a { font-size: 12.5px; }
-  .brand-name { font-size: 23px; }
-  .brand-tag { font-size: 7.5px; }
-  .nav-build { font-size: 8px; }
-  .head-grid { grid-template-columns: 1fr 410px; gap: 72px; }
-  .head-grid h2 { font-size: clamp(46px, 4.6vw, 64px); }
-  .eyebrow { font-size: 8.5px; }
-  .head-copy p { font-size: 14px; line-height: 1.95; }
-  .head-copy > span { font-size: 8.5px; }
-  .hero-cn { font-size: 18px; }
-  .hero-links { font-size: 10.5px; }
-  .hero-meta { font-size: 7.5px; }
+  .wrap { width: min(1480px, calc(100% - 96px)); }
+  .nav-inner { width: min(1540px, calc(100% - 64px)); }
+  .nav-links { gap: 28px; }
+  .nav-links a { font-size: 13.5px; }
+  .brand-name { font-size: 25px; }
+  .brand-tag { font-size: 8px; }
+  .nav-build { font-size: 9px; }
+  .head-grid { grid-template-columns: 1fr 440px; gap: 80px; }
+  .head-grid h2 { font-size: clamp(52px, 4.9vw, 72px); }
+  .eyebrow { font-size: 9.5px; }
+  .head-copy p { font-size: 16px; line-height: 1.95; }
+  .head-copy > span { font-size: 9.5px; }
+  .hero-cn { font-size: 20px; }
+  .hero-links { font-size: 11.5px; }
+  .hero-meta { font-size: 8px; }
+  .hero-detect { font-size: 8.5px; }
+  .btn { height: 52px; font-size: 12.5px; }
 
-  .console { padding: 28px; }
-  .console-tabs button { height: 32px; padding: 0 16px; font-size: 10px; }
-  .console-detect { font-size: 8.5px; }
-  .console-sync { font-size: 7.5px; }
-  .field-label { font-size: 9px; }
-  .download-big { padding: 20px 20px 19px 24px; }
-  .download-big b { font-size: 25px; }
-  .download-big small { font-size: 8px; }
-  .download-big > i { width: 46px; height: 46px; }
-  .console-note { font-size: 8px; }
-  .option-label { font-size: 9px; }
-  .ver-btn { height: 44px; }
-  .ver-btn b { font-size: 11px; }
-  .platform-grid button { height: 60px; }
-  .platform-grid b { font-size: 9.5px; }
-  .platform-grid small { font-size: 6.5px; }
-  .console-release b { font-size: 7.5px; }
-  .console-release p { font-size: 8.5px; }
-  .console-release a { font-size: 7px; }
-  .console-foot { font-size: 8.5px; }
-  .aside-card { padding: 20px; }
-  .aside-label { font-size: 7.5px; }
-  .aside-system b { font-size: 11px; }
-  .aside-system span { font-size: 8px; }
-  .aside-lite b { font-size: 22px; }
-  .aside-lite p { font-size: 10px; }
-  .aside-alt { font-size: 8.5px; }
+  .console { padding: 32px; }
+  .console-tabs button { height: 34px; padding: 0 17px; font-size: 11.5px; }
+  .console-detect { font-size: 9.5px; }
+  .console-sync { font-size: 8px; }
+  .field-label { font-size: 10px; }
+  .download-big { padding: 22px 22px 21px 26px; }
+  .download-big b { font-size: 30px; }
+  .download-big small { font-size: 9.5px; }
+  .download-big > i { width: 50px; height: 50px; }
+  .console-note { font-size: 9px; }
+  .option-label { font-size: 10px; }
+  .ver-btn { height: 48px; }
+  .ver-btn b { font-size: 12px; }
+  .platform-grid button { height: 66px; }
+  .platform-grid b { font-size: 11px; }
+  .platform-grid small { font-size: 7.5px; }
+  .console-release b { font-size: 8.5px; }
+  .console-release p { font-size: 9.5px; }
+  .console-release a { font-size: 8px; }
+  .console-foot { font-size: 9.5px; }
+  .aside-card { padding: 22px; }
+  .aside-label { font-size: 9px; }
+  .aside-system b { font-size: 12.5px; }
+  .aside-system span { font-size: 9.5px; }
+  .aside-lite b { font-size: 25px; }
+  .aside-lite p { font-size: 11.5px; }
+  .aside-alt { font-size: 10px; }
 
-  .online h3 { font-size: 46px; }
-  .online p { font-size: 11.5px; }
-  .online-btn { height: 54px; font-size: 13px; }
+  .online h3 { font-size: 50px; }
+  .online p { font-size: 13px; }
+  .online-btn { height: 58px; font-size: 14px; }
 
-  .stage-meta span { font-size: 19px; }
-  .stage-meta small { font-size: 9.5px; }
-  .style-card { width: 320px; }
-  .style-card figcaption b { font-size: 16px; }
-  .style-card figcaption small { font-size: 6.5px; }
+  .stage-meta span { font-size: 22px; }
+  .stage-meta small { font-size: 11px; }
+  .style-row-head { font-size: 9px; }
+  .style-row-head b { font-size: 28px; }
+  .style-row-head a { font-size: 9px; }
+  .style-card { width: 340px; }
+  .style-card figcaption b { font-size: 18px; }
+  .style-card figcaption small { font-size: 7.5px; }
 
-  .feature-card { padding: 32px; min-height: 400px; }
-  .feature-index { font-size: 7.5px; }
-  .feature-card h3 { font-size: 29px; }
-  .feature-card p { font-size: 13.5px; line-height: 1.9; }
-  .feature-tags span { font-size: 9px; padding: 5px 8px; }
-  .feature-symbol { top: 28px; right: 30px; font-size: 38px; }
-  .feature-wide b { font-size: 52px; }
-  .feature-wide p { font-size: 12px; }
-  .feature-wide a { font-size: 9px; }
+  .feature-card { padding: 36px; min-height: 440px; }
+  .feature-index { font-size: 9px; }
+  .feature-card h3 { font-size: 34px; }
+  .feature-card p { font-size: 15.5px; line-height: 1.9; }
+  .feature-tags span { font-size: 10px; padding: 6px 9px; }
+  .feature-symbol { top: 30px; right: 32px; font-size: 42px; }
+  .feature-wide b { font-size: 58px; }
+  .feature-wide p { font-size: 13px; }
+  .feature-wide a { font-size: 10px; }
 
-  .lite-copy h2 { font-size: clamp(44px, 4.4vw, 56px); }
-  .lite-copy > p { font-size: 13.5px; }
-  .lite-stats b { font-size: 19px; }
-  .lite-list b { font-size: 11.5px; }
-  .lite-list small { font-size: 9.5px; }
+  .lite-copy h2 { font-size: clamp(48px, 4.7vw, 60px); }
+  .lite-copy > p { font-size: 15px; }
+  .lite-stats b { font-size: 22px; }
+  .lite-list b { font-size: 13px; }
+  .lite-list small { font-size: 11px; }
 
-  .filter { height: 32px; padding: 0 13px; font-size: 9px; }
-  .filter span { font-size: 6.5px; }
-  .mod-count { font-size: 7.5px; }
-  .mod-body { padding: 15px 15px 13px; }
-  .mod-kicker { font-size: 6.5px; }
-  .mod-title { font-size: 19px; }
-  .mod-title small { font-size: 6.5px; }
-  .mod-desc { font-size: 10.5px; }
-  .mod-foot { font-size: 8px; }
-  .mod-version { font-size: 6.5px; }
+  .filter { height: 34px; padding: 0 14px; font-size: 11px; }
+  .filter span { font-size: 7.5px; }
+  .mod-count { font-size: 9px; }
+  .mod-body { padding: 17px 16px 14px; }
+  .mod-kicker { font-size: 7.5px; }
+  .mod-title { font-size: 22px; }
+  .mod-title small { font-size: 7.5px; }
+  .mod-desc { font-size: 12px; }
+  .mod-foot { font-size: 9px; }
+  .mod-version { font-size: 7.5px; }
 
-  .archive-tabs button { height: 30px; font-size: 9px; }
-  .archive-bar > a { font-size: 7.5px; }
-  .archive-head { height: 36px; font-size: 7px; }
-  .archive-row { min-height: 62px; }
-  .ar-version { font-size: 13px; }
-  .ar-date { font-size: 8.5px; }
-  .ar-note { font-size: 10.5px; }
-  .ar-size { font-size: 8px; }
-  .ar-download { width: 26px; height: 26px; font-size: 11px; }
+  .archive-tabs button { height: 32px; font-size: 10.5px; }
+  .archive-bar > a { font-size: 9px; }
+  .archive-head { height: 40px; font-size: 8.5px; }
+  .archive-row { min-height: 74px; }
+  .ar-version { font-size: 16px; }
+  .ar-date { font-size: 9.5px; }
+  .ar-note { font-size: 12px; }
+  .ar-size { font-size: 9px; }
+  .ar-download { width: 30px; height: 30px; font-size: 12px; }
 
-  .cta p { font-size: 13px; }
-  .cta-note { font-size: 8px; }
-  .footer-cols a { font-size: 10.5px; }
-  .footer-cols span { font-size: 7px; }
-  .footer-brand p { font-size: 10.5px; }
-  .footer-bottom { font-size: 7px; }
+  .cta h2 { font-size: clamp(56px, 6.4vw, 92px); }
+  .cta p { font-size: 15px; }
+  .cta-note { font-size: 9.5px; }
+  .footer-cols a { font-size: 12px; }
+  .footer-cols span { font-size: 9px; }
+  .footer-brand p { font-size: 12px; }
+  .footer-bottom { font-size: 9px; }
+}
+
+/* Readability pass: micro labels and captions should stay legible at 100% zoom. */
+@media (min-width: 961px) {
+  .eyebrow { font-size: 10.5px; }
+  .head-copy p { font-size: 17px; }
+  .head-copy > span { font-size: 10px; }
+  .hero-meta { font-size: 9px; }
+  .hero-links { font-size: 12px; }
+  .console-detect { font-size: 10.5px; }
+  .console-sync { font-size: 9.5px; }
+  .console-tabs button { font-size: 12px; }
+  .field-label { font-size: 11px; }
+  .download-big b { font-size: 32px; }
+  .download-big small { font-size: 10.5px; }
+  .console-note { font-size: 10px; }
+  .option-label { font-size: 11px; }
+  .ver-btn b { font-size: 13px; }
+  .platform-grid b { font-size: 12px; }
+  .platform-grid small { font-size: 8.5px; }
+  .console-release b { font-size: 9px; }
+  .console-release p { font-size: 10.5px; }
+  .console-release a { font-size: 9px; }
+  .console-foot { font-size: 10.5px; }
+  .aside-label { font-size: 10px; }
+  .aside-system b { font-size: 13px; }
+  .aside-system span { font-size: 10.5px; }
+  .aside-lite p { font-size: 12.5px; }
+  .aside-alt { font-size: 11px; }
+
+  .online p { font-size: 14px; }
+  .style-row-head { font-size: 10px; }
+  .style-row-head a { font-size: 10px; }
+  .style-card figcaption small { font-size: 8.5px; }
+  .style-card figcaption span { font-size: 7.5px; }
+
+  .stage-meta small { font-size: 12px; }
+  .feature-card p { font-size: 16.5px; }
+  .feature-index { font-size: 10px; }
+  .feature-tags span { font-size: 10.5px; }
+  .feature-wide p { font-size: 14px; }
+  .feature-wide a { font-size: 10.5px; }
+  .lite-copy > p { font-size: 16px; }
+  .lite-list b { font-size: 14px; }
+  .lite-list small { font-size: 12px; }
+
+  .mod-kicker { font-size: 8.5px; }
+  .mod-title { font-size: 24px; }
+  .mod-title small { font-size: 8.5px; }
+  .mod-desc { font-size: 13px; }
+  .mod-foot { font-size: 10px; }
+  .mod-version { font-size: 8.5px; }
+  .filter { font-size: 12px; }
+  .mod-count { font-size: 10px; }
+
+  .archive-head { font-size: 10px; }
+  .ar-date { font-size: 10.5px; }
+  .ar-note { font-size: 13px; }
+  .ar-size { font-size: 10px; }
+  .archive-tabs button { font-size: 11.5px; }
+  .archive-bar > a { font-size: 10px; }
+
+  .cta p { font-size: 16px; }
+  .cta-note { font-size: 10px; }
+  .footer-cols a { font-size: 13px; }
+  .footer-cols span { font-size: 10px; }
+  .footer-brand p { font-size: 13px; }
+  .footer-bottom { font-size: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

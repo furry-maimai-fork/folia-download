@@ -38,7 +38,7 @@
   const styleData = window.FOLIA_STYLES || [];
   const styleCard = (item, i) => `
     <figure class="style-card">
-      <span class="style-img"><img src="${esc(item.image)}" alt="${esc(item.label)} 样式真实渲染" /></span>
+      <span class="style-img"><img src="${esc(item.image)}" alt="${esc(item.label)} 样式真实渲染" loading="${i < 8 ? 'eager' : 'lazy'}" decoding="async" width="600" height="338" /></span>
       <figcaption><b>${esc(item.label)}</b><small>${esc(item.tag)} ${String(i + 1).padStart(2, '0')}</small><span>${esc(item.id)}</span></figcaption>
     </figure>`;
 

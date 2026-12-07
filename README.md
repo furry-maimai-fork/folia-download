@@ -2,7 +2,8 @@
 
 以 Folia 官方首页的排版气质为参考，用「白瓷极简」方向做的一个下载站：巨大字标、浅淡的幽灵文字、克制的黑绿配色，以及一块真正可用的下载控制台。
 
-**在线地址：<https://furry-maimai-fork.github.io/folia-download/>**
+**在线地址：<https://dl.folia-ce.cn/>**  
+备用地址：<https://furry-maimai-fork.github.io/folia-download/>
 
 ![Folia 下载中心](previews/final-hero.png)
 
