@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
 const ROOT = process.cwd();
@@ -96,5 +96,18 @@ const payload = {
 };
 
 await mkdir(dirname(OUT), { recursive: true });
+
+// Keep the timestamp stable when nothing else changed, otherwise every scheduled
+// run would create an empty daily commit.
+try {
+  const previous = JSON.parse(await readFile(OUT, 'utf8'));
+  const fingerprint = (value) => JSON.stringify({ source: value.source, main: value.main, lite: value.lite });
+  if (fingerprint(previous) === fingerprint(payload)) {
+    payload.generatedAt = previous.generatedAt;
+  }
+} catch (error) {
+  // No readable previous snapshot; write a fresh one.
+}
+
 await writeFile(OUT, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
 console.log(`[sync] ${payload.main.tag} / ${payload.lite.tag} -> ${OUT}`);
