@@ -1,4 +1,4 @@
-/* Download route picker, latency probes and in-browser progress. */
+﻿/* Download route picker, latency probes and in-browser progress. */
 (() => {
   const modal = document.querySelector('[data-dlm]');
   if (!modal) return;
@@ -450,7 +450,13 @@
     }
   };
 
-  const openFor = (kind) => {
+  const waitForLatest = () => Promise.race([
+    window.FoliaLiveReady || Promise.resolve(),
+    new Promise((resolve) => window.setTimeout(resolve, 2500)),
+  ]);
+
+  const openFor = async (kind) => {
+    await waitForLatest();
     const D = window.FOLIA;
     if (!D) return;
     const channel = /lite|apk|android/i.test(kind || '') ? 'lite' : 'main';
