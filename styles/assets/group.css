@@ -82,11 +82,12 @@ body.group-open .group-dialog { transform: none; opacity: 1; }
 .group-selection b { font-weight: 500; color: var(--accent); }
 .group-selection small { font-family: var(--mono); font-size: 6.5px; color: var(--faint); letter-spacing: 0.02em; }
 .group-copy {
-  flex: none; height: 40px; padding: 0 18px; border-radius: 999px;
-  background: var(--ink); color: var(--paper); font-size: 10px;
-  transition: background 0.18s, transform 0.18s;
+  flex: none; height: 42px; padding: 0 21px; border-radius: 999px;
+  background: var(--ink); color: #f7f5f0; font-size: 11px; font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: background 0.18s, transform 0.18s, color 0.18s;
 }
-.group-copy:hover { background: var(--accent); transform: translateY(-1px); }
+.group-copy:hover { background: var(--accent); color: #fff; transform: translateY(-1px); }
 .group-toast {
   min-height: 18px; padding: 0 22px 9px; text-align: right;
   font-family: var(--mono); font-size: 6.5px; color: var(--accent); opacity: 0; transition: opacity 0.2s;
