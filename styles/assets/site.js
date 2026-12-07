@@ -34,6 +34,23 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  /* ---------- rendered style marquees ---------- */
+  const styleData = window.FOLIA_STYLES || [];
+  const styleCard = (item, i) => `
+    <figure class="style-card">
+      <span class="style-img"><img src="${esc(item.image)}" alt="${esc(item.label)} 样式真实渲染" /></span>
+      <figcaption><b>${esc(item.label)}</b><small>${esc(item.tag)} ${String(i + 1).padStart(2, '0')}</small><span>${esc(item.id)}</span></figcaption>
+    </figure>`;
+
+  $$('[data-style-track]').forEach((track) => {
+    const kind = track.dataset.styleTrack;
+    const list = styleData.filter((item) => item.kind === kind);
+    if (!list.length) return;
+    const cards = list.map(styleCard).join('');
+    track.innerHTML = `<div class="style-set">${cards}</div><div class="style-set" aria-hidden="true">${cards}</div>`;
+    track.style.setProperty('--style-duration', `${kind === 'builtin' ? 58 : 115}s`);
+  });
+
   /* ---------- mod grid ---------- */
   const grid = $('[data-mod-grid]');
   const filters = $('[data-mod-filters]');
@@ -202,8 +219,14 @@
       progress.style.transform = `scaleX(${p})`;
       progress.classList.toggle('is-on', window.scrollY > 24);
     }
-    if (p > 0.985 && motionReady && !reduceMotion) {
-      $$('[data-fly]').forEach((el) => el.classList.add('is-in'));
+    if (motionReady && !reduceMotion) {
+      $$('[data-fly]:not(.is-in)').forEach((el) => {
+        // Also reveal anything already scrolled past, so a fast jump never
+        // leaves a blank section behind the viewport.
+        if (el.getBoundingClientRect().top < window.innerHeight * 1.02) {
+          el.classList.add('is-in');
+        }
+      });
     }
     if (!reduceMotion) {
       const vh = window.innerHeight;

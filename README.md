@@ -8,6 +8,7 @@
 
 ## 它能做什么
 
+- **53 种真实样式渲染**：新增横向自动滚动的样式画廊，17 种内置歌词动画 + 36 个社区模组，全部使用真实渲染帧，悬停暂停，移动端同样滚动。
 - **最新发行版检测**：页面读取 `data/releases.json`，由 GitHub Action 每天从 GitHub Releases API 重新生成；启动时先显示内置快照，再同步最新 tag、安装包地址、体积与更新说明，失败时自动回退。
 - **在线体验**：首屏导航、Hero 文字链、独立黑金横条与页脚都提供 Bilibili Toy 在线版入口，免安装即可打开。
 - **自动识别系统**：Windows / macOS / Linux / Android，首屏按钮直接指向对应最新安装包；iOS 与 HarmonyOS 也可以选择，会明确显示「暂无发行版」并引导到在线体验。
@@ -19,7 +20,7 @@
 - **版本档案**：桌面版 / 精简版切换，当前版本高亮，历史备注与体积一目了然。
 - **完整展示**：全屏歌词截图、能力卡片、Lite 手机预览、版本记录与页脚资源入口。
 - **滚动动效**：区块、卡片与下载面板进入视口时以位移 + 模糊 + 缩放飞入，标题、能力卡和 CTA 分层错开；背景幽灵字与几何图形持续漂浮，滚动时产生视差，顶部有阅读进度线。
-- **QQ 交流群**：1–7 群选择弹窗，选中群后一键复制群号，并提示到 QQ 中搜索添加。
+- **QQ 交流群**：首屏「交流群」和页脚入口打开 1–7 群选择弹窗，选中群后一键复制群号，并提示到 QQ 中搜索添加。
 - **响应式**：桌面、平板、手机三档布局，移动端有独立菜单与堆叠式下载面板。
 
 ## 设计说明
@@ -40,6 +41,8 @@ styles/assets/data.js       版本与模组数据
 styles/assets/fonts/        子集化字体
 styles/assets/shots/        应用截图
 styles/assets/mods/         模组预览
+styles/assets/styles/       53 张真实样式渲染帧
+styles/assets/style-manifest.js  内置 / 社区样式清单
 data/releases.json          最新 Release 快照（自动生成）
 scripts/sync-releases.mjs   从 GitHub API 生成快照
 .github/workflows/          每日同步 + Pages

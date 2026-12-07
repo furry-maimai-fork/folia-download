@@ -58,11 +58,6 @@
     document.querySelectorAll('[data-live-version]').forEach((el) => { el.textContent = `v${D.latest.main}`; });
     document.querySelectorAll('[data-hero-version]').forEach((el) => { el.textContent = D.latest.main; });
     document.querySelectorAll('[data-hero-date]').forEach((el) => { el.textContent = date; });
-    document.querySelectorAll('[data-cta-version]').forEach((el) => { el.textContent = D.latest.main; });
-    document.querySelectorAll('[data-cta-size]').forEach((el) => { el.textContent = D.sizes.windows || D.limits.main; });
-    document.querySelectorAll('[data-latest-link]').forEach((a) => {
-      a.href = D.fileFor('main', 'windows', D.latest.main);
-    });
     document.querySelectorAll('[data-alt-link]').forEach((a) => {
       const key = a.dataset.altLink;
       const href = (D.assets.main && D.assets.main[key]) || D.fileFor('main', key, D.latest.main);

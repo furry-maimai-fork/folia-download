@@ -1,16 +1,7 @@
 /* QQ community group picker + clipboard. */
 (() => {
   const modal = document.querySelector('[data-group-modal]');
-  const fab = document.querySelector('.group-fab');
   if (!modal) return;
-
-  if (fab) {
-    const toggleFab = () => {
-      fab.classList.toggle('is-visible', window.scrollY > 420);
-    };
-    toggleFab();
-    window.addEventListener('scroll', toggleFab, { passive: true });
-  }
 
   const items = Array.from(modal.querySelectorAll('.group-item'));
   const copyBtn = modal.querySelector('[data-group-copy]');

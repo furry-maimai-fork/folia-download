@@ -39,6 +39,34 @@
   const channelDefaultPlatform = (channel) => (channel === 'lite' ? 'android' : (D.platformMeta[os] ? os : 'windows'));
   const instances = [];
 
+  const updateCta = () => {
+    const link = document.querySelector('[data-cta-download]');
+    if (!link) return;
+    const label = document.querySelector('[data-cta-label]');
+    const note = document.querySelector('[data-cta-note]');
+    const unavailable = os === 'ios' || os === 'harmony';
+    if (unavailable) {
+      link.href = 'https://www.bilibili.com/toy/foila';
+      link.classList.remove('is-unavailable');
+      link.removeAttribute('download');
+      link.setAttribute('aria-disabled', 'false');
+      if (label) label.textContent = '在线体验 Folia';
+      if (note) note.textContent = '该平台暂无安装包，可直接在线使用 · AGPL-3.0';
+      return;
+    }
+    const channel = os === 'android' ? 'lite' : 'main';
+    const platform = os === 'android' ? 'android' : os;
+    const meta = D.platformMeta[platform] || D.platformMeta.windows;
+    const name = channel === 'lite' ? 'Folia Lite' : 'Folia';
+    const size = channel === 'lite' ? D.sizes.android : (D.sizes[platform] || D.limits.main);
+    link.href = D.fileFor(channel, platform, D.latest[channel]);
+    link.classList.remove('is-unavailable');
+    link.setAttribute('download', '');
+    link.setAttribute('aria-disabled', 'false');
+    if (label) label.textContent = `下载 ${name} ${D.latest[channel]}`;
+    if (note) note.textContent = `${meta.label} 安装包 · ${size} · AGPL-3.0`;
+  };
+
   document.querySelectorAll('[data-dl-widget]').forEach((root) => {
     const state = {
       channel: initialChannel,
@@ -216,12 +244,15 @@
     instances.push({ state, render });
   });
 
+  updateCta();
+
   window.FoliaUI = {
     refresh() {
       instances.forEach(({ state, render }) => {
         if (state.autoVersion) state.version = D.latest[state.channel];
         render();
       });
+      updateCta();
     },
   };
 
