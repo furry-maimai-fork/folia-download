@@ -1,4 +1,4 @@
-/* Shared download interactions: OS detection, channel/platform/version pickers. */
+﻿/* Shared download interactions: OS detection, channel/platform/version pickers. */
 (() => {
   const D = window.FOLIA;
   if (!D) return;
@@ -16,12 +16,12 @@
 
   const os = detectOS();
   const osCopy = {
-    windows: { short: 'Windows', label: 'Windows · x64', matched: '已识别 Windows 64 位' },
-    macos: { short: 'macOS', label: 'macOS · arm64', matched: '已识别 macOS' },
-    linux: { short: 'Linux', label: 'Linux · amd64', matched: '已识别 Linux' },
-    android: { short: 'Android', label: 'Android', matched: '已识别 Android' },
-    ios: { short: 'iOS', label: 'iOS', matched: '已识别 iOS' },
-    harmony: { short: 'HarmonyOS', label: 'HarmonyOS', matched: '已识别 HarmonyOS' },
+    windows: { short: 'Windows', label: 'Windows 路 x64', matched: '宸茶瘑鍒?Windows 64 浣? },
+    macos: { short: 'macOS', label: 'macOS 路 arm64', matched: '宸茶瘑鍒?macOS' },
+    linux: { short: 'Linux', label: 'Linux 路 amd64', matched: '宸茶瘑鍒?Linux' },
+    android: { short: 'Android', label: 'Android', matched: '宸茶瘑鍒?Android' },
+    ios: { short: 'iOS', label: 'iOS', matched: '宸茶瘑鍒?iOS' },
+    harmony: { short: 'HarmonyOS', label: 'HarmonyOS', matched: '宸茶瘑鍒?HarmonyOS' },
   };
 
   const osCode = {
@@ -50,8 +50,8 @@
       link.classList.remove('is-unavailable');
       link.removeAttribute('download');
       link.setAttribute('aria-disabled', 'false');
-      if (label) label.textContent = '在线体验 Folia';
-      if (note) note.textContent = '该平台暂无安装包，可直接在线使用 · AGPL-3.0';
+      if (label) label.textContent = '鍦ㄧ嚎浣撻獙 Folia';
+      if (note) note.textContent = '璇ュ钩鍙版殏鏃犲畨瑁呭寘锛屽彲鐩存帴鍦ㄧ嚎浣跨敤 路 AGPL-3.0';
       return;
     }
     const channel = os === 'android' ? 'lite' : 'main';
@@ -63,8 +63,8 @@
     link.classList.remove('is-unavailable');
     link.setAttribute('download', '');
     link.setAttribute('aria-disabled', 'false');
-    if (label) label.textContent = `下载 ${name} ${D.latest[channel]}`;
-    if (note) note.textContent = `${meta.label} 安装包 · ${size} · AGPL-3.0`;
+    if (label) label.textContent = `涓嬭浇 ${name} ${D.latest[channel]}`;
+    if (note) note.textContent = `${meta.label} 瀹夎鍖?路 ${size} 路 AGPL-3.0`;
   };
 
   document.querySelectorAll('[data-dl-widget]').forEach((root) => {
@@ -103,12 +103,12 @@
       qa('[data-version-group]').forEach((group) => {
         const channel = group.dataset.versionGroup;
         const list = channel === 'lite' ? D.liteVersions : D.mainVersions;
-        const head = channel === 'lite' ? '安卓精简版 · 最近版本' : '桌面版 · 最近版本';
+        const head = channel === 'lite' ? '瀹夊崜绮剧畝鐗?路 鏈€杩戠増鏈? : '妗岄潰鐗?路 鏈€杩戠増鏈?;
         group.innerHTML = `<div class="ver-head">${head}</div>` + list.map((vd) => {
           const latest = vd.v === D.latest[channel];
           const active = vd.v === state.version;
           return `<button type="button" class="ver-item${active ? ' is-active' : ''}" data-version="${vd.v}">
-            <b>v${vd.v}</b><span>${latest ? '最新 · ' : ''}${vd.date}</span>
+            <b>v${vd.v}</b><span>${latest ? '鏈€鏂?路 ' : ''}${vd.date}</span>
           </button>`;
         }).join('');
         group.hidden = channel !== state.channel;
@@ -127,14 +127,14 @@
       const url = unavailable
         ? '#download'
         : geckoBranch
-          ? 'https://github.com/furry-maimai-fork/folia-lite/releases/download/gecko-poc-v1.2.3/Folia-Lite-Gecko-PoC-1.2.3-arm64.apk'
+          ? 'https://github.com/furry-maimai-fork/folia-lite/releases/download/gecko-poc-v1.2.3/Folia-Lite-Gecko-Release-1.2.3-arm64.apk'
           : D.fileFor(state.channel, state.platform, state.version);
-      const fileLabel = unavailable ? '暂无安装包' : (isLite ? 'APK 安装包' : meta.file);
+      const fileLabel = unavailable ? '鏆傛棤瀹夎鍖? : (isLite ? 'APK 瀹夎鍖? : meta.file);
       const latestSize = geckoBranch ? '189.3 MB' : (isLite ? D.sizes.android : (D.sizes[state.platform] || D.limits.main));
-      const size = unavailable ? '—' : (state.version === D.latest[state.channel] ? latestSize : (vd.size || '—'));
-      const title = unavailable ? `${meta.label} 暂无发行版` : `${name} ${state.version}`;
-      const label = unavailable ? `${meta.label} 暂无发行版` : `下载 ${name} ${state.version}`;
-      const detail = unavailable ? '暂无发行版' : meta.detail;
+      const size = unavailable ? '鈥? : (state.version === D.latest[state.channel] ? latestSize : (vd.size || '鈥?));
+      const title = unavailable ? `${meta.label} 鏆傛棤鍙戣鐗坄 : `${name} ${state.version}`;
+      const label = unavailable ? `${meta.label} 鏆傛棤鍙戣鐗坄 : `涓嬭浇 ${name} ${state.version}`;
+      const detail = unavailable ? '鏆傛棤鍙戣鐗? : meta.detail;
 
       qa('[data-download]').forEach((a) => {
         a.href = url;
@@ -155,13 +155,13 @@
       qa('[data-dl-file]').forEach((el) => { el.textContent = fileLabel; });
       qa('[data-dl-size]').forEach((el) => { el.textContent = size; });
       qa('[data-dl-platform]').forEach((el) => { el.textContent = detail; });
-      qa('[data-sha-note]').forEach((el) => { el.textContent = unavailable ? '暂无安装包' : 'SHA256 校验在 GitHub'; });
-      qa('[data-dl-os]').forEach((el) => { el.textContent = isLite && !unavailable ? 'Android 安装包' : detail; });
-      qa('[data-dl-channel]').forEach((el) => { el.textContent = isLite ? '安卓精简版' : '桌面完整版'; });
-      qa('[data-latest-note]').forEach((el) => { el.textContent = `最新 ${state.version} · ${vd.date}`; });
-      qa('[data-release-version]').forEach((el) => { el.textContent = unavailable ? '暂无' : `v${state.version}`; });
+      qa('[data-sha-note]').forEach((el) => { el.textContent = unavailable ? '鏆傛棤瀹夎鍖? : 'SHA256 鏍￠獙鍦?GitHub'; });
+      qa('[data-dl-os]').forEach((el) => { el.textContent = isLite && !unavailable ? 'Android 瀹夎鍖? : detail; });
+      qa('[data-dl-channel]').forEach((el) => { el.textContent = isLite ? '瀹夊崜绮剧畝鐗? : '妗岄潰瀹屾暣鐗?; });
+      qa('[data-latest-note]').forEach((el) => { el.textContent = `鏈€鏂?${state.version} 路 ${vd.date}`; });
+      qa('[data-release-version]').forEach((el) => { el.textContent = unavailable ? '鏆傛棤' : `v${state.version}`; });
       qa('[data-release-note]').forEach((el) => {
-        el.textContent = unavailable ? '该平台暂无发行版，可以先在线体验，或选择其他平台。' : vd.note;
+        el.textContent = unavailable ? '璇ュ钩鍙版殏鏃犲彂琛岀増锛屽彲浠ュ厛鍦ㄧ嚎浣撻獙锛屾垨閫夋嫨鍏朵粬骞冲彴銆? : vd.note;
       });
       qa('[data-version-btn]').forEach((el) => { el.textContent = `v${state.version}`; });
       qa('[data-version-current]').forEach((el) => { el.textContent = `v${state.version}`; });
@@ -244,7 +244,7 @@
       btn.addEventListener('click', () => {
         const row = q('[data-platform-row]');
         if (row) row.classList.toggle('is-open');
-        btn.textContent = row && row.classList.contains('is-open') ? '收起平台' : '所有平台';
+        btn.textContent = row && row.classList.contains('is-open') ? '鏀惰捣骞冲彴' : '鎵€鏈夊钩鍙?;
       });
     });
 
@@ -267,3 +267,4 @@
   const year = document.querySelectorAll('[data-year]');
   year.forEach((el) => { el.textContent = new Date().getFullYear(); });
 })();
+
