@@ -119,11 +119,18 @@
       const meta = D.platformMeta[state.platform] || D.platformMeta.windows;
       const vd = versionData(state.version);
       const isLite = state.channel === 'lite';
+      const branchRow = document.querySelector('[data-lite-branch-row]');
+      if (branchRow) branchRow.hidden = !isLite;
       const unavailable = meta.available === false;
       const name = isLite ? 'Folia Lite' : 'Folia';
-      const url = unavailable ? '#download' : D.fileFor(state.channel, state.platform, state.version);
+      const geckoBranch = isLite && window.__FOLIA_LITE_BRANCH === 'gecko' && state.version === D.latest.lite;
+      const url = unavailable
+        ? '#download'
+        : geckoBranch
+          ? 'https://github.com/furry-maimai-fork/folia-lite/releases/download/gecko-poc-v1.2.3/Folia-Lite-Gecko-PoC-1.2.3-arm64.apk'
+          : D.fileFor(state.channel, state.platform, state.version);
       const fileLabel = unavailable ? '暂无安装包' : (isLite ? 'APK 安装包' : meta.file);
-      const latestSize = isLite ? D.sizes.android : (D.sizes[state.platform] || D.limits.main);
+      const latestSize = geckoBranch ? '189.3 MB' : (isLite ? D.sizes.android : (D.sizes[state.platform] || D.limits.main));
       const size = unavailable ? '—' : (state.version === D.latest[state.channel] ? latestSize : (vd.size || '—'));
       const title = unavailable ? `${meta.label} 暂无发行版` : `${name} ${state.version}`;
       const label = unavailable ? `${meta.label} 暂无发行版` : `下载 ${name} ${state.version}`;

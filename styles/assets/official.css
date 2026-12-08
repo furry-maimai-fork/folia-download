@@ -181,29 +181,24 @@ h1, h2, h3, h4,
 .lite-list li { border-top-color: rgba(23, 23, 23, 0.1); }
 .lite-list > li > span { color: var(--ink); }
 .lite-list small { color: var(--faint); }
-.lite-branches {
-  display: inline-flex;
-  width: fit-content;
-  margin-top: 24px;
-  padding: 3px;
-  gap: 3px;
+.branch-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.branch-grid button {
+  appearance: none;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.7);
-}
-.lite-branches button {
-  appearance: none;
-  border: 0;
-  border-radius: 999px;
-  padding: 7px 16px;
-  background: transparent;
+  padding: 6px 13px;
+  background: #fff;
   color: var(--faint);
   font: inherit;
-  font-size: 11px;
+  font-size: 10px;
   cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease;
 }
-.lite-branches button.is-active {
+.branch-grid button.is-active {
+  border-color: var(--ink);
   background: var(--ink);
   color: var(--paper);
 }

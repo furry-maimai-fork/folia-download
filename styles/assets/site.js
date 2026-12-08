@@ -295,31 +295,45 @@
   }
 
   /* ---------- Lite download branch ---------- */
-  const liteDownload = $('[data-lite-download]');
+  const liteDownload = $('[data-download]');
+  const liteBranchRow = $('[data-lite-branch-row]');
   const liteBranchButtons = $$('[data-lite-branch]');
   const liteBranches = {
     stable: {
       url: 'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.3/Folia-Lite-1.2.3.apk',
+      size: '12.5 MB',
     },
     gecko: {
       url: 'https://github.com/furry-maimai-fork/folia-lite/releases/download/gecko-poc-v1.2.3/Folia-Lite-Gecko-PoC-1.2.3-arm64.apk',
+      size: '189.3 MB',
     },
   };
 
-  const applyLiteBranch = (branch) => {
+  const setLiteBranch = (branch) => {
     const next = liteBranches[branch] ? branch : 'stable';
+    window.__FOLIA_LITE_BRANCH = next;
     liteBranchButtons.forEach((button) => {
       const active = button.dataset.liteBranch === next;
       button.classList.toggle('is-active', active);
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
-    if (liteDownload) liteDownload.href = liteBranches[next].url;
+    if (liteDownload) {
+      liteDownload.href = liteBranches[next].url;
+      const size = document.querySelector('[data-dl-size]');
+      if (size) size.textContent = liteBranches[next].size;
+    }
     return next;
+  };
+
+  const syncLiteBranch = () => {
+    const lite = document.querySelector('[data-channel-btn].is-active')?.dataset.channel === 'lite';
+    if (liteBranchRow) liteBranchRow.hidden = !lite;
+    if (lite) setLiteBranch(window.__FOLIA_LITE_BRANCH || 'stable');
   };
 
   liteBranchButtons.forEach((button) => {
     button.addEventListener('click', () => {
-      const branch = applyLiteBranch(button.dataset.liteBranch || 'stable');
+      const branch = setLiteBranch(button.dataset.liteBranch || 'stable');
       const url = new URL(window.location.href);
       if (branch === 'stable') url.searchParams.delete('branch');
       else url.searchParams.set('branch', branch);
@@ -329,7 +343,13 @@
 
   if (liteBranchButtons.length) {
     const requested = new URLSearchParams(window.location.search).get('branch');
-    applyLiteBranch(requested === 'gecko' ? 'gecko' : 'stable');
+    window.__FOLIA_LITE_BRANCH = requested === 'gecko' ? 'gecko' : 'stable';
+    document.addEventListener('click', (event) => {
+      if (event.target.closest('[data-channel-btn], [data-platform-btn]')) {
+        window.setTimeout(syncLiteBranch, 0);
+      }
+    });
+    window.setTimeout(syncLiteBranch, 0);
   }
 
   const year = new Date().getFullYear();
