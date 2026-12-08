@@ -17,7 +17,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '1.2.3', date: '2026.12.07', latest: true, size: '12.5 MB',
+      v: '1.2.4', date: '2026.12.08', latest: true, size: '12.5 MB',
+      note: 'Gecko 分支与稳定版同包同版本；设置同步、频谱和浮层修复。',
+    },
+    {
+      v: '1.2.3', date: '2026.12.07', latest: false, size: '12.5 MB',
       note: '内置下载页：应用内选择加速线路、下载 APK 并拉起安装器。',
     },
     { v: '1.2.2', date: '2026.12.06', size: '12.5 MB', note: '全量模式、Android 10 黑条修复、合入社区 PR。' },
@@ -108,7 +112,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.2', lite: '1.2.3' },
+    latest: { main: '0.8.2', lite: '1.2.4' },
     assets: {},
     limits: { main: '255.4 MB', lite: '12.5 MB' },
     sizes: {
