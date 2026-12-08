@@ -132,6 +132,9 @@
       const fileLabel = unavailable ? '暂无安装包' : (isLite ? 'APK 安装包' : meta.file);
       const latestSize = geckoBranch ? '189.3 MB' : (isLite ? D.sizes.android : (D.sizes[state.platform] || D.limits.main));
       const size = unavailable ? '—' : (state.version === D.latest[state.channel] ? latestSize : (vd.size || '—'));
+      const downloadCount = isLite
+        ? (geckoBranch ? D.downloads?.lite?.gecko : D.downloads?.lite?.android)
+        : D.downloads?.main?.windows;
       const title = unavailable ? `${meta.label} 暂无发行版` : `${name} ${state.version}`;
       const label = unavailable ? `${meta.label} 暂无发行版` : `下载 ${name} ${state.version}`;
       const detail = unavailable ? '暂无发行版' : meta.detail;
@@ -154,6 +157,11 @@
       qa('[data-dl-version]').forEach((el) => { el.textContent = state.version; });
       qa('[data-dl-file]').forEach((el) => { el.textContent = fileLabel; });
       qa('[data-dl-size]').forEach((el) => { el.textContent = size; });
+      qa('[data-download-count]').forEach((el) => {
+        el.textContent = typeof downloadCount === 'number'
+          ? `累计下载 ${new Intl.NumberFormat('zh-CN').format(downloadCount)} 次`
+          : '';
+      });
       qa('[data-dl-platform]').forEach((el) => { el.textContent = detail; });
       qa('[data-sha-note]').forEach((el) => { el.textContent = unavailable ? '暂无安装包' : 'SHA256 校验在 GitHub'; });
       qa('[data-dl-os]').forEach((el) => { el.textContent = isLite && !unavailable ? 'Android 安装包' : detail; });

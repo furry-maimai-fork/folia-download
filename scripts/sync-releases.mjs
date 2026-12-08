@@ -68,21 +68,35 @@ const mainRelease = (release) => {
       macos: formatSize(macos?.size),
       linux: formatSize(linux?.size),
     },
+    downloads: {
+      windows: Number(windows?.download_count || 0),
+    },
   };
 };
 
 const liteRelease = (release) => {
   const tag = String(release.tag_name || '').replace(/^v/, '');
   const assets = release.assets || [];
-  const apk = asset(assets, (name) => name.endsWith('.apk'));
+  const stable = asset(assets, (name) => name.endsWith('.apk') && !/gecko/i.test(name));
+  const gecko = asset(assets, (name) => name.endsWith('.apk') && /gecko/i.test(name));
   return {
     tag,
     date: String(release.published_at || '').slice(0, 10).replaceAll('-', '.'),
     publishedAt: release.published_at,
     url: release.html_url,
     note: summaryFromBody(release.body),
-    assets: { android: apk?.browser_download_url || null },
-    sizes: { android: formatSize(apk?.size) },
+    assets: {
+      android: stable?.browser_download_url || null,
+      gecko: gecko?.browser_download_url || null,
+    },
+    sizes: {
+      android: formatSize(stable?.size),
+      gecko: formatSize(gecko?.size),
+    },
+    downloads: {
+      android: Number(stable?.download_count || 0),
+      gecko: Number(gecko?.download_count || 0),
+    },
   };
 };
 

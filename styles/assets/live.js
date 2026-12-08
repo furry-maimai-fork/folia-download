@@ -29,6 +29,7 @@
 
     D.latest[channel] = version;
     D.assets[channel] = rel.assets || {};
+    D.downloads[channel] = rel.downloads || {};
 
     list.forEach((item) => { item.latest = item.v === version; });
     const existing = list.find((item) => item.v === version);
@@ -106,6 +107,7 @@
   const normalizeRelease = (channel, release) => {
     const assets = {};
     const sizes = {};
+    const downloads = {};
     const list = Array.isArray(release.assets) ? release.assets : [];
     list.forEach((asset) => {
       const name = String(asset.name || '').toLowerCase();
@@ -113,12 +115,22 @@
       if (!url) return;
       if (channel === 'lite') {
         if (!name.endsWith('.apk')) return;
-        assets.android = url;
-        sizes.android = formatSize(asset.size);
+        const isGecko = name.includes('gecko');
+        if (isGecko) {
+          assets.gecko = url;
+          sizes.gecko = formatSize(asset.size);
+          downloads.gecko = Number(asset.download_count || 0);
+        } else {
+          assets.android = url;
+          sizes.android = formatSize(asset.size);
+          downloads.android = Number(asset.download_count || 0);
+        }
         return;
       }
-      if (name.endsWith('.exe')) assets.windows = url;
-      else if (name.endsWith('.dmg') && (name.includes('arm64') || name.includes('aarch64'))) assets.macos = url;
+      if (name.endsWith('.exe')) {
+        assets.windows = url;
+        downloads.windows = Number(asset.download_count || 0);
+      } else if (name.endsWith('.dmg') && (name.includes('arm64') || name.includes('aarch64'))) assets.macos = url;
       else if (name.endsWith('.dmg') && (name.includes('x64') || name.includes('intel') || name.includes('amd64'))) assets.macosIntel = url;
       else if (name.endsWith('.deb')) assets.linux = url;
       else if (name.endsWith('.rpm')) assets.linuxRpm = url;
@@ -137,6 +149,7 @@
       note: summaryFromBody(release.body),
       assets,
       sizes,
+      downloads,
     };
   };
 

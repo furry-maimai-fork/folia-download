@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T16:41:43.063Z",
+  "generatedAt": "2026-12-08T05:05:57.178Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.2",
@@ -19,19 +19,28 @@
       "windows": "255.4 MB",
       "macos": "286.8 MB",
       "linux": "255.8 MB"
+    },
+    "downloads": {
+      "windows": 128051
     }
   },
   "lite": {
     "tag": "1.2.4",
     "date": "2026.12.08",
-    "publishedAt": "2026-12-08T04:50:00Z",
+    "publishedAt": "2026-12-08T04:51:53Z",
     "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v1.2.4",
-    "note": "新增：内置下载页，在应用内选择加速线路、下载 APK 并拉起系统安装器。",
+    "note": "Folia Lite 1.2.4：稳定版与 GeckoView 版同包名、同一版本标签。稳定版使用系统 WebView；Gecko 版使用内置 GeckoView，包含本地资源服务、设置同步与完整原生桥。更新检测按资产名",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.4/Folia-Lite-1.2.4.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.4/Folia-Lite-1.2.4.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.4/Folia-Lite-Gecko-1.2.4-arm64.apk"
     },
     "sizes": {
-      "android": "12.5 MB"
+      "android": "12.5 MB",
+      "gecko": "187.3 MB"
+    },
+    "downloads": {
+      "android": 0,
+      "gecko": 0
     }
   }
 }

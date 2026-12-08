@@ -114,6 +114,7 @@ window.FOLIA = (() => {
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
     latest: { main: '0.8.2', lite: '1.2.4' },
     assets: {},
+    downloads: {},
     limits: { main: '255.4 MB', lite: '12.5 MB' },
     sizes: {
       windows: '255.4 MB', macos: '286.8 MB', linux: '255.8 MB', android: '12.5 MB',
