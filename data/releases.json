@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T12:48:32.854Z",
+  "generatedAt": "2026-12-08T13:05:27.617Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.2",
@@ -21,18 +21,18 @@
       "linux": "255.8 MB"
     },
     "downloads": {
-      "windows": 132109
+      "windows": 132369
     }
   },
   "lite": {
-    "tag": "1.2.5",
+    "tag": "1.2.6",
     "date": "2026.12.08",
-    "publishedAt": "2026-12-08T12:48:14Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v1.2.5",
-    "note": "Folia Lite 1.2.5：稳定版与 Gecko 内核版同包名、同标签；统一主题/模组设置快照，修正应用内分支下载、横屏选择保存、Gecko select 下拉框及多任务白屏。",
+    "publishedAt": "2026-12-08T13:05:11Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v1.2.6",
+    "note": "Folia Lite 1.2.6：全部设置改由 Kotlin SettingsStore 管理，移除 WebView localStorage 作为持久化来源；首次启动静默迁移旧数据。稳定版与 Gecko 版同包名、同标",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.5/Folia-Lite-1.2.5.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.5/Folia-Lite-Gecko-1.2.5-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.6/Folia-Lite-1.2.6.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.6/Folia-Lite-Gecko-1.2.6-arm64.apk"
     },
     "sizes": {
       "android": "12.5 MB",
