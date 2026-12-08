@@ -181,6 +181,32 @@ h1, h2, h3, h4,
 .lite-list li { border-top-color: rgba(23, 23, 23, 0.1); }
 .lite-list > li > span { color: var(--ink); }
 .lite-list small { color: var(--faint); }
+.lite-branches {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 24px;
+  padding: 3px;
+  gap: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+}
+.lite-branches button {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 16px;
+  background: transparent;
+  color: var(--faint);
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.lite-branches button.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
 .lite-badge {
   background: rgba(255, 255, 255, 0.78);
   border-color: rgba(23, 23, 23, 0.16);

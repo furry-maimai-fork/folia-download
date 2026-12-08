@@ -294,6 +294,44 @@
     });
   }
 
+  /* ---------- Lite download branch ---------- */
+  const liteDownload = $('[data-lite-download]');
+  const liteBranchButtons = $$('[data-lite-branch]');
+  const liteBranches = {
+    stable: {
+      url: 'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.3/Folia-Lite-1.2.3.apk',
+    },
+    gecko: {
+      url: 'https://github.com/furry-maimai-fork/folia-lite/releases/download/gecko-poc-v1.2.3/Folia-Lite-Gecko-PoC-1.2.3-arm64.apk',
+    },
+  };
+
+  const applyLiteBranch = (branch) => {
+    const next = liteBranches[branch] ? branch : 'stable';
+    liteBranchButtons.forEach((button) => {
+      const active = button.dataset.liteBranch === next;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    if (liteDownload) liteDownload.href = liteBranches[next].url;
+    return next;
+  };
+
+  liteBranchButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const branch = applyLiteBranch(button.dataset.liteBranch || 'stable');
+      const url = new URL(window.location.href);
+      if (branch === 'stable') url.searchParams.delete('branch');
+      else url.searchParams.set('branch', branch);
+      window.history.replaceState(null, '', url);
+    });
+  });
+
+  if (liteBranchButtons.length) {
+    const requested = new URLSearchParams(window.location.search).get('branch');
+    applyLiteBranch(requested === 'gecko' ? 'gecko' : 'stable');
+  }
+
   const year = new Date().getFullYear();
   $$('[data-year]').forEach((el) => { el.textContent = year; });
 })();
