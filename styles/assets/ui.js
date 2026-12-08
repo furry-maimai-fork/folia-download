@@ -132,7 +132,7 @@
       const url = unavailable
         ? '#download'
         : geckoBranch
-          ? 'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.4/Folia-Lite-Gecko-1.2.4-arm64.apk'
+          ? 'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.5/Folia-Lite-Gecko-1.2.5-arm64.apk'
           : D.fileFor(state.channel, state.platform, state.version);
       const fileLabel = unavailable ? '暂无安装包' : (isLite ? 'APK 安装包' : meta.file);
       const latestSize = geckoBranch ? '189.3 MB' : (isLite ? D.sizes.android : (D.sizes[state.platform] || D.limits.main));

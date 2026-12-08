@@ -17,7 +17,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '1.2.4', date: '2026.12.08', latest: true, size: '12.5 MB',
+      v: '1.2.5', date: '2026.12.08', latest: true, size: '12.5 MB',
+      note: '同包名稳定版/Gecko 版；统一主题快照、分支下载、横屏保存与下拉框修复。',
+    },
+    {
+      v: '1.2.4', date: '2026.12.08', latest: false, size: '12.5 MB',
       note: 'Gecko 分支与稳定版同包同版本；设置同步、频谱和浮层修复。',
     },
     {
@@ -112,7 +116,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.2', lite: '1.2.4' },
+    latest: { main: '0.8.2', lite: '1.2.5' },
     assets: {},
     downloads: {},
     limits: { main: '255.4 MB', lite: '12.5 MB' },
