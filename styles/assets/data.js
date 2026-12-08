@@ -17,7 +17,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '1.2.7', date: '2026.12.08', latest: true, size: '12.5 MB',
+      v: '1.2.8', date: '2026.12.08', latest: true, size: '12.5 MB',
+      note: '普通版模组安装改为原生异步任务；Kotlin SettingsStore 统一持久化并静默迁移旧数据。',
+    },
+    {
+      v: '1.2.7', date: '2026.12.08', latest: false, size: '12.5 MB',
       note: '重新打包稳定版/Gecko 版；Kotlin SettingsStore 统一持久化并静默迁移旧数据。',
     },
     {
@@ -124,7 +128,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.2', lite: '1.2.7' },
+    latest: { main: '0.8.2', lite: '1.2.8' },
     assets: {},
     downloads: {},
     limits: { main: '255.4 MB', lite: '12.5 MB' },

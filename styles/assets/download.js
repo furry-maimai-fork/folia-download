@@ -464,7 +464,7 @@
     const geckoBranch = channel === 'lite' && window.__FOLIA_LITE_BRANCH === 'gecko';
     const url = geckoBranch
       ? (D.assets.lite?.gecko ||
-        'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.7/Folia-Lite-Gecko-1.2.7-arm64.apk')
+        'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.8/Folia-Lite-Gecko-1.2.8-arm64.apk')
       : D.fileFor(channel, platform, D.latest[channel]);
     openModal({
       url,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T14:07:47.076Z",
+  "generatedAt": "2026-12-08T14:22:03.274Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.2",
@@ -21,18 +21,18 @@
       "linux": "255.8 MB"
     },
     "downloads": {
-      "windows": 133195
+      "windows": 133506
     }
   },
   "lite": {
-    "tag": "1.2.7",
+    "tag": "1.2.8",
     "date": "2026.12.08",
-    "publishedAt": "2026-12-08T14:07:31Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v1.2.7",
-    "note": "Folia Lite 1.2.7：重新打包稳定版与 Gecko 版；Kotlin SettingsStore 统一持久化，旧数据静默迁移；修复本地构建使用旧 Web 资源导致模组安装格式错误。",
+    "publishedAt": "2026-12-08T14:21:45Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v1.2.8",
+    "note": "Folia Lite 1.2.8：普通版模组安装改为原生异步任务；稳定版/Gecko 版同包名；设置统一由 Kotlin SettingsStore 管理。",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.7/Folia-Lite-1.2.7.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.7/Folia-Lite-Gecko-1.2.7-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.8/Folia-Lite-1.2.8.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.8/Folia-Lite-Gecko-1.2.8-arm64.apk"
     },
     "sizes": {
       "android": "12.5 MB",
