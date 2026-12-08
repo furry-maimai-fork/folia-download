@@ -1,4 +1,4 @@
-﻿/* Download route picker, latency probes and in-browser progress. */
+/* Download route picker, latency probes and in-browser progress. */
 (() => {
   const modal = document.querySelector('[data-dlm]');
   if (!modal) return;
@@ -461,11 +461,15 @@
     if (!D) return;
     const channel = /lite|apk|android/i.test(kind || '') ? 'lite' : 'main';
     const platform = channel === 'lite' ? 'android' : 'windows';
-    const url = D.fileFor(channel, platform, D.latest[channel]);
+    const geckoBranch = channel === 'lite' && window.__FOLIA_LITE_BRANCH === 'gecko';
+    const url = geckoBranch
+      ? (D.assets.lite?.gecko ||
+        'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.4/Folia-Lite-Gecko-1.2.4-arm64.apk')
+      : D.fileFor(channel, platform, D.latest[channel]);
     openModal({
       url,
       filename: filenameFromUrl(url),
-      size: channel === 'lite' ? D.sizes.android : D.sizes.windows,
+      size: geckoBranch ? '187.3 MB' : (channel === 'lite' ? D.sizes.android : D.sizes.windows),
     });
   };
 
