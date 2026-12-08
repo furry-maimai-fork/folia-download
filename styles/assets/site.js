@@ -329,11 +329,13 @@
     const lite = document.querySelector('[data-channel-btn].is-active')?.dataset.channel === 'lite';
     if (liteBranchRow) liteBranchRow.hidden = !lite;
     if (lite) setLiteBranch(window.__FOLIA_LITE_BRANCH || 'stable');
+    window.FoliaUI?.refresh();
   };
 
   liteBranchButtons.forEach((button) => {
     button.addEventListener('click', () => {
       const branch = setLiteBranch(button.dataset.liteBranch || 'stable');
+      window.FoliaUI?.refresh();
       const url = new URL(window.location.href);
       if (branch === 'stable') url.searchParams.delete('branch');
       else url.searchParams.set('branch', branch);
