@@ -36,7 +36,12 @@
 
   const initialChannel = os === 'android' ? 'lite' : 'main';
   const initialPlatform = os === 'android' ? 'android' : (D.platformMeta[os] ? os : 'windows');
-  const channelDefaultPlatform = (channel) => (channel === 'lite' ? 'android' : (D.platformMeta[os] ? os : 'windows'));
+  const channelDefaultPlatform = (channel) => {
+    if (channel === 'lite') return 'android';
+    // The desktop channel must never inherit the mobile APK platform.
+    if (os === 'android' || os === 'ios' || os === 'harmony') return 'windows';
+    return D.platformMeta[os] ? os : 'windows';
+  };
   const instances = [];
 
   const updateCta = () => {
