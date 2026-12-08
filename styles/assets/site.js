@@ -1,4 +1,4 @@
-﻿/* Folia download site 鈥?page chrome, mod grid, archive tabs. */
+/* Folia download site — page chrome, mod grid, archive tabs. */
 (() => {
   const D = window.FOLIA;
   if (!D) return;
@@ -38,7 +38,7 @@
   const styleData = window.FOLIA_STYLES || [];
   const styleCard = (item, i) => `
     <figure class="style-card">
-      <span class="style-img"><img src="${esc(item.image)}" alt="${esc(item.label)} 鏍峰紡鐪熷疄娓叉煋" loading="lazy" decoding="async" width="600" height="338" /></span>
+      <span class="style-img"><img src="${esc(item.image)}" alt="${esc(item.label)} 样式真实渲染" loading="lazy" decoding="async" width="600" height="338" /></span>
       <figcaption><b>${esc(item.label)}</b><small>${esc(item.tag)} ${String(i + 1).padStart(2, '0')}</small><span>${esc(item.id)}</span></figcaption>
     </figure>`;
 
@@ -73,26 +73,26 @@
   const grid = $('[data-mod-grid]');
   const filters = $('[data-mod-filters]');
   const count = $('[data-mod-count]');
-  const cats = ['鍏ㄩ儴', ...Array.from(new Set(D.mods.map((m) => m.category)))];
+  const cats = ['全部', ...Array.from(new Set(D.mods.map((m) => m.category)))];
 
   if (grid) {
     grid.innerHTML = D.mods.map((m) => `
       <a class="mod-card" href="${esc(m.url)}" target="_blank" rel="noreferrer" data-category="${esc(m.category)}">
         <span class="mod-media">
-          <img src="${asset(m.preview)}" alt="${esc(m.name)}妯＄粍棰勮" loading="lazy" decoding="async" />
+          <img src="${asset(m.preview)}" alt="${esc(m.name)}模组预览" loading="lazy" decoding="async" />
           <span class="mod-version">v${esc(m.version)}</span>
         </span>
         <span class="mod-body">
           <span class="mod-kicker"><i style="background:${esc(m.accent)}"></i>${esc(m.category)}<em>${esc(m.author)}</em></span>
           <span class="mod-title">${esc(m.name)}<small>${esc(m.en)}</small></span>
           <span class="mod-desc">${esc(m.desc)}</span>
-          <span class="mod-foot"><span>${esc(m.size)}</span><b>涓嬭浇 ZIP <i>鈫?/i></b></span>
+          <span class="mod-foot"><span>${esc(m.size)}</span><b>下载 ZIP <i>↓</i></b></span>
         </span>
       </a>`).join('');
 
     if (filters) {
       filters.innerHTML = cats.map((c, i) => {
-        const n = c === '鍏ㄩ儴' ? D.mods.length : D.mods.filter((m) => m.category === c).length;
+        const n = c === '全部' ? D.mods.length : D.mods.filter((m) => m.category === c).length;
         return `<button type="button" class="filter${i === 0 ? ' is-active' : ''}" data-filter="${esc(c)}">${esc(c)}<span>${n}</span></button>`;
       }).join('');
 
@@ -102,15 +102,15 @@
         const filter = btn.dataset.filter;
         $$('.filter', filters).forEach((b) => b.classList.toggle('is-active', b === btn));
         $$('.mod-card', grid).forEach((card) => {
-          card.hidden = filter !== '鍏ㄩ儴' && card.dataset.category !== filter;
+          card.hidden = filter !== '全部' && card.dataset.category !== filter;
         });
         if (count) {
-          const n = filter === '鍏ㄩ儴' ? D.mods.length : D.mods.filter((m) => m.category === filter).length;
-          count.textContent = `${n} 涓ā缁刞;
+          const n = filter === '全部' ? D.mods.length : D.mods.filter((m) => m.category === filter).length;
+          count.textContent = `${n} 个模组`;
         }
       });
     }
-    if (count) count.textContent = `${D.mods.length} 涓ā缁刞;
+    if (count) count.textContent = `${D.mods.length} 个模组`;
   }
 
   /* ---------- archive tabs ---------- */
@@ -120,7 +120,7 @@
   const archiveHint = $('[data-archive-hint]');
   let currentArchive = 'main';
 
-  const platformLabel = (channel) => (channel === 'lite' ? 'Android 路 APK' : 'Windows 路 EXE');
+  const platformLabel = (channel) => (channel === 'lite' ? 'Android · APK' : 'Windows · EXE');
 
   const renderArchive = (channel) => {
     if (!table) return;
@@ -135,11 +135,11 @@
         ? D.fileFor('lite', 'android', ver.v)
         : D.fileFor('main', 'windows', ver.v);
       return `<a class="archive-row${ver.latest ? ' is-latest' : ''}" href="${esc(url)}">
-        <span class="ar-version">${esc(ver.v)}${ver.latest ? '<i>鏈€鏂?/i>' : ''}</span>
+        <span class="ar-version">${esc(ver.v)}${ver.latest ? '<i>最新</i>' : ''}</span>
         <span class="ar-date">${esc(ver.date)}</span>
         <span class="ar-note">${esc(ver.note)}</span>
         <span class="ar-size">${esc(ver.size)}</span>
-        <span class="ar-download" aria-hidden="true">鈫?/span>
+        <span class="ar-download" aria-hidden="true">↓</span>
       </a>`;
     }).join('');
     if (archiveTabs) {
@@ -355,4 +355,3 @@
   const year = new Date().getFullYear();
   $$('[data-year]').forEach((el) => { el.textContent = year; });
 })();
-
