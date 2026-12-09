@@ -312,7 +312,7 @@
     const geckoBranch = channel === 'lite' && window.__FOLIA_LITE_BRANCH === 'gecko';
     const url = geckoBranch
       ? (D.assets.lite?.gecko ||
-        'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.8/Folia-Lite-Gecko-1.2.8-arm64.apk')
+        'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.9/Folia-Lite-Gecko-1.2.9-arm64.apk')
       : D.fileFor(channel, platform, D.latest[channel]);
     return {
       url,
@@ -408,88 +408,23 @@
     const proxy = PROXIES.find((p) => p.id === selected.id);
     if (!proxy) return;
 
+    const url = proxy.prefix + state.url;
     if (nativeApp?.start) {
-      startNative(proxy.prefix + state.url, `由 Folia Lite 下载 · ${proxy.name} · ${proxy.host}`);
-      return;
-    }
-
-    let handle = null;
-    if ('showSaveFilePicker' in window) {
       try {
-        handle = await window.showSaveFilePicker({ suggestedName: state.filename });
+        nativeApp.start(url, state.filename);
+        notifyStarted();
+        closeModal();
       } catch (error) {
-        if (error?.name === 'AbortError') return;
-        setStatus('浏览器不允许写入文件，已取消。', 'error');
-        return;
+        notifyStarted(`无法开始下载：${error?.message || '未知错误'}`);
       }
-    }
-
-    const total = parseSize(state.sizeText);
-    if (!handle && total > 96 * 1024 ** 2) {
-      setStatus('当前浏览器不支持分块写入大文件，已切换官方直连。', 'error');
-      startDirect();
       return;
     }
 
-    state.active = true;
-    state.controller = new AbortController();
-    modal.classList.add('is-downloading');
-    setView('progress');
-    progressTitle.textContent = '正在下载';
-    progressName.textContent = state.filename;
-    routeEl.textContent = `正在通过 ${proxy.name} · ${proxy.host}`;
-    setStatus('连接中…');
-    setProgress(0, total || 0, 0, 0, 0);
-    const started = performance.now();
-    let received = 0;
-    let lastPaint = 0;
-    let chunks = [];
-    try {
-      if (handle) state.writable = await handle.createWritable();
-      const response = await fetch(proxy.prefix + state.url, {
-        signal: state.controller.signal,
-        credentials: 'omit',
-        cache: 'no-store',
-      });
-      if (!response.ok || !response.body) throw new Error(`HTTP ${response.status}`);
-      setStatus('正在下载…');
-      const headerTotal = Number(response.headers.get('content-length')) || 0;
-      const actualTotal = headerTotal || total || 0;
-      const reader = response.body.getReader();
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        if (!value) continue;
-        received += value.byteLength;
-        if (state.writable) await state.writable.write(value);
-        else chunks.push(value);
-        const now = performance.now();
-        if (now - lastPaint > 100) {
-          lastPaint = now;
-          const seconds = Math.max(0.2, (now - started) / 1000);
-          const speed = received / seconds;
-          const percent = actualTotal ? (received / actualTotal) * 100 : null;
-          setProgress(received, actualTotal, speed, actualTotal ? (actualTotal - received) / Math.max(1, speed) : 0, percent);
-        }
-      }
-      if (!state.writable) {
-        const blob = new Blob(chunks, { type: response.headers.get('content-type') || 'application/octet-stream' });
-        state.objectUrl = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = state.objectUrl;
-        a.download = state.filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      }
-      chunks = [];
-      await finishDownload(received);
-    } catch (error) {
-      if (error?.name === 'AbortError') return;
-      failDownload(`下载失败：${error?.message || '网络连接中断'}。可关闭后改用官方直连。`);
-    } finally {
-      state.controller = null;
-    }
+    // Keep the selected acceleration node, but hand the actual transfer to
+    // the browser. No save picker and no custom progress UI.
+    triggerBrowserDownload(url, state.filename);
+    notifyStarted();
+    closeModal();
   };
 
   const waitForLatest = () => Promise.race([
@@ -509,8 +444,7 @@
       }
       return;
     }
-    // No custom progress / save picker: hand the URL to the browser.
-    triggerBrowserDownload(info.url, info.filename);
+    openModal(info);
   };
 
   document.addEventListener('click', (event) => {
@@ -524,17 +458,18 @@
     if (!anchor || anchor.closest('[data-dlm]')) return;
     if (!/\/releases\/download\//.test(anchor.href)) return;
     if (anchor.dataset.dlmBypass === 'true') return;
-    // Website visitors: let the browser own the download. No save dialog,
-    // no custom progress modal. Only the in-app bridge needs interception.
-    if (!nativeApp?.start) return;
     event.preventDefault();
-    const meta = fileMeta(anchor);
-    try {
-      nativeApp.start(anchor.href, meta.filename);
-      notifyStarted();
-    } catch (error) {
-      notifyStarted(`无法开始下载：${error?.message || '未知错误'}`);
+    if (nativeApp?.start) {
+      const meta = fileMeta(anchor);
+      try {
+        nativeApp.start(anchor.href, meta.filename);
+        notifyStarted();
+      } catch (error) {
+        notifyStarted(`无法开始下载：${error?.message || '未知错误'}`);
+      }
+      return;
     }
+    openModal(anchor);
   });
 
   modal.querySelectorAll('[data-dlm-close]').forEach((el) => el.addEventListener('click', closeModal));

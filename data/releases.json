@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T05:55:59.532Z",
+  "generatedAt": "2026-12-09T07:11:42.982Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.2",
@@ -21,26 +21,26 @@
       "linux": "255.8 MB"
     },
     "downloads": {
-      "windows": 137024
+      "windows": 137566
     }
   },
   "lite": {
-    "tag": "1.2.8",
-    "date": "2026.12.08",
-    "publishedAt": "2026-12-08T14:21:45Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v1.2.8",
-    "note": "Folia Lite 1.2.8：普通版模组安装改为原生异步任务；稳定版/Gecko 版同包名；设置统一由 Kotlin SettingsStore 管理。",
+    "tag": "1.2.9",
+    "date": "2026.12.09",
+    "publishedAt": "2026-12-09T07:11:26Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v1.2.9",
+    "note": "Folia Lite 1.2.9：新增播放页双击暂停与左右滑动切歌，默认开启，可在播放与屏幕中关闭；模组改为纯视觉层，不再拦截点击；模组/动画/背景设置支持恢复默认；设置继续由 Kotlin SettingsStore ",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.8/Folia-Lite-1.2.8.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.8/Folia-Lite-Gecko-1.2.8-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.9/Folia-Lite-1.2.9.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.9/Folia-Lite-Gecko-1.2.9-arm64.apk"
     },
     "sizes": {
       "android": "12.5 MB",
       "gecko": "187.3 MB"
     },
     "downloads": {
-      "android": 404,
-      "gecko": 48
+      "android": 0,
+      "gecko": 0
     }
   }
 }
