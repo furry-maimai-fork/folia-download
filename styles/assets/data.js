@@ -17,7 +17,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '1.2.9', date: '2026.12.09', latest: true, size: '12.5 MB',
+      v: '1.2.10', date: '2026.12.09', latest: true, size: '12.5 MB',
+      note: '播放手势、白/黑名单应用过滤、汽水歌词 70% 匹配与歌词时钟防抖；模组/动画参数支持恢复默认。',
+    },
+    {
+      v: '1.2.9', date: '2026.12.09', latest: false, size: '12.5 MB',
       note: '播放页双击暂停、滑动切歌（默认开启，可关闭）；模组纯视觉层不拦截点击；模组/动画参数支持恢复默认。',
     },
     {
@@ -132,7 +136,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.2', lite: '1.2.9' },
+    latest: { main: '0.8.2', lite: '1.2.10' },
     assets: {},
     downloads: {},
     limits: { main: '255.4 MB', lite: '12.5 MB' },

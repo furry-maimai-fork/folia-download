@@ -300,11 +300,11 @@
   const liteBranchButtons = $$('[data-lite-branch]');
   const liteBranches = {
     stable: {
-      url: 'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.9/Folia-Lite-1.2.9.apk',
+      url: 'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.10/Folia-Lite-1.2.10.apk',
       size: '12.5 MB',
     },
     gecko: {
-      url: 'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.9/Folia-Lite-Gecko-1.2.9-arm64.apk',
+      url: 'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.10/Folia-Lite-Gecko-1.2.10-arm64.apk',
       size: '187.4 MB',
     },
   };
