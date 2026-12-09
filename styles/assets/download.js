@@ -298,6 +298,7 @@
     a.href = url;
     a.download = filename || filenameFromUrl(url);
     a.rel = 'noreferrer';
+    a.dataset.dlmBypass = 'true';
     document.body.appendChild(a);
     a.click();
     a.remove();
