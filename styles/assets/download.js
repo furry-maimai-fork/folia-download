@@ -279,6 +279,48 @@
     runProbes();
   };
 
+  const notifyStarted = (text = '已开始下载') => {
+    const el = document.createElement('div');
+    el.textContent = text;
+    el.setAttribute('role', 'status');
+    Object.assign(el.style, {
+      position: 'fixed', left: '50%', bottom: '28px', transform: 'translateX(-50%)',
+      zIndex: '9999', padding: '9px 16px', borderRadius: '999px',
+      background: 'rgba(24,24,22,.92)', color: '#fff', fontSize: '12px',
+      boxShadow: '0 8px 28px rgba(0,0,0,.22)', pointerEvents: 'none',
+    });
+    document.body.appendChild(el);
+    window.setTimeout(() => el.remove(), 1800);
+  };
+
+  const triggerBrowserDownload = (url, filename) => {
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename || filenameFromUrl(url);
+    a.rel = 'noreferrer';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
+
+  const resolveDownload = async (kind) => {
+    await waitForLatest();
+    const D = window.FOLIA;
+    if (!D) return null;
+    const channel = /lite|apk|android/i.test(kind || '') ? 'lite' : 'main';
+    const platform = channel === 'lite' ? 'android' : 'windows';
+    const geckoBranch = channel === 'lite' && window.__FOLIA_LITE_BRANCH === 'gecko';
+    const url = geckoBranch
+      ? (D.assets.lite?.gecko ||
+        'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.8/Folia-Lite-Gecko-1.2.8-arm64.apk')
+      : D.fileFor(channel, platform, D.latest[channel]);
+    return {
+      url,
+      filename: filenameFromUrl(url),
+      size: geckoBranch ? '187.3 MB' : (channel === 'lite' ? D.sizes.android : D.sizes.windows),
+    };
+  };
+
   const closeModal = () => {
     if (state.active) return;
     modal.classList.remove('is-open');
@@ -456,36 +498,43 @@
   ]);
 
   const openFor = async (kind) => {
-    await waitForLatest();
-    const D = window.FOLIA;
-    if (!D) return;
-    const channel = /lite|apk|android/i.test(kind || '') ? 'lite' : 'main';
-    const platform = channel === 'lite' ? 'android' : 'windows';
-    const geckoBranch = channel === 'lite' && window.__FOLIA_LITE_BRANCH === 'gecko';
-    const url = geckoBranch
-      ? (D.assets.lite?.gecko ||
-        'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.2.8/Folia-Lite-Gecko-1.2.8-arm64.apk')
-      : D.fileFor(channel, platform, D.latest[channel]);
-    openModal({
-      url,
-      filename: filenameFromUrl(url),
-      size: geckoBranch ? '187.3 MB' : (channel === 'lite' ? D.sizes.android : D.sizes.windows),
-    });
+    const info = await resolveDownload(kind);
+    if (!info) return;
+    if (nativeApp?.start) {
+      try {
+        nativeApp.start(info.url, info.filename);
+        notifyStarted();
+      } catch (error) {
+        notifyStarted(`无法开始下载：${error?.message || '未知错误'}`);
+      }
+      return;
+    }
+    // No custom progress / save picker: hand the URL to the browser.
+    triggerBrowserDownload(info.url, info.filename);
   };
 
   document.addEventListener('click', (event) => {
     const route = event.target.closest('[data-download-route]');
     if (route && !event.target.closest('[data-dlm]')) {
       event.preventDefault();
-      openFor(route.dataset.downloadRoute);
+      void openFor(route.dataset.downloadRoute);
       return;
     }
     const anchor = event.target.closest('a[href]');
     if (!anchor || anchor.closest('[data-dlm]')) return;
     if (!/\/releases\/download\//.test(anchor.href)) return;
     if (anchor.dataset.dlmBypass === 'true') return;
+    // Website visitors: let the browser own the download. No save dialog,
+    // no custom progress modal. Only the in-app bridge needs interception.
+    if (!nativeApp?.start) return;
     event.preventDefault();
-    openModal(anchor);
+    const meta = fileMeta(anchor);
+    try {
+      nativeApp.start(anchor.href, meta.filename);
+      notifyStarted();
+    } catch (error) {
+      notifyStarted(`无法开始下载：${error?.message || '未知错误'}`);
+    }
   });
 
   modal.querySelectorAll('[data-dlm-close]').forEach((el) => el.addEventListener('click', closeModal));
@@ -523,7 +572,7 @@
   if (entry) {
     const clean = window.location.pathname + window.location.hash;
     try { window.history.replaceState(null, '', clean); } catch { /* file:// */ }
-    window.setTimeout(() => openFor(entry), 350);
+    window.setTimeout(() => void openFor(entry), 350);
   }
 
   document.addEventListener('keydown', (event) => {
