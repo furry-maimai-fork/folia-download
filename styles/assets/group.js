@@ -19,11 +19,35 @@
   const selectedHint = modal.querySelector('[data-group-hint]');
   const toast = modal.querySelector('[data-group-toast]');
   const dialog = modal.querySelector('.group-dialog');
+  const previewBtn = modal.querySelector('[data-group-preview]');
   let items = Array.from(modal.querySelectorAll('.group-item'));
   let selected = items.find((item) => item.classList.contains('is-selected')) || items[0];
   let lastFocus = null;
   let toastTimer = 0;
   let loading = false;
+  let previewLoading = false;
+
+  const preview = document.createElement('div');
+  preview.className = 'group-preview';
+  preview.setAttribute('data-group-preview-panel', '');
+  preview.setAttribute('aria-hidden', 'true');
+  preview.innerHTML = `
+    <div class="group-preview-backdrop" data-group-preview-close></div>
+    <div class="group-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="groupPreviewTitle">
+      <div class="group-preview-head">
+        <div>
+          <span class="group-kicker">GROUP PREVIEW / READ ONLY</span>
+          <h2 id="groupPreviewTitle">群聊预览 <small>最近 20 条</small></h2>
+        </div>
+        <button class="group-close" type="button" data-group-preview-close aria-label="关闭群聊预览">
+          <span></span><span></span>
+        </button>
+      </div>
+      <p class="group-preview-note">只读预览，不能发言。只显示图片、视频和应用分享。</p>
+      <div class="group-preview-body" data-group-preview-body></div>
+    </div>`;
+  modal.appendChild(preview);
+  const previewBody = preview.querySelector('[data-group-preview-body]');
 
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -38,7 +62,11 @@
       el.setAttribute('aria-selected', String(on));
     });
     if (selectedLabel) selectedLabel.textContent = item.dataset.groupLabel;
-    if (selectedHint) selectedHint.textContent = `群号 ${item.dataset.group} · 在 QQ 中搜索添加`;
+    if (selectedHint) {
+      selectedHint.textContent = item.classList.contains('is-full')
+        ? `群号 ${item.dataset.group} · 群已满，可预览或复制群号`
+        : `群号 ${item.dataset.group} · 在 QQ 中搜索添加`;
+    }
   };
 
   const replaceItems = (next) => {
@@ -57,7 +85,7 @@
       const label = `${index + 1} 群`;
       const full = Boolean(group.full);
       return `
-        <button type="button" class="group-item${full ? ' is-full' : ''}" data-group="${esc(group.id)}" data-group-label="${esc(label)}" aria-selected="false"${full ? ' disabled' : ''}>
+        <button type="button" class="group-item${full ? ' is-full' : ''}" data-group="${esc(group.id)}" data-group-label="${esc(label)}" aria-selected="false">
           <span class="g-id">${String(index + 1).padStart(2, '0')}</span>
           <span class="g-name">${esc(group.name || label)}${full ? '<em class="g-full">已满</em>' : ''}</span>
           <span class="g-number">${esc(group.id)}${esc(meta)}</span>
@@ -94,6 +122,77 @@
     } finally {
       window.clearTimeout(timer);
       loading = false;
+    }
+  };
+
+  const roleLabel = (role) => role === 'owner' ? '群主' : role === 'admin' ? '管理员' : '';
+
+  const previewCard = (item) => {
+    const role = roleLabel(item.role);
+    const name = item.sender || '群友';
+    const initial = name.slice(0, 1) || '群';
+    const avatar = item.avatar
+      ? `<img class="gp-avatar" src="${esc(item.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+      : `<span class="gp-avatar gp-avatar-fallback">${esc(initial)}</span>`;
+    let media = '';
+    if (item.type === 'image' && item.url) {
+      media = `<img class="gp-media" src="${esc(item.url)}" alt="群聊图片" loading="lazy" referrerpolicy="no-referrer">`;
+    } else if (item.type === 'video') {
+      media = `<div class="gp-media gp-video">${item.thumb ? `<img src="${esc(item.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<span>▶</span></div>`;
+    } else {
+      media = `<div class="gp-app"><span>APP</span><b>${esc(item.title || '应用分享')}</b></div>`;
+    }
+    return `
+      <article class="gp-card">
+        <div class="gp-meta">
+          ${avatar}
+          <div class="gp-person"><b>${esc(name)}</b>${role ? `<em class="gp-role is-${esc(item.role)}">${role}</em>` : ''}</div>
+        </div>
+        ${media}
+      </article>`;
+  };
+
+  const renderPreview = (items) => {
+    if (!previewBody) return;
+    if (!items || items.length === 0) {
+      previewBody.innerHTML = '<div class="gp-empty">最近 20 条里没有图片、视频或应用分享。</div>';
+      return;
+    }
+    previewBody.innerHTML = `<div class="gp-grid">${items.map(previewCard).join('')}</div>`;
+  };
+
+  const closePreview = () => {
+    preview.classList.remove('is-open');
+    preview.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('group-preview-open');
+    previewBtn?.focus();
+  };
+
+  const openPreview = async () => {
+    if (!selected || !previewBody || previewLoading) return;
+    const groupId = selected.dataset.group;
+    preview.classList.add('is-open');
+    preview.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('group-preview-open');
+    previewBody.innerHTML = '<div class="gp-loading">正在读取群聊预览…</div>';
+    previewLoading = true;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 5000);
+    try {
+      const base = GROUP_API.replace(/\/$/, '');
+      const response = await fetch(`${base}/messages?id=${encodeURIComponent(groupId)}&limit=20`, {
+        signal: controller.signal,
+        headers: { accept: 'application/json' },
+        cache: 'no-store',
+      });
+      const data = await response.json();
+      if (!response.ok || !data?.ok) throw new Error(data?.error || 'preview-failed');
+      renderPreview(data.items);
+    } catch {
+      previewBody.innerHTML = '<div class="gp-empty">暂时无法读取群聊预览，可以复制群号后到 QQ 里查看。</div>';
+    } finally {
+      window.clearTimeout(timer);
+      previewLoading = false;
     }
   };
 
@@ -150,9 +249,15 @@
       open();
       return;
     }
+    if (event.target.closest('[data-group-preview-close]')) {
+      event.preventDefault();
+      closePreview();
+      return;
+    }
     if (event.target.closest('[data-group-close]')) {
       event.preventDefault();
-      close();
+      if (preview.classList.contains('is-open')) closePreview();
+      else close();
     }
   });
 
@@ -163,17 +268,29 @@
     });
   });
 
+  previewBtn?.addEventListener('click', () => {
+    void openPreview();
+  });
+
   copyBtn?.addEventListener('click', async () => {
     if (!selected) return;
     const number = selected.dataset.group;
+    const full = selected.classList.contains('is-full');
     const ok = await copyText(number);
-    showToast(ok ? `已复制 ${number}，打开 QQ 粘贴添加` : `复制失败，请手动选择 ${number}`);
+    if (!ok) {
+      showToast(`复制失败，请手动选择 ${number}`);
+      return;
+    }
+    showToast(full
+      ? `该群已满，已复制 ${number}；可以先预览群聊或选择其他群`
+      : `已复制 ${number}，打开 QQ 粘贴添加`);
   });
 
   document.addEventListener('keydown', (event) => {
     if (!document.body.classList.contains('group-open')) return;
     if (event.key === 'Escape') {
-      close();
+      if (preview.classList.contains('is-open')) closePreview();
+      else close();
       return;
     }
     if (event.key !== 'Tab' || !dialog) return;
