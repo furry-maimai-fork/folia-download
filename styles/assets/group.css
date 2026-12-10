@@ -59,6 +59,21 @@ body.group-open .group-dialog { transform: none; opacity: 1; }
 .group-item.is-selected .g-check { opacity: 1; }
 .group-item.is-selected .g-name { color: var(--accent); }
 .group-item.is-selected .g-number { color: #4b6a55; }
+.group-item.is-full { cursor: not-allowed; opacity: 0.62; }
+.group-item.is-full:hover { background: transparent; }
+.g-full {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: #e9e6dc;
+  color: #8b6254;
+  font-family: var(--mono);
+  font-size: 6px;
+  font-style: normal;
+  font-weight: 500;
+  vertical-align: 1px;
+}
 .group-foot {
   display: flex; align-items: center; justify-content: space-between; gap: 18px;
   padding: 15px 22px 14px; border-top: 1px solid var(--line);
