@@ -10,7 +10,9 @@
   const modal = document.querySelector('[data-group-modal]');
   if (!modal) return;
 
-  const GROUP_API = 'https://qq.folia-ce.cn/folia/groups';
+  // Reverse proxy (https://qq.folia-ce.cn) or a direct :5141 endpoint can be
+  // injected on the page; static fallback keeps the dialog usable either way.
+  const GROUP_API = window.FOLIA_GROUP_API || 'https://qq.folia-ce.cn/folia/groups';
   const list = modal.querySelector('.group-list');
   const copyBtn = modal.querySelector('[data-group-copy]');
   const selectedLabel = modal.querySelector('[data-group-selected]');
