@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T06:01:04.036Z",
+  "generatedAt": "2026-12-10T06:27:38.688Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.2",
@@ -21,26 +21,26 @@
       "linux": "255.8 MB"
     },
     "downloads": {
-      "windows": 145696
+      "windows": 145826
     }
   },
   "lite": {
-    "tag": "1.3.0",
+    "tag": "1.3.1",
     "date": "2026.12.10",
-    "publishedAt": "2026-12-10T01:59:01Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v1.3.0",
-    "note": "Folia Lite 1.3.0：AI 主题云缓存（命中直接复用、未命中才生成，失败不阻塞）；播放手势、白/黑名单应用过滤、汽水歌词 70% 匹配、歌词时钟防抖与模组点击穿透。",
+    "publishedAt": "2026-12-10T06:27:21Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v1.3.1",
+    "note": "Folia Lite 1.3.1：AI 主题云缓存改为原生后台预取，命中后直接推送到悬浮窗/锁屏/妙控窗；修复云端 stage 条目被原生预取丢弃导致后台无高亮色；新增主题交叉淡入，避免 AI 主题/背景加载时闪黑和闪两",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.3.0/Folia-Lite-1.3.0.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.3.0/Folia-Lite-Gecko-1.3.0-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.3.1/Folia-Lite-1.3.1.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.3.1/Folia-Lite-Gecko-1.3.1-arm64.apk"
     },
     "sizes": {
       "android": "12.5 MB",
       "gecko": "187.4 MB"
     },
     "downloads": {
-      "android": 191,
-      "gecko": 53
+      "android": 0,
+      "gecko": 0
     }
   }
 }
