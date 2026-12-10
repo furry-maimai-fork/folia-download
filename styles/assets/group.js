@@ -43,7 +43,7 @@
           <span></span><span></span>
         </button>
       </div>
-      <p class="group-preview-note">只读预览，不能发言。只显示图片、视频和应用分享。</p>
+      <p class="group-preview-note">只读预览，不能发言。像 QQ 群聊一样显示最近 20 条文字、图片、视频和应用分享。</p>
       <div class="group-preview-body" data-group-preview-body></div>
     </div>`;
   modal.appendChild(preview);
@@ -127,38 +127,56 @@
 
   const roleLabel = (role) => role === 'owner' ? '群主' : role === 'admin' ? '管理员' : '';
 
-  const previewCard = (item) => {
-    const role = roleLabel(item.role);
-    const name = item.sender || '群友';
-    const initial = name.slice(0, 1) || '群';
-    const avatar = item.avatar
-      ? `<img class="gp-avatar" src="${esc(item.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
-      : `<span class="gp-avatar gp-avatar-fallback">${esc(initial)}</span>`;
-    let media = '';
-    if (item.type === 'image' && item.url) {
-      media = `<img class="gp-media" src="${esc(item.url)}" alt="群聊图片" loading="lazy" referrerpolicy="no-referrer">`;
-    } else if (item.type === 'video') {
-      media = `<div class="gp-media gp-video">${item.thumb ? `<img src="${esc(item.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<span>▶</span></div>`;
-    } else {
-      media = `<div class="gp-app"><span>APP</span><b>${esc(item.title || '应用分享')}</b></div>`;
-    }
-    return `
-      <article class="gp-card">
-        <div class="gp-meta">
-          ${avatar}
-          <div class="gp-person"><b>${esc(name)}</b>${role ? `<em class="gp-role is-${esc(item.role)}">${role}</em>` : ''}</div>
-        </div>
-        ${media}
-      </article>`;
+  const formatTime = (time) => {
+    if (!time) return '';
+    const date = new Date(Number(time) * 1000);
+    if (Number.isNaN(date.getTime())) return '';
+    return `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
   };
 
-  const renderPreview = (items) => {
+  const renderSegment = (segment) => {
+    if (segment.type === 'text') {
+      return `<p class="gp-text">${esc(segment.text || '').replace(/\n/g, '<br>')}</p>`;
+    }
+    if (segment.type === 'image' && segment.url) {
+      return `<img class="gp-image" src="${esc(segment.url)}" alt="群聊图片" loading="lazy" referrerpolicy="no-referrer">`;
+    }
+    if (segment.type === 'video') {
+      return `<div class="gp-video">${segment.thumb ? `<img src="${esc(segment.thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<span>▶</span><b>视频</b></div>`;
+    }
+    return `<div class="gp-app"><span>APP</span><b>${esc(segment.title || '应用分享')}</b></div>`;
+  };
+
+  const previewMessage = (message) => {
+    const role = roleLabel(message.role);
+    const name = message.sender || '群友';
+    const initial = name.slice(0, 1) || '群';
+    const avatar = message.avatar
+      ? `<img class="gp-avatar" src="${esc(message.avatar)}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+      : `<span class="gp-avatar gp-avatar-fallback">${esc(initial)}</span>`;
+    return `
+      <div class="gp-chat-row">
+        ${avatar}
+        <div class="gp-chat-main">
+          <div class="gp-chat-meta">
+            <b>${esc(name)}</b>
+            ${role ? `<em class="gp-role is-${esc(message.role)}">${role}</em>` : ''}
+            <time>${formatTime(message.time)}</time>
+          </div>
+          <div class="gp-bubble">${(message.segments || []).map(renderSegment).join('')}</div>
+        </div>
+      </div>`;
+  };
+
+  const renderPreview = (messages) => {
     if (!previewBody) return;
-    if (!items || items.length === 0) {
-      previewBody.innerHTML = '<div class="gp-empty">最近 20 条里没有图片、视频或应用分享。</div>';
+    if (!messages || messages.length === 0) {
+      previewBody.innerHTML = '<div class="gp-empty">最近 20 条里没有可预览的消息。</div>';
       return;
     }
-    previewBody.innerHTML = `<div class="gp-grid">${items.map(previewCard).join('')}</div>`;
+    previewBody.innerHTML = `
+      <div class="gp-chat">${messages.map(previewMessage).join('')}</div>
+      <div class="gp-chat-lock"><span>输入框已锁定</span>只读预览，不能发言</div>`;
   };
 
   const closePreview = () => {
@@ -187,7 +205,7 @@
       });
       const data = await response.json();
       if (!response.ok || !data?.ok) throw new Error(data?.error || 'preview-failed');
-      renderPreview(data.items);
+      renderPreview(data.messages);
     } catch {
       previewBody.innerHTML = '<div class="gp-empty">暂时无法读取群聊预览，可以复制群号后到 QQ 里查看。</div>';
     } finally {
