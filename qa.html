@@ -43,55 +43,20 @@
     </div>
 
     <div class="qa-demo" aria-label="操作动画演示">
-      <div class="phone">
-        <div class="phone-screen">
-          <div class="qa-screen qa-screen-app">
-            <div class="qa-status"><span>09:41</span><span>5G · 100%</span></div>
-            <div class="qa-app-body">
-              <div class="qa-app-mark">F</div>
-              <div class="qa-app-name">Folia Lite</div>
-              <div class="qa-app-state">等待播放 · 还没有歌曲</div>
-              <div class="qa-app-hint">打开任意播放器，播放一首歌</div>
-            </div>
-          </div>
-
-          <div class="qa-screen qa-screen-home">
-            <div class="qa-home-wall"></div>
-            <div class="qa-status"><span>09:41</span><span>5G · 100%</span></div>
-            <div class="qa-home-body">
-              <div class="qa-home-date">09:41</div>
-              <div class="qa-home-sub">星期五 · 12月11日</div>
-              <div class="qa-app-grid">
-                <span class="qa-app-icon is-folia"><i>F</i><span>Folia</span></span>
-                <span class="qa-app-icon"><i>微</i><span>微信</span></span>
-                <span class="qa-app-icon"><i>相</i><span>相册</span></span>
-                <span class="qa-app-icon is-music"><i>♪</i><span>音乐</span></span>
-                <span class="qa-app-icon"><i>云</i><span>云音乐</span></span>
-                <span class="qa-app-icon"><i>设</i><span>设置</span></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="qa-screen qa-screen-player">
-            <div class="qa-status"><span>09:41</span><span>5G · 100%</span></div>
-            <div class="qa-player-body">
-              <div class="qa-cover"></div>
-              <div class="qa-player-title">正在播放的歌</div>
-              <div class="qa-player-artist">任意音乐播放器 · 播放中</div>
-              <div class="qa-progress"><i></i></div>
-              <div class="qa-controls">
-                <span>‹</span>
-                <span class="qa-play">▶</span>
-                <span>›</span>
-              </div>
-              <div class="qa-playing">Folia 已读到播放状态</div>
-            </div>
-          </div>
-
-          <div class="qa-finger" aria-hidden="true"></div>
-        </div>
+      <div class="qa-video-wrap">
+        <video
+          class="qa-video"
+          src="styles/assets/qa-guide.mp4"
+          poster="styles/assets/qa-guide-poster.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-label="Folia Lite 第一次使用时退出应用、打开播放器并播放的实机演示"
+        ></video>
       </div>
-      <div class="qa-phone-caption"><i></i> 退出 Folia → 打开播放器 → 播放</div>
+      <div class="qa-phone-caption"><i></i> 实机演示 · 退出 Folia → 打开播放器 → 播放</div>
     </div>
   </section>
 
