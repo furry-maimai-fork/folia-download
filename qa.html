@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Folia QA：Android 精简版第一次打开没有歌、无法拉起播放时怎么办。" />
+<meta name="theme-color" content="#f4f4f0" />
+<title>QA · Folia</title>
+<link rel="icon" type="image/svg+xml" href="styles/assets/favicon.svg" />
+<link rel="stylesheet" href="styles/assets/qa.css" />
+</head>
+<body class="qa-page">
+
+<header class="qa-header">
+  <div class="qa-header-inner">
+    <a class="qa-brand" href="index.html">
+      <img src="styles/assets/icon.svg" alt="" width="24" height="24" />
+      <span>Folia</span>
+      <small>QA</small>
+    </a>
+    <nav class="qa-nav" aria-label="主导航">
+      <a href="index.html#download">下载</a>
+      <a href="index.html#styles">样式</a>
+      <a href="index.html#mods">模组</a>
+      <a class="is-active" href="qa.html">QA</a>
+    </nav>
+  </div>
+</header>
+
+<main class="qa-main">
+  <section class="qa-hero">
+    <div>
+      <div class="qa-kicker">Android 精简版 · 第一次使用</div>
+      <h1 class="qa-title">第一次打开没有歌，<br /><em>也拉不起播放？</em></h1>
+      <p class="qa-lead">
+        Folia Lite 本身不存放音乐，也不主动拉起播放器。它读取系统正在播放的歌曲，
+        再为这首歌匹配歌词和动画。先让任意一个播放器开始播放，Folia 就会自己接上。
+      </p>
+      <div class="qa-tabs" aria-label="问答分类">
+        <button class="qa-tab is-active" type="button">精简版</button>
+        <button class="qa-tab" type="button" disabled>桌面版 · 暂无</button>
+      </div>
+    </div>
+
+    <div class="qa-demo" aria-label="操作动画演示">
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="qa-screen qa-screen-app">
+            <div class="qa-status"><span>09:41</span><span>5G · 100%</span></div>
+            <div class="qa-app-body">
+              <div class="qa-app-mark">F</div>
+              <div class="qa-app-name">Folia Lite</div>
+              <div class="qa-app-state">等待播放 · 还没有歌曲</div>
+              <div class="qa-app-hint">打开任意播放器，播放一首歌</div>
+            </div>
+          </div>
+
+          <div class="qa-screen qa-screen-home">
+            <div class="qa-home-wall"></div>
+            <div class="qa-status"><span>09:41</span><span>5G · 100%</span></div>
+            <div class="qa-home-body">
+              <div class="qa-home-date">09:41</div>
+              <div class="qa-home-sub">星期五 · 12月11日</div>
+              <div class="qa-app-grid">
+                <span class="qa-app-icon is-folia"><i>F</i><span>Folia</span></span>
+                <span class="qa-app-icon"><i>微</i><span>微信</span></span>
+                <span class="qa-app-icon"><i>相</i><span>相册</span></span>
+                <span class="qa-app-icon is-music"><i>♪</i><span>音乐</span></span>
+                <span class="qa-app-icon"><i>云</i><span>云音乐</span></span>
+                <span class="qa-app-icon"><i>设</i><span>设置</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="qa-screen qa-screen-player">
+            <div class="qa-status"><span>09:41</span><span>5G · 100%</span></div>
+            <div class="qa-player-body">
+              <div class="qa-cover"></div>
+              <div class="qa-player-title">正在播放的歌</div>
+              <div class="qa-player-artist">任意音乐播放器 · 播放中</div>
+              <div class="qa-progress"><i></i></div>
+              <div class="qa-controls">
+                <span>‹</span>
+                <span class="qa-play">▶</span>
+                <span>›</span>
+              </div>
+              <div class="qa-playing">Folia 已读到播放状态</div>
+            </div>
+          </div>
+
+          <div class="qa-finger" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="qa-phone-caption"><i></i> 退出 Folia → 打开播放器 → 播放</div>
+    </div>
+  </section>
+
+  <section class="qa-answer" aria-label="解决方法">
+    <div>
+      <h2 class="qa-answer-title">怎么让 Folia 读到播放？
+        <span>不需要在 Folia 里搜索歌曲，也不需要先导入文件。先让系统里有一首歌正在播放。</span>
+      </h2>
+    </div>
+    <div class="qa-steps">
+      <div class="qa-step">
+        <b>01</b>
+        <div>
+          <h3>退出 Folia Lite</h3>
+          <p>按 Home 键或上滑回到桌面，让 Folia 退到后台。它会在后台继续读取系统的播放状态。</p>
+        </div>
+      </div>
+      <div class="qa-step">
+        <b>02</b>
+        <div>
+          <h3>打开任意播放器播放一首歌</h3>
+          <p>网易云音乐、QQ 音乐、酷狗、Spotify 或系统自带的音乐 App 都可以。开始播放，不需要暂停在 Folia 里。</p>
+        </div>
+      </div>
+      <div class="qa-step">
+        <b>03</b>
+        <div>
+          <h3>回到 Folia</h3>
+          <p>从多任务切回 Folia。只要通知栏里能看到播放控制，Folia 就会自动读取歌曲、匹配歌词并开始动画。</p>
+        </div>
+      </div>
+      <div class="qa-note">
+        <span>提示</span>
+        <div><b>还是没有歌？</b> 第一次使用需要在系统设置里授予 Folia「通知使用权」，允许它读取其他 App 的媒体通知；部分手机还需要允许后台运行。</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="qa-footer">
+  <span>Folia · QA</span>
+  <span><a href="index.html">返回下载中心 ↗</a></span>
+</footer>
+
+</body>
+</html>

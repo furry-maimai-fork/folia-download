@@ -433,10 +433,12 @@
     new Promise((resolve) => window.setTimeout(resolve, 2500)),
   ]);
 
-  const openFor = async (kind) => {
+  const openFor = async (kind, automatic = false) => {
     const info = await resolveDownload(kind);
     if (!info) return;
-    if (nativeApp?.start) {
+    // 只有软件内的自动更新入口（?download=...）可以直接交给原生下载。
+    // 用户主动点下载时仍然先走加速节点测速/选择。
+    if (automatic && nativeApp?.start) {
       try {
         nativeApp.start(info.url, info.filename);
         notifyStarted();
@@ -452,7 +454,7 @@
     const route = event.target.closest('[data-download-route]');
     if (route && !event.target.closest('[data-dlm]')) {
       event.preventDefault();
-      void openFor(route.dataset.downloadRoute);
+      void openFor(route.dataset.downloadRoute, false);
       return;
     }
     const anchor = event.target.closest('a[href]');
@@ -460,16 +462,6 @@
     if (!/\/releases\/download\//.test(anchor.href)) return;
     if (anchor.dataset.dlmBypass === 'true') return;
     event.preventDefault();
-    if (nativeApp?.start) {
-      const meta = fileMeta(anchor);
-      try {
-        nativeApp.start(anchor.href, meta.filename);
-        notifyStarted();
-      } catch (error) {
-        notifyStarted(`无法开始下载：${error?.message || '未知错误'}`);
-      }
-      return;
-    }
     openModal(anchor);
   });
 
@@ -508,7 +500,7 @@
   if (entry) {
     const clean = window.location.pathname + window.location.hash;
     try { window.history.replaceState(null, '', clean); } catch { /* file:// */ }
-    window.setTimeout(() => void openFor(entry), 350);
+    window.setTimeout(() => void openFor(entry, true), 350);
   }
 
   document.addEventListener('keydown', (event) => {
