@@ -7,6 +7,13 @@ window.FOLIA_STYLES = [
     "image": "styles/assets/styles/sonnet.jpg"
   },
   {
+    "id": "pendolo",
+    "label": "时计",
+    "kind": "builtin",
+    "tag": "内置",
+    "image": "styles/assets/styles/pendolo.jpg"
+  },
+  {
     "id": "tempera",
     "label": "凝彩",
     "kind": "builtin",
@@ -369,5 +376,12 @@ window.FOLIA_STYLES = [
     "kind": "mod",
     "tag": "社区",
     "image": "styles/assets/styles/lizi-imessage-504-delivered.jpg"
+  },
+  {
+    "id": "go-code-lyrics",
+    "label": "Go Code",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/go-code.png"
   }
 ];

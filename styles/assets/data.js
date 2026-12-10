@@ -92,6 +92,12 @@ window.FOLIA = (() => {
 
   const mods = [
     {
+      id: 'go-code', name: 'Go Code', en: 'GO CODE', version: '1.2.4', author: 'Sayge1',
+      category: '歌词动画', size: '236 KB', accent: '#f0c674', preview: 'assets/mods/go-code.png',
+      desc: '把歌词排成一段会自己敲出来的 Go 代码，光标跟着节拍走。',
+      url: `${MARKET}/downloads/go-code-lyrics-1.2.4.zip`,
+    },
+    {
       id: 'room', name: '房间', en: 'ROOM', version: '1.0.0', author: 'furry-maimai-fork',
       category: '歌词动画', size: '113 KB', accent: '#7fe3c4', preview: 'assets/mods/room.jpg',
       desc: '薄荷色的无尽房间，镜头跟着歌词向深处走。',
