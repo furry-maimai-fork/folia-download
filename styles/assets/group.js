@@ -128,7 +128,8 @@
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), 4500);
     try {
-      const response = await fetch(GROUP_API, {
+      const cacheBust = `${GROUP_API}${GROUP_API.includes('?') ? '&' : '?'}_=${Date.now()}`;
+      const response = await fetch(cacheBust, {
         signal: controller.signal,
         headers: { accept: 'application/json' },
         cache: 'no-store',
