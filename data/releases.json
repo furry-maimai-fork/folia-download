@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T06:56:08.339Z",
+  "generatedAt": "2026-12-11T09:12:33.451Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.2",
@@ -21,26 +21,26 @@
       "linux": "255.8 MB"
     },
     "downloads": {
-      "windows": 154020
+      "windows": 155167
     }
   },
   "lite": {
-    "tag": "1.3.1",
-    "date": "2026.12.10",
-    "publishedAt": "2026-12-10T06:27:21Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v1.3.1",
-    "note": "Folia Lite 1.3.1：AI 主题云缓存改为原生后台预取，命中后直接推送到悬浮窗/锁屏/妙控窗；修复云端 stage 条目被原生预取丢弃导致后台无高亮色；新增主题交叉淡入，避免 AI 主题/背景加载时闪黑和闪两",
+    "tag": "1.3.3",
+    "date": "2026.12.11",
+    "publishedAt": "2026-12-11T07:33:29Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v1.3.3",
+    "note": "关于页新增加入群面板：自动请求群人数 API，按插件配置顺序选择最靠前的未满群，显示人数/容量/余量并复制群号。插件请求 OneBot 时使用 nocache 强制刷新群人数；网页和 App 请求附带时间戳并禁用 HTT",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.3.1/Folia-Lite-1.3.1.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.3.1/Folia-Lite-Gecko-1.3.1-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.3.3/Folia-Lite-1.3.3.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.3.3/Folia-Lite-Gecko-1.3.3-arm64.apk"
     },
     "sizes": {
       "android": "12.5 MB",
       "gecko": "187.4 MB"
     },
     "downloads": {
-      "android": 709,
-      "gecko": 119
+      "android": 86,
+      "gecko": 7
     }
   }
 }
