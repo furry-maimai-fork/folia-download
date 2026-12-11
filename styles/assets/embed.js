@@ -41,6 +41,9 @@
   let modsLoaded = false;
   let modsLoading = false;
   let activeSection = 'download';
+  let lastFocus = null;
+
+  root.inert = true;
 
   const navLinks = Array.from(document.querySelectorAll('.nav-links a, .mobile-nav a'));
   const sectionIds = ['download', 'interface', 'styles', 'features', 'mods', 'versions'];
@@ -121,6 +124,8 @@
     external.href = url;
     external.hidden = false;
     reloadBtn.hidden = false;
+    lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    root.inert = false;
     document.body.classList.add('embed-open');
     root.classList.add('is-open');
     root.setAttribute('aria-hidden', 'false');
@@ -139,6 +144,8 @@
       external.hidden = false;
       reloadBtn.hidden = true;
       note.classList.add('is-hidden');
+      lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      root.inert = false;
       document.body.classList.add('embed-open');
       root.classList.add('is-open');
       root.setAttribute('aria-hidden', 'false');
@@ -151,8 +158,14 @@
   };
 
   const close = () => {
+    const returnTo = lastFocus;
     root.classList.remove('is-open');
+    // aria-hidden must not hide a focused descendant. Move focus back to the
+    // element that opened the panel before the panel becomes hidden.
+    if (returnTo && returnTo.isConnected && !root.contains(returnTo)) returnTo.focus();
+    else document.querySelector('.nav-links a')?.focus();
     root.setAttribute('aria-hidden', 'true');
+    root.inert = true;
     document.body.classList.remove('embed-open');
     frame.src = 'about:blank';
     mode = '';

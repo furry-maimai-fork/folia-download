@@ -27,17 +27,14 @@
   const cancelBtn = $('[data-dlm-cancel]');
   const closeBtn = $('.dlm-close');
 
+  // Keep only proxies that currently answer and do not immediately reject
+  // browser CORS preflights. Dead nodes only add console noise and delay the
+  // route picker; the direct GitHub button remains as the final fallback.
   const PROXIES = [
     { id: 'gh-proxy.org', name: 'GH Proxy', host: 'gh-proxy.org', prefix: 'https://gh-proxy.org/' },
     { id: 'gh-proxy.com', name: 'GH Proxy.com', host: 'gh-proxy.com', prefix: 'https://gh-proxy.com/' },
-    { id: 'ghfast.top', name: 'GHFast', host: 'ghfast.top', prefix: 'https://ghfast.top/' },
-    { id: 'ghproxy.net', name: 'GHProxy.net', host: 'ghproxy.net', prefix: 'https://ghproxy.net/' },
-    { id: 'gh.llkk.cc', name: 'LLKK', host: 'gh.llkk.cc', prefix: 'https://gh.llkk.cc/' },
     { id: 'gh.ddlc.top', name: 'DDLC', host: 'gh.ddlc.top', prefix: 'https://gh.ddlc.top/' },
     { id: 'edgeone.gh-proxy.org', name: 'GH Proxy EdgeOne', host: 'edgeone.gh-proxy.org', prefix: 'https://edgeone.gh-proxy.org/' },
-    { id: 'github.moeyy.xyz', name: 'Moeyy', host: 'github.moeyy.xyz', prefix: 'https://github.moeyy.xyz/' },
-    { id: 'ghproxy.site', name: 'GHProxy.site', host: 'ghproxy.site', prefix: 'https://ghproxy.site/' },
-    { id: 'ghproxy.cc', name: 'GHProxy.cc', host: 'ghproxy.cc', prefix: 'https://ghproxy.cc/' },
   ];
 
   const nativeApp = (() => {
