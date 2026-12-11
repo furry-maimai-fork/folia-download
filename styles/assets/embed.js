@@ -28,6 +28,19 @@
     </div>`;
   document.body.appendChild(root);
 
+  // The main header's hamburger can be pushed out of the viewport once the
+  // 15px text floor widens the nav. Keep a dedicated, always-reachable control
+  // on phones and delegate to the original toggle.
+  const mobileToggle = document.createElement('button');
+  mobileToggle.className = 'mobile-menu-fixed';
+  mobileToggle.type = 'button';
+  mobileToggle.setAttribute('aria-label', '打开菜单');
+  mobileToggle.innerHTML = '<span></span><span></span>';
+  document.body.appendChild(mobileToggle);
+  mobileToggle.addEventListener('click', () => {
+    document.querySelector('[data-menu-toggle]')?.click();
+  });
+
   const frame = root.querySelector('[data-embed-frame]');
   const modsBox = root.querySelector('[data-embed-mods]');
   const loading = root.querySelector('[data-embed-loading]');
@@ -135,7 +148,14 @@
     setNavActive(nextMode);
   };
 
+  const closeMobileMenu = () => {
+    document.body.classList.remove('nav-open');
+    document.querySelector('[data-menu-toggle]')?.setAttribute('aria-expanded', 'false');
+    document.querySelector('[data-mobile-nav]')?.setAttribute('aria-hidden', 'true');
+  };
+
   const open = (nextMode) => {
+    closeMobileMenu();
     if (nextMode === 'mods') {
       mode = 'mods';
       frame.hidden = true;
