@@ -51,6 +51,7 @@
     if (value === 'online') return 'bilibili.com/toy/foila';
     if (value === 'cloud') return 'api.folia-ce.cn/stage';
     if (value === 'qa') return 'qa.html';
+    if (value === 'mods') return 'folium-compound.cielaniska.top';
     if (value) return `#${value}`;
     return '';
   };
@@ -58,7 +59,9 @@
     const wanted = hrefForMode(value);
     navLinks.forEach((link) => {
       const href = link.getAttribute('href') || '';
-      link.classList.toggle('is-active', Boolean(wanted) && href.includes(wanted));
+      const matches = Boolean(wanted) && (href.includes(wanted)
+        || (value === 'mods' && href.includes('#mods')));
+      link.classList.toggle('is-active', matches);
     });
   };
 
