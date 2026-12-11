@@ -1,4 +1,23 @@
 /* In-page browser for online demo, mod catalog and cloud cache. */
+.nav-links a.is-active {
+  margin: -3px -5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper) !important;
+  font-weight: 500;
+}
+.nav-links a.is-active::after { display: none; }
+.nav-links a.nav-online.is-active { background: var(--ink); }
+.mobile-nav a.is-active {
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 9px;
+  padding-left: 11px;
+  padding-right: 11px;
+}
+.mobile-nav a.is-active span { color: rgba(244, 244, 241, 0.55); }
+
 body.embed-open { overflow: hidden; }
 
 .embed-browser {

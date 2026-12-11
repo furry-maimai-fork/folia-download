@@ -40,6 +40,55 @@
   let mode = '';
   let modsLoaded = false;
   let modsLoading = false;
+  let activeSection = 'download';
+
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a, .mobile-nav a'));
+  const sectionIds = ['download', 'interface', 'styles', 'features', 'mods', 'versions'];
+  const hrefForMode = (value) => {
+    if (value === 'online') return 'bilibili.com/toy/foila';
+    if (value === 'cloud') return 'api.folia-ce.cn/stage';
+    if (value === 'qa') return 'qa.html';
+    if (value) return `#${value}`;
+    return '';
+  };
+  const setNavActive = (value) => {
+    const wanted = hrefForMode(value);
+    navLinks.forEach((link) => {
+      const href = link.getAttribute('href') || '';
+      link.classList.toggle('is-active', Boolean(wanted) && href.includes(wanted));
+    });
+  };
+
+  const initNav = () => {
+    if (!navLinks.length) return;
+    setNavActive(activeSection);
+    const sections = sectionIds
+      .map(id => document.getElementById(id))
+      .filter(Boolean);
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        if (mode) return;
+        const visible = entries
+          .filter(entry => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible?.target?.id) {
+          activeSection = visible.target.id;
+          setNavActive(activeSection);
+        }
+      }, { rootMargin: '-25% 0px -55% 0px', threshold: [0.12, 0.3, 0.6] });
+      sections.forEach(section => observer.observe(section));
+    }
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        const href = link.getAttribute('href') || '';
+        if (href.startsWith('#')) {
+          activeSection = href.slice(1);
+          if (!mode) setNavActive(activeSection);
+        }
+      });
+    });
+  };
+  initNav();
 
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -75,6 +124,7 @@
     document.body.classList.add('embed-open');
     root.classList.add('is-open');
     root.setAttribute('aria-hidden', 'false');
+    setNavActive(nextMode);
   };
 
   const open = (nextMode) => {
@@ -92,6 +142,7 @@
       document.body.classList.add('embed-open');
       root.classList.add('is-open');
       root.setAttribute('aria-hidden', 'false');
+      setNavActive('mods');
       loadMods();
       return;
     }
@@ -105,6 +156,7 @@
     document.body.classList.remove('embed-open');
     frame.src = 'about:blank';
     mode = '';
+    setNavActive(activeSection);
   };
 
   frame.addEventListener('load', () => {
