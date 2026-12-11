@@ -270,6 +270,12 @@
   document.addEventListener('click', (event) => {
     const anchor = event.target.closest('a[href]');
     if (!anchor || anchor.closest('[data-embed-browser]')) return;
+    const href = anchor.getAttribute('href') || '';
+    if (mode && anchor.closest('.nav-links, .mobile-nav') && href.startsWith('#')) {
+      // Section nav is the way back from an embedded view.
+      close();
+      return;
+    }
     const nextMode = modeOfHref(anchor.href);
     if (!nextMode) return;
     // QA links are in-page switches too; direct qa.html remains available.

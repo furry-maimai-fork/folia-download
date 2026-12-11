@@ -22,15 +22,21 @@ body.embed-open { overflow: hidden; }
 
 .embed-browser {
   position: fixed;
-  z-index: 400;
-  inset: 0;
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+  z-index: 90;
+  left: 0;
+  right: 0;
+  top: 64px;
+  bottom: 0;
+  display: block;
   background: var(--paper);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(10px);
+  transform: translateY(8px);
   transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+}
+
+@media (max-width: 960px) {
+  .embed-browser { top: 60px; }
 }
 
 .embed-browser.is-open {
@@ -40,7 +46,7 @@ body.embed-open { overflow: hidden; }
 }
 
 .embed-head {
-  display: flex;
+  display: none;
   align-items: center;
   gap: 14px;
   min-height: 62px;
@@ -113,8 +119,8 @@ body.embed-open { overflow: hidden; }
 .embed-close:hover span { background: var(--paper); }
 
 .embed-body {
-  position: relative;
-  min-height: 0;
+  position: absolute;
+  inset: 0;
   overflow: auto;
   background: #f7f6f1;
 }
