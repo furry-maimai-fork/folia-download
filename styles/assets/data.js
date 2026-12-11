@@ -17,7 +17,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '1.3.2', date: '2026.12.11', latest: true, size: '12.5 MB',
+      v: '1.3.3', date: '2026.12.11', latest: true, size: '12.5 MB',
+      note: '关于页新增加入群面板：自动检测人数、按配置顺序推荐未满群并复制群号；群人数请求强制 no_cache 与时间戳，避免插件/CDN 缓存。',
+    },
+    {
+      v: '1.3.2', date: '2026.12.11', latest: false, size: '12.5 MB',
       note: 'UI 隐藏淡出过渡；莫奈/镜台空白点击、滑动切歌、双击暂停与暂停态点击修复；悬浮窗按原生场景设置隐藏；锁屏后台亮屏恢复与拖动误退出修复；应用内下载恢复测速和进度条。',
     },
     {
@@ -154,7 +158,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.2', lite: '1.3.2' },
+    latest: { main: '0.8.2', lite: '1.3.3' },
     assets: {},
     downloads: {},
     limits: { main: '255.4 MB', lite: '12.5 MB' },
