@@ -17,7 +17,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '1.3.1', date: '2026.12.10', latest: true, size: '12.5 MB',
+      v: '1.3.2', date: '2026.12.11', latest: true, size: '12.5 MB',
+      note: '播放页 UI 隐藏/显示淡出过渡；锁屏退出按钮淡出；莫奈/镜台恢复空白点击隐藏与左右滑动切歌；应用内下载恢复测速和进度条。',
+    },
+    {
+      v: '1.3.1', date: '2026.12.10', latest: false, size: '12.5 MB',
       note: 'AI 主题云缓存改为原生后台预取并推送到悬浮窗；修复后台无高亮色和主题切换闪烁。',
     },
     {
@@ -150,7 +154,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.2', lite: '1.3.1' },
+    latest: { main: '0.8.2', lite: '1.3.2' },
     assets: {},
     downloads: {},
     limits: { main: '255.4 MB', lite: '12.5 MB' },
