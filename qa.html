@@ -8,6 +8,11 @@
 <title>QA · Folia</title>
 <link rel="icon" type="image/svg+xml" href="styles/assets/favicon.svg" />
 <link rel="stylesheet" href="styles/assets/qa.css" />
+<script>
+  if (new URLSearchParams(location.search).get('embed') === '1') {
+    document.documentElement.classList.add('qa-embedded');
+  }
+</script>
 </head>
 <body class="qa-page">
 

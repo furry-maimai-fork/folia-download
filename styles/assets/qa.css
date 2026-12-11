@@ -23,6 +23,11 @@ body.qa-page {
   font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
 }
 
+.qa-embedded .qa-header,
+.qa-embedded .qa-footer { display: none; }
+.qa-embedded .qa-main { padding-top: 38px; padding-bottom: 54px; }
+.qa-embedded body.qa-page { background: var(--qa-paper); }
+
 .qa-header {
   position: sticky;
   top: 0;
