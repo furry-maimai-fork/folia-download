@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-12",
+  "comment": "Mods that pass the visualizer/background whitelist by tag but are tools, not lyric animations.",
+  "ids": [
+    "k3panel",
+    "bpm-style-director",
+    "lyric-style-switcher",
+    "antialias-ssaa-msaa",
+    "random-pool-plus"
+  ]
+}
