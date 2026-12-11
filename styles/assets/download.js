@@ -40,6 +40,10 @@
   const nativeApp = (() => {
     try { return window.FoliaDownload && typeof window.FoliaDownload.start === 'function' ? window.FoliaDownload : null; } catch { return null; }
   })();
+  // The Lite download activity opens ?download=lite&embed=lite. That page must
+  // still show the route picker and its progress UI; only non-embedded native
+  // entry points may start the bridge directly.
+  const embeddedDownload = new URLSearchParams(window.location.search).get('embed') === 'lite';
 
   const state = {
     trigger: null,
@@ -408,13 +412,7 @@
 
     const url = proxy.prefix + state.url;
     if (nativeApp?.start) {
-      try {
-        nativeApp.start(url, state.filename);
-        notifyStarted();
-        closeModal();
-      } catch (error) {
-        notifyStarted(`无法开始下载：${error?.message || '未知错误'}`);
-      }
+      startNative(url, `${selected.name} · 由 Folia Lite 下载`);
       return;
     }
 
@@ -435,7 +433,7 @@
     if (!info) return;
     // 只有软件内的自动更新入口（?download=...）可以直接交给原生下载。
     // 用户主动点下载时仍然先走加速节点测速/选择。
-    if (automatic && nativeApp?.start) {
+    if (automatic && nativeApp?.start && !embeddedDownload) {
       try {
         nativeApp.start(info.url, info.filename);
         notifyStarted();
