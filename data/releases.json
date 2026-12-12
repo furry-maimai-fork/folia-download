@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T10:36:47.012Z",
+  "generatedAt": "2026-12-12T12:23:31.550Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.2",
@@ -21,7 +21,7 @@
       "linux": "255.8 MB"
     },
     "downloads": {
-      "windows": 169326
+      "windows": 171316
     }
   },
   "lite": {
@@ -39,8 +39,8 @@
       "gecko": "187.4 MB"
     },
     "downloads": {
-      "android": 184,
-      "gecko": 38
+      "android": 279,
+      "gecko": 46
     }
   }
 }
