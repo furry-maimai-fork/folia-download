@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-13T16:24:07.892Z",
+  "generatedAt": "2026-12-13T18:14:55.763Z",
   "source": "GitHub Releases API",
   "main": {
-    "tag": "0.8.2",
-    "date": "2026.11.25",
-    "publishedAt": "2026-11-25T19:27:23Z",
-    "url": "https://github.com/chthollyphile/folia-major/releases/tag/v0.8.2",
-    "note": "修复：0.8.1 起，旧版本导入的本地文件夹在重启后读不到，本地歌曲无法播放，重新导入也无法保存。",
+    "tag": "0.8.3",
+    "date": "2026.12.13",
+    "publishedAt": "2026-12-13T17:43:18Z",
+    "url": "https://github.com/chthollyphile/folia-major/releases/tag/v0.8.3",
+    "note": "修复 Windows 上高采样率音源导出视频失败。",
     "assets": {
-      "windows": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.2/Folia-Setup-0.8.2.exe",
-      "macos": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.2/Folia-0.8.2-arm64.dmg",
-      "macosIntel": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.2/Folia-0.8.2-x64.dmg",
-      "linux": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.2/folia-major-0.8.2-linux-amd64.deb",
-      "linuxRpm": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.2/folia-major-0.8.2-linux-x86_64.rpm",
-      "linuxTar": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.2/folia-major-0.8.2-linux-x64.tar.gz"
+      "windows": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.3/Folia-Setup-0.8.3.exe",
+      "macos": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.3/Folia-0.8.3-arm64.dmg",
+      "macosIntel": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.3/Folia-0.8.3-x64.dmg",
+      "linux": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.3/folia-major-0.8.3-linux-amd64.deb",
+      "linuxRpm": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.3/folia-major-0.8.3-linux-x86_64.rpm",
+      "linuxTar": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.3/folia-major-0.8.3-linux-x64.tar.gz"
     },
     "sizes": {
-      "windows": "255.4 MB",
-      "macos": "286.8 MB",
-      "linux": "255.8 MB"
+      "windows": "237.7 MB",
+      "macos": "266.1 MB",
+      "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 188495
+      "windows": 88
     }
   },
   "lite": {
@@ -39,8 +39,8 @@
       "gecko": "187.9 MB"
     },
     "downloads": {
-      "android": 209,
-      "gecko": 16
+      "android": 253,
+      "gecko": 30
     }
   }
 }
