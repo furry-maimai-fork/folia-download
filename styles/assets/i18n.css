@@ -144,10 +144,24 @@
 }
 
 .mobile-nav-foot .lang-menu {
-  left: 0;
-  right: auto;
-  width: 100%;
-  min-width: 0;
+  left: auto;
+  right: 0;
+  top: auto;
+  bottom: calc(100% + 8px);
+  width: 190px;
+  min-width: 190px;
+}
+
+@media (max-width: 960px) {
+  .site-header .menu-toggle {
+    display: block !important;
+  }
+  .mobile-menu-fixed {
+    display: none !important;
+  }
+  .nav-right .lang-switch {
+    display: none;
+  }
 }
 
 @media (max-width: 720px) {
