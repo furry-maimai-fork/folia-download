@@ -1,0 +1,44 @@
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 6px;
+}
+
+.lang-switch select {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid rgba(127, 127, 127, 0.32);
+  border-radius: 999px;
+  background: rgba(127, 127, 127, 0.08);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  padding: 7px 26px 7px 11px;
+  cursor: pointer;
+  outline: none;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 13px) 50%, calc(100% - 9px) 50%;
+  background-size: 4px 4px, 4px 4px;
+  background-repeat: no-repeat;
+}
+
+.lang-switch select:hover,
+.lang-switch select:focus-visible {
+  border-color: rgba(127, 127, 127, 0.6);
+}
+
+.mobile-nav-foot .lang-switch {
+  margin: 0 0 10px;
+}
+
+.mobile-nav-foot .lang-switch select {
+  font-size: 13px;
+  padding: 9px 28px 9px 12px;
+}
+
+@media (max-width: 720px) {
+  .nav-right .lang-switch {
+    display: none;
+  }
+}
