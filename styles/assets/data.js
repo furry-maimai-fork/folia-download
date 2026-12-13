@@ -17,7 +17,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '1.3.3', date: '2026.12.11', latest: true, size: '12.5 MB',
+      v: '2.1.0', date: '2026.12.13', latest: true, size: '13.0 MB',
+      note: '五语言界面（跟随系统/手动切换）；设置页直接控制电脑歌词样式、背景、动画强度与 Folia 音量；配对窗口与私网校验；字幕/HUD 图标前置、歌词来源与气泡提示全量翻译。',
+    },
+    {
+      v: '1.3.3', date: '2026.12.11', latest: false, size: '12.5 MB',
       note: '关于页新增加入群面板：自动检测人数、按配置顺序推荐未满群并复制群号；群人数请求强制 no_cache 与时间戳，避免插件/CDN 缓存。',
     },
     {
@@ -158,12 +162,12 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.2', lite: '1.3.3' },
+    latest: { main: '0.8.2', lite: '2.1.0' },
     assets: {},
     downloads: {},
-    limits: { main: '255.4 MB', lite: '12.5 MB' },
+    limits: { main: '255.4 MB', lite: '13.0 MB' },
     sizes: {
-      windows: '255.4 MB', macos: '286.8 MB', linux: '255.8 MB', android: '12.5 MB',
+      windows: '255.4 MB', macos: '286.8 MB', linux: '255.8 MB', android: '13.0 MB', gecko: '187.9 MB',
       ios: '—', harmony: '—',
     },
   };

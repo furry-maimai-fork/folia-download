@@ -129,13 +129,15 @@
       const unavailable = meta.available === false;
       const name = isLite ? 'Folia Lite' : 'Folia';
       const geckoBranch = isLite && window.__FOLIA_LITE_BRANCH === 'gecko' && state.version === D.latest.lite;
+      const geckoUrl = D.assets?.lite?.gecko
+        || `https://github.com/furry-maimai-fork/folia-lite/releases/download/v${state.version}/Folia-Lite-Gecko-${state.version}-arm64.apk`;
       const url = unavailable
         ? '#download'
         : geckoBranch
-          ? 'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.3.1/Folia-Lite-Gecko-1.3.1-arm64.apk'
+          ? geckoUrl
           : D.fileFor(state.channel, state.platform, state.version);
       const fileLabel = unavailable ? '暂无安装包' : (isLite ? 'APK 安装包' : meta.file);
-      const latestSize = geckoBranch ? '189.3 MB' : (isLite ? D.sizes.android : (D.sizes[state.platform] || D.limits.main));
+      const latestSize = geckoBranch ? (D.sizes?.gecko || '196.9 MB') : (isLite ? D.sizes.android : (D.sizes[state.platform] || D.limits.main));
       const size = unavailable ? '—' : (state.version === D.latest[state.channel] ? latestSize : (vd.size || '—'));
       const downloadCount = isLite
         ? (geckoBranch ? D.downloads?.lite?.gecko : D.downloads?.lite?.android)

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T06:22:55.305Z",
+  "generatedAt": "2026-12-13T06:40:21.142Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.2",
@@ -21,26 +21,26 @@
       "linux": "255.8 MB"
     },
     "downloads": {
-      "windows": 180713
+      "windows": 180981
     }
   },
   "lite": {
-    "tag": "2.0.0",
-    "date": "2026.12.12",
-    "publishedAt": "2026-12-12T03:18:33Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.0.0",
-    "note": "修复悬浮窗歌词没有智能动感的问题",
+    "tag": "2.1.0",
+    "date": "2026.12.13",
+    "publishedAt": "2026-12-13T06:38:27Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.1.0",
+    "note": "Folia Lite 2.1.0",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.0.0/Folia-Lite-2.0.0.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.0.0/Folia-Lite-Gecko-2.0.0-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.0/Folia-Lite-2.1.0.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.0/Folia-Lite-Gecko-2.1.0-arm64.apk"
     },
     "sizes": {
-      "android": "12.6 MB",
-      "gecko": "187.4 MB"
+      "android": "13.0 MB",
+      "gecko": "187.9 MB"
     },
     "downloads": {
-      "android": 807,
-      "gecko": 91
+      "android": 0,
+      "gecko": 0
     }
   }
 }
