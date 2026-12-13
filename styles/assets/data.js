@@ -166,12 +166,12 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.2', lite: '2.1.1' },
+    latest: { main: '0.8.3', lite: '2.1.2' },
     assets: {},
     downloads: {},
-    limits: { main: '255.4 MB', lite: '13.1 MB' },
+    limits: { main: '237.7 MB', lite: '13.3 MB' },
     sizes: {
-      windows: '255.4 MB', macos: '286.8 MB', linux: '255.8 MB', android: '13.1 MB', gecko: '187.9 MB',
+      windows: '237.7 MB', macos: '266.1 MB', linux: '237.7 MB', android: '13.3 MB', gecko: '188.1 MB',
       ios: '—', harmony: '—',
     },
   };
