@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T21:20:20.888Z",
+  "generatedAt": "2026-12-13T23:19:38.100Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.3",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 809
+      "windows": 1529
     }
   },
   "lite": {
@@ -39,38 +39,38 @@
       "gecko": "188.1 MB"
     },
     "downloads": {
-      "android": 9,
-      "gecko": 1
+      "android": 17,
+      "gecko": 9
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.3": {
-        "windows": 809
+        "windows": 1529
       },
       "limo": {
         "windows": 301
       },
       "0.8.2": {
-        "windows": 189032
+        "windows": 189074
       },
       "0.8.1": {
-        "windows": 2048
+        "windows": 2053
       },
       "cielo-main-2ac1f62": {
         "windows": 15
       },
       "0.8.0": {
-        "windows": 11776
+        "windows": 11784
       },
       "cielo": {
         "windows": 906
       },
       "0.7.29": {
-        "windows": 77824
+        "windows": 77828
       },
       "0.7.28": {
-        "windows": 69702
+        "windows": 69703
       },
       "0.7.27": {
         "windows": 55795
@@ -79,7 +79,7 @@
         "windows": 26461
       },
       "0.7.25": {
-        "windows": 127730
+        "windows": 127732
       },
       "0.7.24": {
         "windows": 9567
@@ -100,7 +100,7 @@
         "windows": 80958
       },
       "0.7.21": {
-        "windows": 94525
+        "windows": 94526
       },
       "0.7.20": {
         "windows": 79460
@@ -139,7 +139,7 @@
         "windows": 3037
       },
       "0.7.7": {
-        "windows": 10759
+        "windows": 10760
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 19
@@ -345,11 +345,11 @@
     },
     "lite": {
       "2.1.2": {
-        "android": 9,
-        "gecko": 1
+        "android": 17,
+        "gecko": 9
       },
       "2.1.1": {
-        "android": 285,
+        "android": 287,
         "gecko": 31
       },
       "2.1.0": {
