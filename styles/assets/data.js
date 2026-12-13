@@ -17,7 +17,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '2.1.0', date: '2026.12.13', latest: true, size: '13.0 MB',
+      v: '2.1.1', date: '2026.12.13', latest: true, size: '13.1 MB',
+      note: '联动只取电脑歌词，主题/高亮仍按本机；悬浮窗忽略场景、开了场景也不再隐藏；手动歌词搜索修复黑屏；设置、页签、弹层补齐打开/关闭动画，滑杆防竖直误触。',
+    },
+    {
+      v: '2.1.0', date: '2026.12.13', latest: false, size: '13.0 MB',
       note: '五语言界面（跟随系统/手动切换）；设置页直接控制电脑歌词样式、背景、动画强度与 Folia 音量；配对窗口与私网校验；字幕/HUD 图标前置、歌词来源与气泡提示全量翻译。',
     },
     {
@@ -162,12 +166,12 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.2', lite: '2.1.0' },
+    latest: { main: '0.8.2', lite: '2.1.1' },
     assets: {},
     downloads: {},
-    limits: { main: '255.4 MB', lite: '13.0 MB' },
+    limits: { main: '255.4 MB', lite: '13.1 MB' },
     sizes: {
-      windows: '255.4 MB', macos: '286.8 MB', linux: '255.8 MB', android: '13.0 MB', gecko: '187.9 MB',
+      windows: '255.4 MB', macos: '286.8 MB', linux: '255.8 MB', android: '13.1 MB', gecko: '187.9 MB',
       ios: '—', harmony: '—',
     },
   };
