@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T19:39:03.442Z",
+  "generatedAt": "2026-12-13T19:57:19.163Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.3",
@@ -21,26 +21,26 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 226
+      "windows": 241
     }
   },
   "lite": {
-    "tag": "2.1.1",
+    "tag": "2.1.2",
     "date": "2026.12.13",
-    "publishedAt": "2026-12-13T11:55:12Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.1.1",
-    "note": "修复联动弹层里歌词样式点不开、弹层缺少 kit 动效变量的问题。",
+    "publishedAt": "2026-12-13T19:57:09Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.1.2",
+    "note": "支持在没有播放任何音频的时候打开设置",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.1/Folia-Lite-2.1.1.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.1/Folia-Lite-Gecko-2.1.1-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.2/Folia-Lite-2.1.2.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.2/Folia-Lite-Gecko-2.1.2-arm64.apk"
     },
     "sizes": {
-      "android": "13.0 MB",
-      "gecko": "187.9 MB"
+      "android": "13.3 MB",
+      "gecko": "188.1 MB"
     },
     "downloads": {
-      "android": 283,
-      "gecko": 30
+      "android": 0,
+      "gecko": 0
     }
   }
 }
