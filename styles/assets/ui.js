@@ -1,4 +1,4 @@
-/* Shared download interactions: OS detection, channel/platform/version pickers. */
+﻿/* Shared download interactions: OS detection, channel/platform/version pickers. */
 (() => {
   const D = window.FOLIA;
   if (!D) return;
@@ -139,9 +139,13 @@
       const fileLabel = unavailable ? '暂无安装包' : (isLite ? 'APK 安装包' : meta.file);
       const latestSize = geckoBranch ? (D.sizes?.gecko || '196.9 MB') : (isLite ? D.sizes.android : (D.sizes[state.platform] || D.limits.main));
       const size = unavailable ? '—' : (state.version === D.latest[state.channel] ? latestSize : (vd.size || '—'));
+      // 版本选择器切到旧版本时要用那个版本自己的下载量；没有记录就留空，别把最新版的数当成它的。
+      const versionDownloads = D.downloadsByVersion?.[state.channel]?.[state.version];
+      const latestDownloads = state.channel === 'lite' ? D.downloads?.lite : D.downloads?.main;
+      const picked = versionDownloads || (state.version === D.latest[state.channel] ? latestDownloads : undefined);
       const downloadCount = isLite
-        ? (geckoBranch ? D.downloads?.lite?.gecko : D.downloads?.lite?.android)
-        : D.downloads?.main?.windows;
+        ? (geckoBranch ? picked?.gecko : picked?.android)
+        : picked?.windows;
       const title = unavailable ? `${meta.label} 暂无发行版` : `${name} ${state.version}`;
       const label = unavailable ? `${meta.label} 暂无发行版` : `下载 ${name} ${state.version}`;
       const detail = unavailable ? '暂无发行版' : meta.detail;

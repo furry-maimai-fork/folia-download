@@ -1,4 +1,4 @@
-/* Detect the latest GitHub releases directly, with the scheduled snapshot as fallback. */
+﻿/* Detect the latest GitHub releases directly, with the scheduled snapshot as fallback. */
 (() => {
   const D = window.FOLIA;
   if (!D) return;
@@ -176,6 +176,8 @@
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const data = await response.json();
     if (!data || !data.main || !data.main.tag) throw new Error('Invalid release snapshot');
+    // 每个版本自己的下载次数（版本选择器切旧版本时要用）。
+    if (data.downloadsByVersion) D.downloadsByVersion = data.downloadsByVersion;
     applyRelease('main', data.main);
     if (data.lite && data.lite.tag) applyRelease('lite', data.lite);
     updatePageMeta(data);

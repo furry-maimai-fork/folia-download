@@ -40,6 +40,12 @@ const latestRelease = async (repo) => {
   return res.json();
 };
 
+const allReleases = async (repo) => {
+  const res = await fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`, { headers: HEADERS });
+  if (!res.ok) throw new Error(`${repo}: GitHub API ${res.status} ${await res.text()}`);
+  return res.json();
+};
+
 const mainRelease = (release) => {
   const tag = String(release.tag_name || '').replace(/^v/, '');
   const assets = release.assets || [];
@@ -100,6 +106,19 @@ const liteRelease = (release) => {
   };
 };
 
+/** 每个版本自己的下载次数：版本选择器切到旧版本时，计数要跟着换。 */
+const collectDownloads = (releases, pick) => {
+  const out = {};
+  for (const release of releases) {
+    const tag = String(release.tag_name || '').replace(/^v/, '');
+    const assets = release.assets || [];
+    const picked = pick(assets);
+    if (!picked) continue;
+    out[tag] = picked;
+  }
+  return out;
+};
+
 const main = await latestRelease('chthollyphile/folia-major');
 const lite = await latestRelease('furry-maimai-fork/folia-lite');
 const payload = {
@@ -107,6 +126,22 @@ const payload = {
   source: 'GitHub Releases API',
   main: mainRelease(main),
   lite: liteRelease(lite),
+  // 版本选择器用：{ lite: { '2.1.2': { android, gecko } }, main: { '0.8.3': { windows } } }
+  downloadsByVersion: {
+    main: collectDownloads(await allReleases('chthollyphile/folia-major'), (assets) => {
+      const windows = assets.find((item) => String(item.name).endsWith('.exe'));
+      return windows ? { windows: Number(windows.download_count || 0) } : null;
+    }),
+    lite: collectDownloads(await allReleases('furry-maimai-fork/folia-lite'), (assets) => {
+      const stable = assets.find((item) => String(item.name).endsWith('.apk') && !/gecko/i.test(item.name));
+      const gecko = assets.find((item) => String(item.name).endsWith('.apk') && /gecko/i.test(item.name));
+      if (!stable && !gecko) return null;
+      return {
+        android: Number(stable?.download_count || 0),
+        gecko: Number(gecko?.download_count || 0),
+      };
+    }),
+  },
 };
 
 await mkdir(dirname(OUT), { recursive: true });
@@ -115,7 +150,7 @@ await mkdir(dirname(OUT), { recursive: true });
 // run would create an empty daily commit.
 try {
   const previous = JSON.parse(await readFile(OUT, 'utf8'));
-  const fingerprint = (value) => JSON.stringify({ source: value.source, main: value.main, lite: value.lite });
+  const fingerprint = (value) => JSON.stringify({ source: value.source, main: value.main, lite: value.lite, downloadsByVersion: value.downloadsByVersion });
   if (fingerprint(previous) === fingerprint(payload)) {
     payload.generatedAt = previous.generatedAt;
   }

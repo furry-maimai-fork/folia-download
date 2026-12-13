@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T19:57:19.163Z",
+  "generatedAt": "2026-12-13T20:00:20.442Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.3",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 241
+      "windows": 253
     }
   },
   "lite": {
@@ -41,6 +41,437 @@
     "downloads": {
       "android": 0,
       "gecko": 0
+    }
+  },
+  "downloadsByVersion": {
+    "main": {
+      "0.8.3": {
+        "windows": 253
+      },
+      "limo": {
+        "windows": 300
+      },
+      "0.8.2": {
+        "windows": 188981
+      },
+      "0.8.1": {
+        "windows": 2046
+      },
+      "cielo-main-2ac1f62": {
+        "windows": 15
+      },
+      "0.8.0": {
+        "windows": 11773
+      },
+      "cielo": {
+        "windows": 906
+      },
+      "0.7.29": {
+        "windows": 77823
+      },
+      "0.7.28": {
+        "windows": 69701
+      },
+      "0.7.27": {
+        "windows": 55794
+      },
+      "0.7.26": {
+        "windows": 26461
+      },
+      "0.7.25": {
+        "windows": 127730
+      },
+      "0.7.24": {
+        "windows": 9567
+      },
+      "0.7.23": {
+        "windows": 96685
+      },
+      "cielo-claude-nifty-bardeen-wvna8s-dc7c665": {
+        "windows": 773
+      },
+      "cielo-claude-nifty-bardeen-wvna8s-d4347a5": {
+        "windows": 440
+      },
+      "cielo-claude-nifty-bardeen-wvna8s-34ac03f": {
+        "windows": 910
+      },
+      "0.7.22": {
+        "windows": 80958
+      },
+      "0.7.21": {
+        "windows": 94525
+      },
+      "0.7.20": {
+        "windows": 79460
+      },
+      "0.7.19": {
+        "windows": 42701
+      },
+      "0.7.18": {
+        "windows": 94425
+      },
+      "0.7.17": {
+        "windows": 49760
+      },
+      "0.7.16": {
+        "windows": 17188
+      },
+      "0.7.15": {
+        "windows": 7884
+      },
+      "0.7.13": {
+        "windows": 29568
+      },
+      "0.7.12": {
+        "windows": 4303
+      },
+      "0.7.11": {
+        "windows": 2161
+      },
+      "0.7.10": {
+        "windows": 305
+      },
+      "0.7.9": {
+        "windows": 2501
+      },
+      "0.7.8": {
+        "windows": 3037
+      },
+      "0.7.7": {
+        "windows": 10758
+      },
+      "cielo-wip-qq-cdn-build-patch-cea9d32": {
+        "windows": 19
+      },
+      "0.7.6": {
+        "windows": 1091
+      },
+      "0.7.4": {
+        "windows": 1473
+      },
+      "0.7.3": {
+        "windows": 995
+      },
+      "0.7.2": {
+        "windows": 1258
+      },
+      "0.7.1": {
+        "windows": 771
+      },
+      "0.7.0": {
+        "windows": 1470
+      },
+      "0.6.22": {
+        "windows": 1062
+      },
+      "0.6.21": {
+        "windows": 788
+      },
+      "0.6.20": {
+        "windows": 204
+      },
+      "0.6.19": {
+        "windows": 1181
+      },
+      "0.6.17": {
+        "windows": 461
+      },
+      "0.6.16": {
+        "windows": 1089
+      },
+      "0.6.15": {
+        "windows": 508
+      },
+      "0.6.14": {
+        "windows": 767
+      },
+      "0.6.13": {
+        "windows": 548
+      },
+      "0.6.12": {
+        "windows": 326
+      },
+      "0.6.11": {
+        "windows": 478
+      },
+      "0.6.10": {
+        "windows": 277
+      },
+      "0.6.9": {
+        "windows": 55
+      },
+      "0.6.8": {
+        "windows": 879
+      },
+      "0.6.7": {
+        "windows": 634
+      },
+      "0.6.6": {
+        "windows": 245
+      },
+      "0.6.5": {
+        "windows": 283
+      },
+      "0.6.4": {
+        "windows": 582
+      },
+      "0.6.3": {
+        "windows": 383
+      },
+      "0.6.2": {
+        "windows": 433
+      },
+      "0.6.1": {
+        "windows": 1111
+      },
+      "0.6.0-canary-1ab833a": {
+        "windows": 37
+      },
+      "nightly": {
+        "windows": 6
+      },
+      "0.6.0-canary-53fdda4": {
+        "windows": 35
+      },
+      "0.6.0": {
+        "windows": 1032
+      },
+      "0.5.27-canary-d5c7c79": {
+        "windows": 17
+      },
+      "0.5.27": {
+        "windows": 1660
+      },
+      "0.5.26": {
+        "windows": 521
+      },
+      "0.5.25": {
+        "windows": 119
+      },
+      "0.5.24-canary-3e34644": {
+        "windows": 60
+      },
+      "0.5.24": {
+        "windows": 1358
+      },
+      "0.5.24-canary-f66ad7a": {
+        "windows": 15
+      },
+      "0.5.24-canary-6fc0fea": {
+        "windows": 6
+      },
+      "0.5.23": {
+        "windows": 806
+      },
+      "0.5.22": {
+        "windows": 967
+      },
+      "0.5.21-canary-2c05d8e": {
+        "windows": 42
+      },
+      "0.5.21": {
+        "windows": 1153
+      },
+      "0.5.20": {
+        "windows": 336
+      },
+      "0.5.20-canary-b052861": {
+        "windows": 10
+      },
+      "0.5.20-canary-80a5485": {
+        "windows": 4
+      },
+      "0.5.19": {
+        "windows": 539
+      },
+      "0.5.18": {
+        "windows": 486
+      },
+      "0.5.17": {
+        "windows": 784
+      },
+      "0.5.16": {
+        "windows": 614
+      },
+      "0.5.15": {
+        "windows": 471
+      },
+      "0.5.14": {
+        "windows": 41
+      },
+      "0.5.13": {
+        "windows": 78
+      },
+      "0.5.12-canary-cfebd0c": {
+        "windows": 4
+      },
+      "0.5.12-canary-1dd53ae": {
+        "windows": 7
+      },
+      "0.5.11": {
+        "windows": 175
+      },
+      "0.5.10": {
+        "windows": 13
+      },
+      "0.5.9-canary-61206b6": {
+        "windows": 7
+      },
+      "0.5.9": {
+        "windows": 84
+      },
+      "0.5.8": {
+        "windows": 14
+      },
+      "0.5.7": {
+        "windows": 70
+      },
+      "0.5.6": {
+        "windows": 19
+      },
+      "0.5.5": {
+        "windows": 32
+      },
+      "0.5.4": {
+        "windows": 24
+      },
+      "0.5.3-canary-5e663f5": {
+        "windows": 7
+      },
+      "0.5.3": {
+        "windows": 173
+      }
+    },
+    "lite": {
+      "2.1.2": {
+        "android": 0,
+        "gecko": 0
+      },
+      "2.1.1": {
+        "android": 284,
+        "gecko": 30
+      },
+      "2.1.0": {
+        "android": 230,
+        "gecko": 14
+      },
+      "2.0.0": {
+        "android": 822,
+        "gecko": 91
+      },
+      "1.3.3": {
+        "android": 722,
+        "gecko": 61
+      },
+      "1.3.2": {
+        "android": 65,
+        "gecko": 20
+      },
+      "1.3.1": {
+        "android": 784,
+        "gecko": 307
+      },
+      "1.3.0": {
+        "android": 249,
+        "gecko": 76
+      },
+      "1.2.10": {
+        "android": 286,
+        "gecko": 43
+      },
+      "1.2.9": {
+        "android": 304,
+        "gecko": 45
+      },
+      "1.2.8": {
+        "android": 458,
+        "gecko": 70
+      },
+      "1.2.7": {
+        "android": 25,
+        "gecko": 2
+      },
+      "1.2.6": {
+        "android": 154,
+        "gecko": 57
+      },
+      "1.2.5": {
+        "android": 32,
+        "gecko": 19
+      },
+      "1.2.4": {
+        "android": 417,
+        "gecko": 66
+      },
+      "1.2.3": {
+        "android": 284,
+        "gecko": 0
+      },
+      "gecko-poc-v1.2.3": {
+        "android": 0,
+        "gecko": 10
+      },
+      "1.2.2": {
+        "android": 329,
+        "gecko": 0
+      },
+      "1.2.1": {
+        "android": 373,
+        "gecko": 0
+      },
+      "1.2.0": {
+        "android": 81,
+        "gecko": 0
+      },
+      "1.1.5": {
+        "android": 79,
+        "gecko": 0
+      },
+      "1.1.4": {
+        "android": 60,
+        "gecko": 0
+      },
+      "1.1.3": {
+        "android": 25,
+        "gecko": 0
+      },
+      "1.1.2": {
+        "android": 16,
+        "gecko": 0
+      },
+      "1.1.1": {
+        "android": 36,
+        "gecko": 0
+      },
+      "1.0.10": {
+        "android": 49,
+        "gecko": 0
+      },
+      "1.0.9": {
+        "android": 13,
+        "gecko": 0
+      },
+      "1.0.8": {
+        "android": 25,
+        "gecko": 0
+      },
+      "1.0.7": {
+        "android": 18,
+        "gecko": 0
+      },
+      "1.0.6": {
+        "android": 13,
+        "gecko": 0
+      },
+      "1.0.5": {
+        "android": 30,
+        "gecko": 0
+      },
+      "1.0.4": {
+        "android": 8,
+        "gecko": 0
+      }
     }
   }
 }
