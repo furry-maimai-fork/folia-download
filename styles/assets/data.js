@@ -21,7 +21,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '2.1.3', date: '2026.12.14', latest: true, size: '13.2 MB',
+      v: '2.1.4', date: '2026.12.14', latest: true, size: '13.2 MB',
+      note: '模组设置与样式名跟着界面语言变；模组设置里的颜色项旁边多了调色盘，点开直接取色。',
+    },
+    {
+      v: '2.1.3', date: '2026.12.14', latest: false, size: '13.2 MB',
       note: '删掉电台墙，打开直接进播放页；没有音乐在播时顶部常驻提示；去掉墙上点了没反应的「定位正在播放」；删掉「启动直接进入歌词动画」设置；文件管理上一级不再卡死。',
     },
     {
@@ -178,7 +182,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.1.3' },
+    latest: { main: '0.8.4', lite: '2.1.4' },
     assets: {},
     downloads: {},
     limits: { main: '237.7 MB', lite: '13.2 MB' },
