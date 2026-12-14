@@ -312,14 +312,15 @@
     const channel = /lite|apk|android/i.test(kind || '') ? 'lite' : 'main';
     const platform = channel === 'lite' ? 'android' : 'windows';
     const geckoBranch = channel === 'lite' && window.__FOLIA_LITE_BRANCH === 'gecko';
+    const latestLite = D.latest.lite;
     const url = geckoBranch
       ? (D.assets.lite?.gecko ||
-        'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.3.1/Folia-Lite-Gecko-1.3.1-arm64.apk')
+        `https://github.com/furry-maimai-fork/folia-lite/releases/download/v${latestLite}/Folia-Lite-Gecko-${latestLite}-arm64.apk`)
       : D.fileFor(channel, platform, D.latest[channel]);
     return {
       url,
       filename: filenameFromUrl(url),
-      size: geckoBranch ? '187.3 MB' : (channel === 'lite' ? D.sizes.android : D.sizes.windows),
+      size: geckoBranch ? (D.sizes.gecko || '—') : (channel === 'lite' ? D.sizes.android : D.sizes.windows),
     };
   };
 

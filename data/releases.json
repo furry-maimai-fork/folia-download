@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T11:15:36.248Z",
+  "generatedAt": "2026-12-14T11:18:54.351Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -25,22 +25,22 @@
     }
   },
   "lite": {
-    "tag": "2.1.4",
+    "tag": "2.1.5",
     "date": "2026.12.14",
-    "publishedAt": "2026-12-14T06:05:41Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.1.4",
-    "note": "模组设置会跟着界面语言变：以前模组的设置项名、下拉选项和样式名只挑中文（zh-CN），切到英文/繁中/印尼语/越南语都不动。现在按当前语言取，找不到再按「另一档中文 → 英文 → 第一个有译文的」回落，切语言立刻生效。",
+    "publishedAt": "2026-12-14T11:18:01Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.1.5",
+    "note": "没有音乐在播时的提示：改成原版那张「当前不能播放」的浮层卡——标题「请在后台播放音乐」、说明「10 秒后自动唤起」，带「取消」和「唤起操作」两颗按钮。10 秒没人管就自动替系统播放器按播放；点「取消」只停掉这次自动唤起。",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.4/Folia-Lite-2.1.4.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.4/Folia-Lite-Gecko-2.1.4-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.5/Folia-Lite-2.1.5.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.5/Folia-Lite-Gecko-2.1.5-arm64.apk"
     },
     "sizes": {
       "android": "13.2 MB",
       "gecko": "188.1 MB"
     },
     "downloads": {
-      "android": 168,
-      "gecko": 26
+      "android": 2,
+      "gecko": 0
     }
   },
   "downloadsByVersion": {
@@ -49,7 +49,7 @@
         "windows": 5116
       },
       "limo": {
-        "windows": 50
+        "windows": 51
       },
       "0.8.3": {
         "windows": 2384
@@ -67,7 +67,7 @@
         "windows": 11789
       },
       "cielo": {
-        "windows": 916
+        "windows": 917
       },
       "0.7.29": {
         "windows": 77832
@@ -344,6 +344,10 @@
       }
     },
     "lite": {
+      "2.1.5": {
+        "android": 2,
+        "gecko": 0
+      },
       "2.1.4": {
         "android": 168,
         "gecko": 26

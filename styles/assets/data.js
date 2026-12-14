@@ -21,7 +21,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '2.1.4', date: '2026.12.14', latest: true, size: '13.2 MB',
+      v: '2.1.5', date: '2026.12.14', latest: true, size: '13.2 MB',
+      note: '没有音乐在播时的提示改成原版浮层卡，10 秒后自动唤起播放；模组设置跟随界面语言，颜色项旁新增调色盘。',
+    },
+    {
+      v: '2.1.4', date: '2026.12.14', latest: false, size: '13.2 MB',
       note: '模组设置与样式名跟着界面语言变；模组设置里的颜色项旁边多了调色盘，点开直接取色。',
     },
     {
@@ -182,7 +186,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.1.4' },
+    latest: { main: '0.8.4', lite: '2.1.5' },
     assets: {},
     downloads: {},
     limits: { main: '237.7 MB', lite: '13.2 MB' },

@@ -298,19 +298,23 @@
   const liteDownload = $('[data-download]');
   const liteBranchRow = $('[data-lite-branch-row]');
   const liteBranchButtons = $$('[data-lite-branch]');
-  const liteBranches = {
-    stable: {
-      url: 'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.3.1/Folia-Lite-1.3.1.apk',
-      size: '12.5 MB',
-    },
-    gecko: {
-      url: 'https://github.com/furry-maimai-fork/folia-lite/releases/download/v1.3.1/Folia-Lite-Gecko-1.3.1-arm64.apk',
-      size: '187.4 MB',
-    },
+  const liteBranch = (branch) => {
+    const latest = D.latest.lite;
+    if (branch === 'gecko') {
+      return {
+        url: D.assets?.lite?.gecko
+          || `https://github.com/furry-maimai-fork/folia-lite/releases/download/v${latest}/Folia-Lite-Gecko-${latest}-arm64.apk`,
+        size: D.sizes?.gecko || '—',
+      };
+    }
+    return {
+      url: D.assets?.lite?.android || D.fileFor('lite', 'android', latest),
+      size: D.sizes?.android || D.limits?.lite || '—',
+    };
   };
 
   const setLiteBranch = (branch) => {
-    const next = liteBranches[branch] ? branch : 'stable';
+    const next = branch === 'gecko' ? 'gecko' : 'stable';
     window.__FOLIA_LITE_BRANCH = next;
     liteBranchButtons.forEach((button) => {
       const active = button.dataset.liteBranch === next;
@@ -318,9 +322,10 @@
       button.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
     if (liteDownload) {
-      liteDownload.href = liteBranches[next].url;
+      const picked = liteBranch(next);
+      liteDownload.href = picked.url;
       const size = document.querySelector('[data-dl-size]');
-      if (size) size.textContent = liteBranches[next].size;
+      if (size) size.textContent = picked.size;
     }
     return next;
   };
