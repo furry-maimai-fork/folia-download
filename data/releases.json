@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T13:04:56.477Z",
+  "generatedAt": "2026-12-14T14:01:14.488Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,41 +21,41 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 6836
+      "windows": 7860
     }
   },
   "lite": {
-    "tag": "2.1.5",
+    "tag": "2.1.6",
     "date": "2026.12.14",
-    "publishedAt": "2026-12-14T11:18:01Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.1.5",
-    "note": "没有音乐在播时的提示：改成原版那张「当前不能播放」的浮层卡——标题「请在后台播放音乐」、说明「10 秒后自动唤起」，带「取消」和「唤起操作」两颗按钮。10 秒没人管就自动替系统播放器按播放；点「取消」只停掉这次自动唤起。",
+    "publishedAt": "2026-12-14T14:01:05Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.1.6",
+    "note": "横屏布局优化：手机横屏时设置页改成两列（外观 / 其余设置），播放条挂的控制面板变成右侧整高面板，不再只露一小截；封面页高度收好，底部页签按钮不会被挤到下面要下滑；分区弹窗也加宽。",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.5/Folia-Lite-2.1.5.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.5/Folia-Lite-Gecko-2.1.5-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.6/Folia-Lite-2.1.6.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.6/Folia-Lite-Gecko-2.1.6-arm64.apk"
     },
     "sizes": {
       "android": "13.2 MB",
-      "gecko": "188.1 MB"
+      "gecko": "188.0 MB"
     },
     "downloads": {
-      "android": 83,
-      "gecko": 14
+      "android": 0,
+      "gecko": 0
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 6836
+        "windows": 7860
       },
       "limo": {
-        "windows": 68
+        "windows": 81
       },
       "0.8.3": {
-        "windows": 2393
+        "windows": 2405
       },
       "0.8.2": {
-        "windows": 189676
+        "windows": 189755
       },
       "0.8.1": {
         "windows": 2056
@@ -67,7 +67,7 @@
         "windows": 11789
       },
       "cielo": {
-        "windows": 918
+        "windows": 919
       },
       "0.7.29": {
         "windows": 77840
@@ -103,7 +103,7 @@
         "windows": 80966
       },
       "0.7.21": {
-        "windows": 94528
+        "windows": 94529
       },
       "0.7.20": {
         "windows": 79485
@@ -115,10 +115,10 @@
         "windows": 94426
       },
       "0.7.17": {
-        "windows": 49761
+        "windows": 49762
       },
       "0.7.16": {
-        "windows": 17234
+        "windows": 17238
       },
       "0.7.15": {
         "windows": 7888
@@ -142,7 +142,7 @@
         "windows": 3037
       },
       "0.7.7": {
-        "windows": 10768
+        "windows": 10774
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 19
@@ -344,8 +344,12 @@
       }
     },
     "lite": {
+      "2.1.6": {
+        "android": 0,
+        "gecko": 0
+      },
       "2.1.5": {
-        "android": 83,
+        "android": 116,
         "gecko": 14
       },
       "2.1.4": {
@@ -361,7 +365,7 @@
         "gecko": 23
       },
       "2.1.1": {
-        "android": 297,
+        "android": 298,
         "gecko": 31
       },
       "2.1.0": {

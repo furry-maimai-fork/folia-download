@@ -21,7 +21,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '2.1.5', date: '2026.12.14', latest: true, size: '13.2 MB',
+      v: '2.1.6', date: '2026.12.14', latest: true, size: '13.2 MB',
+      note: '横屏设置与面板改成整高两列布局；通知授权前不再显示或触发唤起；自动拉起时等真的开始播放才回前台；新增歌词过滤窗口。',
+    },
+    {
+      v: '2.1.5', date: '2026.12.14', latest: false, size: '13.2 MB',
       note: '没有音乐在播时的提示改成原版浮层卡，10 秒后自动唤起播放；模组设置跟随界面语言，颜色项旁新增调色盘。',
     },
     {
@@ -186,12 +190,12 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.1.5' },
+    latest: { main: '0.8.4', lite: '2.1.6' },
     assets: {},
     downloads: {},
     limits: { main: '237.7 MB', lite: '13.2 MB' },
     sizes: {
-      windows: '237.7 MB', macos: '266.1 MB', linux: '237.7 MB', android: '13.2 MB', gecko: '188.1 MB',
+      windows: '237.7 MB', macos: '266.1 MB', linux: '237.7 MB', android: '13.2 MB', gecko: '188.0 MB',
       ios: '—', harmony: '—',
     },
   };
