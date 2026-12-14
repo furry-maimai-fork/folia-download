@@ -1,4 +1,4 @@
-﻿/* Shared download interactions: OS detection, channel/platform/version pickers. */
+/* Shared download interactions: OS detection, channel/platform/version pickers. */
 (() => {
   const D = window.FOLIA;
   if (!D) return;
@@ -149,6 +149,17 @@
       const title = unavailable ? `${meta.label} 暂无发行版` : `${name} ${state.version}`;
       const label = unavailable ? `${meta.label} 暂无发行版` : `下载 ${name} ${state.version}`;
       const detail = unavailable ? '暂无发行版' : meta.detail;
+
+      // 仓库 / 更新日志 / 反馈 / 协议跟着当前选中的版本走：切到精简版或旧版本后，
+      // 页面上的这些入口不能再指向电脑版仓库。
+      const repo = isLite ? D.liteRepo : D.mainRepo;
+      const changelogUrl = unavailable
+        ? `${repo}/releases`
+        : `${repo}/releases/tag/v${state.version}`;
+      document.querySelectorAll('[data-repo-link]').forEach((a) => { a.href = repo; });
+      document.querySelectorAll('[data-changelog-link]').forEach((a) => { a.href = changelogUrl; });
+      document.querySelectorAll('[data-issues-link]').forEach((a) => { a.href = `${repo}/issues`; });
+      document.querySelectorAll('[data-license-link]').forEach((a) => { a.href = `${repo}/blob/main/LICENSE`; });
 
       qa('[data-download]').forEach((a) => {
         a.href = url;
