@@ -8,7 +8,11 @@ window.FOLIA = (() => {
 
   const mainVersions = [
     {
-      v: '0.8.2', date: '2026.11.25', latest: true, size: '255.4 MB',
+      v: '0.8.4', date: '2026.12.14', latest: true, size: '237.7 MB',
+      note: '修复 0.8.3 镜像地址返回错误导致应用崩溃的问题。',
+    },
+    {
+      v: '0.8.2', date: '2026.11.25', latest: false, size: '255.4 MB',
       note: 'NEBBIA 星云着色器、播放页改版、AI 主题识别提速。',
     },
     { v: '0.8.1', date: '2026.11.15', size: '254.8 MB', note: '修复 macOS 自动更新，优化逐字歌词时钟。' },
@@ -17,7 +21,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '2.1.1', date: '2026.12.13', latest: true, size: '13.1 MB',
+      v: '2.1.2', date: '2026.12.14', latest: true, size: '13.3 MB',
+      note: '没有音频时也能打开设置；修妙控窗锁定不穿透、不记位置；设置页支持搜索；新增调谐；文件管理补 i18n 与安全区。',
+    },
+    {
+      v: '2.1.1', date: '2026.12.13', latest: false, size: '13.1 MB',
       note: '联动只取电脑歌词，主题/高亮仍按本机；悬浮窗忽略场景、开了场景也不再隐藏；手动歌词搜索修复黑屏；设置、页签、弹层补齐打开/关闭动画，滑杆防竖直误触。',
     },
     {
@@ -166,12 +174,12 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.2', lite: '2.1.2' },
+    latest: { main: '0.8.4', lite: '2.1.2' },
     assets: {},
     downloads: {},
-    limits: { main: '255.4 MB', lite: '13.3 MB' },
+    limits: { main: '237.7 MB', lite: '13.3 MB' },
     sizes: {
-      windows: '255.4 MB', macos: '286.8 MB', linux: '255.8 MB', android: '13.3 MB', gecko: '188.1 MB',
+      windows: '237.7 MB', macos: '266.1 MB', linux: '237.7 MB', android: '13.3 MB', gecko: '188.1 MB',
       ios: '—', harmony: '—',
     },
   };

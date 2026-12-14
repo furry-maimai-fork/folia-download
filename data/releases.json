@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-14T02:04:35.974Z",
+  "generatedAt": "2026-12-14T03:17:18.346Z",
   "source": "GitHub Releases API",
   "main": {
-    "tag": "0.8.3",
-    "date": "2026.12.13",
-    "publishedAt": "2026-12-13T17:43:18Z",
-    "url": "https://github.com/chthollyphile/folia-major/releases/tag/v0.8.3",
-    "note": "修复 Windows 上高采样率音源导出视频失败。",
+    "tag": "0.8.4",
+    "date": "2026.12.14",
+    "publishedAt": "2026-12-14T02:33:55Z",
+    "url": "https://github.com/chthollyphile/folia-major/releases/tag/v0.8.4",
+    "note": "修复 0.8.3 镜像地址返回错误导致应用崩溃的问题",
     "assets": {
-      "windows": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.3/Folia-Setup-0.8.3.exe",
-      "macos": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.3/Folia-0.8.3-arm64.dmg",
-      "macosIntel": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.3/Folia-0.8.3-x64.dmg",
-      "linux": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.3/folia-major-0.8.3-linux-amd64.deb",
-      "linuxRpm": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.3/folia-major-0.8.3-linux-x86_64.rpm",
-      "linuxTar": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.3/folia-major-0.8.3-linux-x64.tar.gz"
+      "windows": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/Folia-Setup-0.8.4.exe",
+      "macos": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/Folia-0.8.4-arm64.dmg",
+      "macosIntel": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/Folia-0.8.4-x64.dmg",
+      "linux": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/folia-major-0.8.4-linux-amd64.deb",
+      "linuxRpm": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/folia-major-0.8.4-linux-x86_64.rpm",
+      "linuxTar": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/folia-major-0.8.4-linux-x64.tar.gz"
     },
     "sizes": {
       "windows": "237.7 MB",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 2032
+      "windows": 228
     }
   },
   "lite": {
@@ -39,20 +39,23 @@
       "gecko": "188.1 MB"
     },
     "downloads": {
-      "android": 100,
-      "gecko": 20
+      "android": 123,
+      "gecko": 21
     }
   },
   "downloadsByVersion": {
     "main": {
-      "0.8.3": {
-        "windows": 2032
+      "0.8.4": {
+        "windows": 228
       },
       "limo": {
-        "windows": 307
+        "windows": 3
+      },
+      "0.8.3": {
+        "windows": 2299
       },
       "0.8.2": {
-        "windows": 189186
+        "windows": 189214
       },
       "0.8.1": {
         "windows": 2053
@@ -100,7 +103,7 @@
         "windows": 80958
       },
       "0.7.21": {
-        "windows": 94527
+        "windows": 94528
       },
       "0.7.20": {
         "windows": 79479
@@ -338,18 +341,15 @@
       },
       "0.5.3-canary-5e663f5": {
         "windows": 7
-      },
-      "0.5.3": {
-        "windows": 173
       }
     },
     "lite": {
       "2.1.2": {
-        "android": 100,
-        "gecko": 20
+        "android": 123,
+        "gecko": 21
       },
       "2.1.1": {
-        "android": 288,
+        "android": 295,
         "gecko": 31
       },
       "2.1.0": {
@@ -361,7 +361,7 @@
         "gecko": 94
       },
       "1.3.3": {
-        "android": 723,
+        "android": 724,
         "gecko": 61
       },
       "1.3.2": {
