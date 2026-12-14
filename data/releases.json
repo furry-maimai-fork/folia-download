@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T03:17:18.346Z",
+  "generatedAt": "2026-12-14T03:58:11.569Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 228
+      "windows": 511
     }
   },
   "lite": {
@@ -39,23 +39,23 @@
       "gecko": "188.1 MB"
     },
     "downloads": {
-      "android": 123,
-      "gecko": 21
+      "android": 132,
+      "gecko": 22
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 228
+        "windows": 511
       },
       "limo": {
-        "windows": 3
+        "windows": 5
       },
       "0.8.3": {
-        "windows": 2299
+        "windows": 2306
       },
       "0.8.2": {
-        "windows": 189214
+        "windows": 189224
       },
       "0.8.1": {
         "windows": 2053
@@ -88,7 +88,7 @@
         "windows": 9567
       },
       "0.7.23": {
-        "windows": 96685
+        "windows": 96686
       },
       "cielo-claude-nifty-bardeen-wvna8s-dc7c665": {
         "windows": 773
@@ -106,7 +106,7 @@
         "windows": 94528
       },
       "0.7.20": {
-        "windows": 79479
+        "windows": 79480
       },
       "0.7.19": {
         "windows": 42701
@@ -345,11 +345,11 @@
     },
     "lite": {
       "2.1.2": {
-        "android": 123,
-        "gecko": 21
+        "android": 132,
+        "gecko": 22
       },
       "2.1.1": {
-        "android": 295,
+        "android": 296,
         "gecko": 31
       },
       "2.1.0": {
@@ -369,7 +369,7 @@
         "gecko": 20
       },
       "1.3.1": {
-        "android": 784,
+        "android": 785,
         "gecko": 307
       },
       "1.3.0": {
