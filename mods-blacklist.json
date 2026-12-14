@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-12",
+  "updatedAt": "2026-12-14",
   "comment": "Mods that pass the visualizer/background whitelist by tag but are tools, not lyric animations.",
   "ids": [
     "k3panel",
@@ -9,6 +9,7 @@
     "antialias-ssaa-msaa",
     "random-pool-plus",
     "huajian",
-    "lyric-ai-director-plus"
+    "lyric-ai-director-plus",
+    "all-mode-director"
   ]
 }
