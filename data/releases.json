@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T03:58:11.569Z",
+  "generatedAt": "2026-12-14T05:10:18.917Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,56 +21,56 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 511
+      "windows": 1224
     }
   },
   "lite": {
-    "tag": "2.1.2",
-    "date": "2026.12.13",
-    "publishedAt": "2026-12-13T19:57:09Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.1.2",
-    "note": "支持在没有播放任何音频的时候打开设置",
+    "tag": "2.1.3",
+    "date": "2026.12.14",
+    "publishedAt": "2026-12-14T05:10:12Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.1.3",
+    "note": "删掉电台墙：打开 App 直接进播放页，返回键就是退出；墙上那套「当前卡 + ? 卡」不再保留。",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.2/Folia-Lite-2.1.2.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.2/Folia-Lite-Gecko-2.1.2-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.3/Folia-Lite-2.1.3.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.3/Folia-Lite-Gecko-2.1.3-arm64.apk"
     },
     "sizes": {
-      "android": "13.3 MB",
+      "android": "13.2 MB",
       "gecko": "188.1 MB"
     },
     "downloads": {
-      "android": 132,
-      "gecko": 22
+      "android": 0,
+      "gecko": 0
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 511
+        "windows": 1224
       },
       "limo": {
-        "windows": 5
+        "windows": 10
       },
       "0.8.3": {
-        "windows": 2306
+        "windows": 2349
       },
       "0.8.2": {
-        "windows": 189224
+        "windows": 189237
       },
       "0.8.1": {
-        "windows": 2053
+        "windows": 2055
       },
       "cielo-main-2ac1f62": {
         "windows": 15
       },
       "0.8.0": {
-        "windows": 11784
+        "windows": 11788
       },
       "cielo": {
         "windows": 906
       },
       "0.7.29": {
-        "windows": 77828
+        "windows": 77829
       },
       "0.7.28": {
         "windows": 69706
@@ -112,25 +112,25 @@
         "windows": 42701
       },
       "0.7.18": {
-        "windows": 94425
+        "windows": 94426
       },
       "0.7.17": {
-        "windows": 49760
+        "windows": 49761
       },
       "0.7.16": {
-        "windows": 17188
+        "windows": 17190
       },
       "0.7.15": {
-        "windows": 7885
+        "windows": 7887
       },
       "0.7.13": {
-        "windows": 29568
+        "windows": 29570
       },
       "0.7.12": {
-        "windows": 4303
+        "windows": 4305
       },
       "0.7.11": {
-        "windows": 2161
+        "windows": 2162
       },
       "0.7.10": {
         "windows": 305
@@ -142,7 +142,7 @@
         "windows": 3037
       },
       "0.7.7": {
-        "windows": 10760
+        "windows": 10761
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 19
@@ -344,9 +344,13 @@
       }
     },
     "lite": {
+      "2.1.3": {
+        "android": 0,
+        "gecko": 0
+      },
       "2.1.2": {
-        "android": 132,
-        "gecko": 22
+        "android": 154,
+        "gecko": 23
       },
       "2.1.1": {
         "android": 296,

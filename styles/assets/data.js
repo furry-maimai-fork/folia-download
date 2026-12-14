@@ -21,7 +21,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '2.1.2', date: '2026.12.14', latest: true, size: '13.3 MB',
+      v: '2.1.3', date: '2026.12.14', latest: true, size: '13.2 MB',
+      note: '删掉电台墙，打开直接进播放页；没有音乐在播时顶部常驻提示；去掉墙上点了没反应的「定位正在播放」；删掉「启动直接进入歌词动画」设置；文件管理上一级不再卡死。',
+    },
+    {
+      v: '2.1.2', date: '2026.12.14', latest: false, size: '13.3 MB',
       note: '没有音频时也能打开设置；修妙控窗锁定不穿透、不记位置；设置页支持搜索；新增调谐；文件管理补 i18n 与安全区。',
     },
     {
@@ -174,12 +178,12 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.1.2' },
+    latest: { main: '0.8.4', lite: '2.1.3' },
     assets: {},
     downloads: {},
-    limits: { main: '237.7 MB', lite: '13.3 MB' },
+    limits: { main: '237.7 MB', lite: '13.2 MB' },
     sizes: {
-      windows: '237.7 MB', macos: '266.1 MB', linux: '237.7 MB', android: '13.3 MB', gecko: '188.1 MB',
+      windows: '237.7 MB', macos: '266.1 MB', linux: '237.7 MB', android: '13.2 MB', gecko: '188.1 MB',
       ios: '—', harmony: '—',
     },
   };
