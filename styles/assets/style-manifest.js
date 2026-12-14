@@ -383,5 +383,12 @@ window.FOLIA_STYLES = [
     "kind": "mod",
     "tag": "社区",
     "image": "styles/assets/styles/go-code.png"
+  },
+  {
+    "id": "kotonoha",
+    "label": "言叶",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/kotonoha.png"
   }
 ];
