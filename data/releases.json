@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T23:36:04.326Z",
+  "generatedAt": "2026-12-16T01:29:18.808Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 20880
+      "windows": 21106
     }
   },
   "lite": {
@@ -39,23 +39,23 @@
       "gecko": "188.0 MB"
     },
     "downloads": {
-      "android": 759,
+      "android": 785,
       "gecko": 125
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 20880
+        "windows": 21106
       },
       "limo": {
-        "windows": 198
+        "windows": 200
       },
       "0.8.3": {
         "windows": 2484
       },
       "0.8.2": {
-        "windows": 190757
+        "windows": 190763
       },
       "0.8.1": {
         "windows": 2071
@@ -142,7 +142,7 @@
         "windows": 3037
       },
       "0.7.7": {
-        "windows": 10809
+        "windows": 10810
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 19
@@ -345,7 +345,7 @@
     },
     "lite": {
       "2.1.6": {
-        "android": 759,
+        "android": 785,
         "gecko": 125
       },
       "2.1.5": {
