@@ -1,4 +1,4 @@
-﻿/* Detect the latest GitHub releases directly, with the scheduled snapshot as fallback. */
+/* Detect the latest GitHub releases directly, with the scheduled snapshot as fallback. */
 (() => {
   const D = window.FOLIA;
   if (!D) return;
@@ -35,7 +35,8 @@
     const existing = list.find((item) => item.v === version);
     if (existing) {
       existing.date = rel.date || existing.date;
-      existing.note = rel.note || existing.note;
+      // data.js 里的版本说明是手写的，比 Release 正文第一条摘要更贴切；已有说明时保留它。
+      if (!existing.note) existing.note = rel.note || existing.note;
       existing.size = size;
     } else {
       list.unshift({

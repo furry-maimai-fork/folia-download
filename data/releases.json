@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T02:56:56.921Z",
+  "generatedAt": "2026-12-16T03:56:02.207Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,41 +21,41 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 21480
+      "windows": 21828
     }
   },
   "lite": {
-    "tag": "2.1.6",
-    "date": "2026.12.14",
-    "publishedAt": "2026-12-14T14:01:05Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.1.6",
-    "note": "可在群文件、官网和应用内更新！",
+    "tag": "2.2.0",
+    "date": "2026.12.16",
+    "publishedAt": "2026-12-16T03:48:31Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.2.0",
+    "note": "优化部分界面文案",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.6/Folia-Lite-2.1.6.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.1.6/Folia-Lite-Gecko-2.1.6-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.2.0/Folia-Lite-2.2.0.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.2.0/Folia-Lite-Gecko-2.2.0-arm64.apk"
     },
     "sizes": {
-      "android": "13.2 MB",
-      "gecko": "188.0 MB"
+      "android": "13.9 MB",
+      "gecko": "188.6 MB"
     },
     "downloads": {
-      "android": 820,
-      "gecko": 136
+      "android": 1,
+      "gecko": 0
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 21480
+        "windows": 21828
       },
       "limo": {
-        "windows": 203
+        "windows": 206
       },
       "0.8.3": {
         "windows": 2486
       },
       "0.8.2": {
-        "windows": 190772
+        "windows": 190777
       },
       "0.8.1": {
         "windows": 2071
@@ -106,7 +106,7 @@
         "windows": 94561
       },
       "0.7.20": {
-        "windows": 79529
+        "windows": 79532
       },
       "0.7.19": {
         "windows": 42708
@@ -344,9 +344,13 @@
       }
     },
     "lite": {
+      "2.2.0": {
+        "android": 1,
+        "gecko": 0
+      },
       "2.1.6": {
-        "android": 820,
-        "gecko": 136
+        "android": 864,
+        "gecko": 159
       },
       "2.1.5": {
         "android": 121,
