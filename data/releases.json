@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T15:55:46.601Z",
+  "generatedAt": "2026-12-16T16:58:33.956Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 28756
+      "windows": 29119
     }
   },
   "lite": {
@@ -39,23 +39,23 @@
       "gecko": "188.6 MB"
     },
     "downloads": {
-      "android": 199,
+      "android": 226,
       "gecko": 13
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 28756
+        "windows": 29119
       },
       "limo": {
-        "windows": 278
+        "windows": 279
       },
       "0.8.3": {
-        "windows": 2506
+        "windows": 2507
       },
       "0.8.2": {
-        "windows": 191255
+        "windows": 191264
       },
       "0.8.1": {
         "windows": 2071
@@ -64,7 +64,7 @@
         "windows": 15
       },
       "0.8.0": {
-        "windows": 11805
+        "windows": 11807
       },
       "cielo": {
         "windows": 942
@@ -106,7 +106,7 @@
         "windows": 94575
       },
       "0.7.20": {
-        "windows": 79567
+        "windows": 79571
       },
       "0.7.19": {
         "windows": 42709
@@ -142,7 +142,7 @@
         "windows": 3037
       },
       "0.7.7": {
-        "windows": 10825
+        "windows": 10826
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 19
@@ -345,7 +345,7 @@
     },
     "lite": {
       "2.2.3": {
-        "android": 199,
+        "android": 226,
         "gecko": 13
       },
       "2.2.2": {
@@ -357,7 +357,7 @@
         "gecko": 23
       },
       "2.2.0": {
-        "android": 150,
+        "android": 154,
         "gecko": 22
       },
       "2.1.6": {
