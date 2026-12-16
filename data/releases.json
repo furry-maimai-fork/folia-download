@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T05:56:16.591Z",
+  "generatedAt": "2026-12-16T07:20:38.691Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,41 +21,41 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 22707
+      "windows": 23424
     }
   },
   "lite": {
-    "tag": "2.2.0",
+    "tag": "2.2.1",
     "date": "2026.12.16",
-    "publishedAt": "2026-12-16T03:48:31Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.2.0",
-    "note": "优化部分界面文案",
+    "publishedAt": "2026-12-16T06:54:39Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.2.1",
+    "note": "修复了已知问题，优化了界面文案。",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.2.0/Folia-Lite-2.2.0.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.2.0/Folia-Lite-Gecko-2.2.0-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.2.1/Folia-Lite-2.2.1.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.2.1/Folia-Lite-Gecko-2.2.1-arm64.apk"
     },
     "sizes": {
-      "android": "13.9 MB",
+      "android": "14.1 MB",
       "gecko": "188.6 MB"
     },
     "downloads": {
-      "android": 98,
-      "gecko": 11
+      "android": 10,
+      "gecko": 1
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 22707
+        "windows": 23424
       },
       "limo": {
-        "windows": 213
+        "windows": 219
       },
       "0.8.3": {
-        "windows": 2490
+        "windows": 2492
       },
       "0.8.2": {
-        "windows": 190815
+        "windows": 190846
       },
       "0.8.1": {
         "windows": 2071
@@ -67,7 +67,7 @@
         "windows": 11804
       },
       "cielo": {
-        "windows": 928
+        "windows": 929
       },
       "0.7.29": {
         "windows": 77874
@@ -109,7 +109,7 @@
         "windows": 79543
       },
       "0.7.19": {
-        "windows": 42708
+        "windows": 42709
       },
       "0.7.18": {
         "windows": 94431
@@ -344,9 +344,13 @@
       }
     },
     "lite": {
+      "2.2.1": {
+        "android": 10,
+        "gecko": 1
+      },
       "2.2.0": {
-        "android": 98,
-        "gecko": 11
+        "android": 126,
+        "gecko": 18
       },
       "2.1.6": {
         "android": 869,
