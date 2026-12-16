@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T19:00:06.751Z",
+  "generatedAt": "2026-12-16T19:52:08.416Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 29417
+      "windows": 29465
     }
   },
   "lite": {
@@ -46,7 +46,7 @@
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 29417
+        "windows": 29465
       },
       "limo": {
         "windows": 279
@@ -55,7 +55,7 @@
         "windows": 2509
       },
       "0.8.2": {
-        "windows": 191275
+        "windows": 191281
       },
       "0.8.1": {
         "windows": 2071
@@ -118,7 +118,7 @@
         "windows": 49780
       },
       "0.7.16": {
-        "windows": 17254
+        "windows": 17256
       },
       "0.7.15": {
         "windows": 7904
