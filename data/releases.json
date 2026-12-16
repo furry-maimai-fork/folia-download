@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T11:58:39.196Z",
+  "generatedAt": "2026-12-16T13:17:37.195Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,41 +21,41 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 25767
+      "windows": 26730
     }
   },
   "lite": {
-    "tag": "2.2.2",
+    "tag": "2.2.3",
     "date": "2026.12.16",
-    "publishedAt": "2026-12-16T11:46:23Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.2.2",
-    "note": "修复了横屏安全区与弹窗主题色问题，模组标签移到关于前面。",
+    "publishedAt": "2026-12-16T12:03:00Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.2.3",
+    "note": "移除了设置中的全量模式入口。",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.2.2/Folia-Lite-2.2.2.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.2.2/Folia-Lite-Gecko-2.2.2-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.2.3/Folia-Lite-2.2.3.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.2.3/Folia-Lite-Gecko-2.2.3-arm64.apk"
     },
     "sizes": {
       "android": "14.1 MB",
       "gecko": "188.6 MB"
     },
     "downloads": {
-      "android": 0,
-      "gecko": 0
+      "android": 45,
+      "gecko": 1
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 25767
+        "windows": 26730
       },
       "limo": {
-        "windows": 244
+        "windows": 253
       },
       "0.8.3": {
         "windows": 2501
       },
       "0.8.2": {
-        "windows": 190983
+        "windows": 191087
       },
       "0.8.1": {
         "windows": 2071
@@ -67,13 +67,13 @@
         "windows": 11805
       },
       "cielo": {
-        "windows": 936
+        "windows": 938
       },
       "0.7.29": {
         "windows": 77874
       },
       "0.7.28": {
-        "windows": 69713
+        "windows": 69715
       },
       "0.7.27": {
         "windows": 55812
@@ -106,7 +106,7 @@
         "windows": 94575
       },
       "0.7.20": {
-        "windows": 79554
+        "windows": 79558
       },
       "0.7.19": {
         "windows": 42709
@@ -121,7 +121,7 @@
         "windows": 17249
       },
       "0.7.15": {
-        "windows": 7903
+        "windows": 7904
       },
       "0.7.13": {
         "windows": 29593
@@ -142,7 +142,7 @@
         "windows": 3037
       },
       "0.7.7": {
-        "windows": 10815
+        "windows": 10820
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 19
@@ -344,16 +344,20 @@
       }
     },
     "lite": {
+      "2.2.3": {
+        "android": 45,
+        "gecko": 1
+      },
       "2.2.2": {
-        "android": 0,
-        "gecko": 0
+        "android": 32,
+        "gecko": 12
       },
       "2.2.1": {
-        "android": 215,
-        "gecko": 22
+        "android": 216,
+        "gecko": 23
       },
       "2.2.0": {
-        "android": 129,
+        "android": 139,
         "gecko": 22
       },
       "2.1.6": {
@@ -361,7 +365,7 @@
         "gecko": 163
       },
       "2.1.5": {
-        "android": 135,
+        "android": 136,
         "gecko": 17
       },
       "2.1.4": {
