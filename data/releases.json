@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T04:04:35.579Z",
+  "generatedAt": "2026-12-17T04:31:33.868Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,13 +21,13 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 30283
+      "windows": 30431
     }
   },
   "lite": {
     "tag": "2.3.0",
     "date": "2026.12.17",
-    "publishedAt": "2026-12-17T03:26:16Z",
+    "publishedAt": "2026-12-17T04:29:25Z",
     "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.3.0",
     "note": "Folia Lite 2.3.0",
     "assets": {
@@ -39,14 +39,14 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 14,
+      "android": 0,
       "gecko": 0
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 30283
+        "windows": 30431
       },
       "limo": {
         "windows": 285
@@ -64,7 +64,7 @@
         "windows": 15
       },
       "0.8.0": {
-        "windows": 11810
+        "windows": 11812
       },
       "cielo": {
         "windows": 944
@@ -345,7 +345,7 @@
     },
     "lite": {
       "2.3.0": {
-        "android": 14,
+        "android": 0,
         "gecko": 0
       },
       "2.2.3": {
