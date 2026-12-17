@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T03:57:17.885Z",
+  "generatedAt": "2026-12-17T04:04:35.579Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 30257
+      "windows": 30283
     }
   },
   "lite": {
@@ -32,39 +32,39 @@
     "note": "Folia Lite 2.3.0",
     "assets": {
       "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.0/Folia-Lite-2.3.0.apk",
-      "gecko": null
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.0/Folia-Lite-Gecko-2.3.0-arm64.apk"
     },
     "sizes": {
       "android": "14.2 MB",
-      "gecko": null
+      "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 2,
+      "android": 14,
       "gecko": 0
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 30257
+        "windows": 30283
       },
       "limo": {
-        "windows": 284
+        "windows": 285
       },
       "0.8.3": {
         "windows": 2515
       },
       "0.8.2": {
-        "windows": 191328
+        "windows": 191331
       },
       "0.8.1": {
-        "windows": 2080
+        "windows": 2081
       },
       "cielo-main-2ac1f62": {
         "windows": 15
       },
       "0.8.0": {
-        "windows": 11809
+        "windows": 11810
       },
       "cielo": {
         "windows": 944
@@ -345,11 +345,11 @@
     },
     "lite": {
       "2.3.0": {
-        "android": 2,
+        "android": 14,
         "gecko": 0
       },
       "2.2.3": {
-        "android": 372,
+        "android": 375,
         "gecko": 26
       },
       "2.2.2": {
