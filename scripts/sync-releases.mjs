@@ -27,7 +27,7 @@ const summaryFromBody = (body) => {
     .map((part) => part.trim().replace(/^[-•]\s*/, ''))
     .filter((part) => part && !part.startsWith('#') && !part.startsWith('---') && !part.startsWith('```') && !part.startsWith('http'));
 
-  const bullets = lines.filter((line) => /^(修复|新增|优化|支持|调整|改进|变更)/.test(line));
+  const bullets = lines.filter((line) => /^(已?修复|新增|优化|支持|调整|改进|变更)/.test(line));
   const candidate = bullets[0] || lines.find((line) => line.length >= 12 && !/^(下载|安装|Windows|macOS|Linux|Debian|Fedora|其他|如果|解决方法)/.test(line));
   return (candidate || 'GitHub 最新发行版。').slice(0, 110);
 };

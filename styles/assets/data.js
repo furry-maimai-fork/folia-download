@@ -21,7 +21,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '2.2.0', date: '2026.12.16', latest: true, size: '13.9 MB',
+      v: '2.3.1', date: '2026.12.17', latest: true, size: '14.2 MB',
+      note: '已修复已知问题',
+    },
+    {
+      v: '2.2.0', date: '2026.12.16', latest: false, size: '13.9 MB',
       note: '新增免 Root 状态栏歌词；打通 Root 歌词生态（状态栏 / 灵动岛 / 息屏）；强制横屏支持妙控窗；花火悬浮窗透明；修复歌词与随机动画池问题。',
     },
     {
@@ -194,12 +198,12 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.2.0' },
+    latest: { main: '0.8.4', lite: '2.3.1' },
     assets: {},
     downloads: {},
-    limits: { main: '237.7 MB', lite: '13.9 MB' },
+    limits: { main: '237.7 MB', lite: '14.2 MB' },
     sizes: {
-      windows: '237.7 MB', macos: '266.1 MB', linux: '237.7 MB', android: '13.9 MB', gecko: '188.6 MB',
+      windows: '237.7 MB', macos: '266.1 MB', linux: '237.7 MB', android: '14.2 MB', gecko: '188.7 MB',
       ios: '—', harmony: '—',
     },
   };
