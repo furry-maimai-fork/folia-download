@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T04:55:33.723Z",
+  "generatedAt": "2026-12-17T04:59:58.917Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -106,7 +106,7 @@
         "windows": 94576
       },
       "0.7.20": {
-        "windows": 79576
+        "windows": 79578
       },
       "0.7.19": {
         "windows": 42709
