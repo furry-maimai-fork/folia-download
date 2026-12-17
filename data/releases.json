@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T04:31:33.868Z",
+  "generatedAt": "2026-12-17T04:50:31.822Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 30431
+      "windows": 30552
     }
   },
   "lite": {
@@ -29,7 +29,7 @@
     "date": "2026.12.17",
     "publishedAt": "2026-12-17T04:29:25Z",
     "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.3.0",
-    "note": "Folia Lite 2.3.0",
+    "note": "优化启动提示",
     "assets": {
       "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.0/Folia-Lite-2.3.0.apk",
       "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.0/Folia-Lite-Gecko-2.3.0-arm64.apk"
@@ -39,20 +39,20 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 0,
-      "gecko": 0
+      "android": 11,
+      "gecko": 5
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 30431
+        "windows": 30552
       },
       "limo": {
-        "windows": 285
+        "windows": 288
       },
       "0.8.3": {
-        "windows": 2515
+        "windows": 2516
       },
       "0.8.2": {
         "windows": 191331
@@ -82,7 +82,7 @@
         "windows": 26462
       },
       "0.7.25": {
-        "windows": 127751
+        "windows": 127752
       },
       "0.7.24": {
         "windows": 9567
@@ -142,7 +142,7 @@
         "windows": 3037
       },
       "0.7.7": {
-        "windows": 10833
+        "windows": 10834
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 19
@@ -345,12 +345,12 @@
     },
     "lite": {
       "2.3.0": {
-        "android": 0,
-        "gecko": 0
+        "android": 11,
+        "gecko": 5
       },
       "2.2.3": {
-        "android": 375,
-        "gecko": 26
+        "android": 376,
+        "gecko": 27
       },
       "2.2.2": {
         "android": 35,
