@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T05:18:21.588Z",
+  "generatedAt": "2026-12-17T05:24:41.055Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,35 +21,35 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 30680
+      "windows": 30735
     }
   },
   "lite": {
-    "tag": "2.2.3",
-    "date": "2026.12.16",
-    "publishedAt": "2026-12-16T12:03:00Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.2.3",
-    "note": "移除了设置中的全量模式入口。",
+    "tag": "2.3.0",
+    "date": "2026.12.17",
+    "publishedAt": "2026-12-17T05:24:30Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.3.0",
+    "note": "优化启动提示",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.2.3/Folia-Lite-2.2.3.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.2.3/Folia-Lite-Gecko-2.2.3-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.0/Folia-Lite-2.3.0.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.0/Folia-Lite-Gecko-2.3.0-arm64.apk"
     },
     "sizes": {
-      "android": "14.1 MB",
-      "gecko": "188.6 MB"
+      "android": "14.2 MB",
+      "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 388,
-      "gecko": 27
+      "android": 15,
+      "gecko": 0
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 30680
+        "windows": 30735
       },
       "limo": {
-        "windows": 288
+        "windows": 289
       },
       "0.8.3": {
         "windows": 2516
@@ -344,8 +344,12 @@
       }
     },
     "lite": {
+      "2.3.0": {
+        "android": 15,
+        "gecko": 0
+      },
       "2.2.3": {
-        "android": 388,
+        "android": 392,
         "gecko": 27
       },
       "2.2.2": {
