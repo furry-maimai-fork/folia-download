@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T15:53:05.964Z",
+  "generatedAt": "2026-12-18T16:53:26.637Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 46605
+      "windows": 47279
     }
   },
   "lite": {
@@ -39,23 +39,23 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 63,
-      "gecko": 20
+      "android": 117,
+      "gecko": 28
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 46605
+        "windows": 47279
       },
       "limo": {
-        "windows": 438
+        "windows": 439
       },
       "0.8.3": {
-        "windows": 2553
+        "windows": 2556
       },
       "0.8.2": {
-        "windows": 192257
+        "windows": 192298
       },
       "0.8.1": {
         "windows": 2086
@@ -67,7 +67,7 @@
         "windows": 11820
       },
       "cielo": {
-        "windows": 960
+        "windows": 961
       },
       "0.7.29": {
         "windows": 77893
@@ -88,7 +88,7 @@
         "windows": 9567
       },
       "0.7.23": {
-        "windows": 96704
+        "windows": 96705
       },
       "cielo-claude-nifty-bardeen-wvna8s-dc7c665": {
         "windows": 773
@@ -112,7 +112,7 @@
         "windows": 42709
       },
       "0.7.18": {
-        "windows": 94443
+        "windows": 94445
       },
       "0.7.17": {
         "windows": 49780
@@ -142,7 +142,7 @@
         "windows": 3037
       },
       "0.7.7": {
-        "windows": 10900
+        "windows": 10905
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 19
@@ -345,11 +345,11 @@
     },
     "lite": {
       "2.3.3": {
-        "android": 63,
-        "gecko": 20
+        "android": 117,
+        "gecko": 28
       },
       "2.3.2": {
-        "android": 95,
+        "android": 103,
         "gecko": 38
       },
       "2.3.1": {
@@ -358,7 +358,7 @@
       },
       "2.3.0": {
         "android": 243,
-        "gecko": 43
+        "gecko": 44
       },
       "2.2.3": {
         "android": 405,
@@ -369,11 +369,11 @@
         "gecko": 12
       },
       "2.2.1": {
-        "android": 222,
+        "android": 223,
         "gecko": 23
       },
       "2.2.0": {
-        "android": 201,
+        "android": 204,
         "gecko": 22
       },
       "2.1.6": {
@@ -418,7 +418,7 @@
       },
       "1.3.1": {
         "android": 801,
-        "gecko": 310
+        "gecko": 312
       },
       "1.3.0": {
         "android": 251,
@@ -453,11 +453,11 @@
         "gecko": 66
       },
       "1.2.3": {
-        "android": 285,
+        "android": 286,
         "gecko": 0
       },
       "1.2.2": {
-        "android": 329,
+        "android": 330,
         "gecko": 0
       },
       "1.2.1": {
