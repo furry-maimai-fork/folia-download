@@ -21,7 +21,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '2.3.1', date: '2026.12.17', latest: true, size: '14.2 MB',
+      v: '2.3.2', date: '2026.12.18', latest: true, size: '14.2 MB',
+      note: '修复了町景左右滑动视角时切歌的问题',
+    },
+    {
+      v: '2.3.1', date: '2026.12.17', latest: false, size: '14.2 MB',
       note: '已修复已知问题',
     },
     {
@@ -198,7 +202,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.3.1' },
+    latest: { main: '0.8.4', lite: '2.3.2' },
     assets: {},
     downloads: {},
     limits: { main: '237.7 MB', lite: '14.2 MB' },

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T13:13:01.673Z",
+  "generatedAt": "2026-12-18T13:48:41.527Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,41 +21,41 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 44337
+      "windows": 44756
     }
   },
   "lite": {
-    "tag": "2.3.1",
-    "date": "2026.12.17",
-    "publishedAt": "2026-12-17T12:59:50Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.3.1",
-    "note": "已修复已知问题",
+    "tag": "2.3.2",
+    "date": "2026.12.18",
+    "publishedAt": "2026-12-18T13:47:56Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.3.2",
+    "note": "修复了町景左右滑动视角时切歌的问题",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.1/Folia-Lite-2.3.1.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.1/Folia-Lite-Gecko-2.3.1-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.2/Folia-Lite-2.3.2.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.2/Folia-Lite-Gecko-2.3.2-arm64.apk"
     },
     "sizes": {
       "android": "14.2 MB",
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 606,
-      "gecko": 126
+      "android": 0,
+      "gecko": 0
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 44337
+        "windows": 44756
       },
       "limo": {
-        "windows": 430
+        "windows": 431
       },
       "0.8.3": {
-        "windows": 2550
+        "windows": 2552
       },
       "0.8.2": {
-        "windows": 192076
+        "windows": 192114
       },
       "0.8.1": {
         "windows": 2086
@@ -344,8 +344,12 @@
       }
     },
     "lite": {
+      "2.3.2": {
+        "android": 0,
+        "gecko": 0
+      },
       "2.3.1": {
-        "android": 606,
+        "android": 645,
         "gecko": 126
       },
       "2.3.0": {
@@ -445,7 +449,7 @@
         "gecko": 66
       },
       "1.2.3": {
-        "android": 284,
+        "android": 285,
         "gecko": 0
       },
       "1.2.2": {
