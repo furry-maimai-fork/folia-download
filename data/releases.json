@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T11:54:57.195Z",
+  "generatedAt": "2026-12-18T13:13:01.673Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 43019
+      "windows": 44337
     }
   },
   "lite": {
@@ -39,23 +39,23 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 544,
-      "gecko": 102
+      "android": 606,
+      "gecko": 126
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 43019
+        "windows": 44337
       },
       "limo": {
-        "windows": 426
+        "windows": 430
       },
       "0.8.3": {
         "windows": 2550
       },
       "0.8.2": {
-        "windows": 192027
+        "windows": 192076
       },
       "0.8.1": {
         "windows": 2086
@@ -67,10 +67,10 @@
         "windows": 11820
       },
       "cielo": {
-        "windows": 959
+        "windows": 960
       },
       "0.7.29": {
-        "windows": 77883
+        "windows": 77893
       },
       "0.7.28": {
         "windows": 69735
@@ -106,7 +106,7 @@
         "windows": 94589
       },
       "0.7.20": {
-        "windows": 79623
+        "windows": 79625
       },
       "0.7.19": {
         "windows": 42709
@@ -121,7 +121,7 @@
         "windows": 17266
       },
       "0.7.15": {
-        "windows": 7939
+        "windows": 7943
       },
       "0.7.13": {
         "windows": 29595
@@ -142,7 +142,7 @@
         "windows": 3037
       },
       "0.7.7": {
-        "windows": 10890
+        "windows": 10893
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 19
@@ -345,15 +345,15 @@
     },
     "lite": {
       "2.3.1": {
-        "android": 544,
-        "gecko": 102
+        "android": 606,
+        "gecko": 126
       },
       "2.3.0": {
         "android": 243,
         "gecko": 43
       },
       "2.2.3": {
-        "android": 404,
+        "android": 405,
         "gecko": 27
       },
       "2.2.2": {
