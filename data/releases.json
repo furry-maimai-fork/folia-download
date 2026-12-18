@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T09:04:13.987Z",
+  "generatedAt": "2026-12-18T10:00:21.785Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 41194
+      "windows": 41764
     }
   },
   "lite": {
@@ -39,26 +39,26 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 419,
-      "gecko": 90
+      "android": 460,
+      "gecko": 92
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 41194
+        "windows": 41764
       },
       "limo": {
-        "windows": 403
+        "windows": 408
       },
       "0.8.3": {
         "windows": 2544
       },
       "0.8.2": {
-        "windows": 191860
+        "windows": 191891
       },
       "0.8.1": {
-        "windows": 2084
+        "windows": 2086
       },
       "cielo-main-2ac1f62": {
         "windows": 15
@@ -106,7 +106,7 @@
         "windows": 94583
       },
       "0.7.20": {
-        "windows": 79611
+        "windows": 79617
       },
       "0.7.19": {
         "windows": 42709
@@ -121,7 +121,7 @@
         "windows": 17266
       },
       "0.7.15": {
-        "windows": 7934
+        "windows": 7935
       },
       "0.7.13": {
         "windows": 29595
@@ -142,7 +142,7 @@
         "windows": 3037
       },
       "0.7.7": {
-        "windows": 10886
+        "windows": 10887
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 19
@@ -345,15 +345,15 @@
     },
     "lite": {
       "2.3.1": {
-        "android": 419,
-        "gecko": 90
+        "android": 460,
+        "gecko": 92
       },
       "2.3.0": {
         "android": 242,
         "gecko": 43
       },
       "2.2.3": {
-        "android": 402,
+        "android": 404,
         "gecko": 27
       },
       "2.2.2": {
@@ -370,7 +370,7 @@
       },
       "2.1.6": {
         "android": 876,
-        "gecko": 169
+        "gecko": 186
       },
       "2.1.5": {
         "android": 136,
@@ -389,7 +389,7 @@
         "gecko": 25
       },
       "2.1.1": {
-        "android": 306,
+        "android": 307,
         "gecko": 33
       },
       "2.1.0": {
