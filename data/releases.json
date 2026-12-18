@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T13:48:41.527Z",
+  "generatedAt": "2026-12-18T14:06:11.645Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 44756
+      "windows": 45071
     }
   },
   "lite": {
@@ -39,23 +39,23 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 0,
-      "gecko": 0
+      "android": 15,
+      "gecko": 9
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 44756
+        "windows": 45071
       },
       "limo": {
-        "windows": 431
+        "windows": 432
       },
       "0.8.3": {
         "windows": 2552
       },
       "0.8.2": {
-        "windows": 192114
+        "windows": 192146
       },
       "0.8.1": {
         "windows": 2086
@@ -106,7 +106,7 @@
         "windows": 94589
       },
       "0.7.20": {
-        "windows": 79625
+        "windows": 79626
       },
       "0.7.19": {
         "windows": 42709
@@ -345,12 +345,12 @@
     },
     "lite": {
       "2.3.2": {
-        "android": 0,
-        "gecko": 0
+        "android": 15,
+        "gecko": 9
       },
       "2.3.1": {
-        "android": 645,
-        "gecko": 126
+        "android": 659,
+        "gecko": 140
       },
       "2.3.0": {
         "android": 243,
@@ -369,7 +369,7 @@
         "gecko": 23
       },
       "2.2.0": {
-        "android": 194,
+        "android": 200,
         "gecko": 22
       },
       "2.1.6": {
