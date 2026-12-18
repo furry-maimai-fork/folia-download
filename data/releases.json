@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T07:24:54.504Z",
+  "generatedAt": "2026-12-18T09:04:13.987Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 40280
+      "windows": 41194
     }
   },
   "lite": {
@@ -39,23 +39,23 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 394,
-      "gecko": 77
+      "android": 419,
+      "gecko": 90
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 40280
+        "windows": 41194
       },
       "limo": {
-        "windows": 394
+        "windows": 403
       },
       "0.8.3": {
         "windows": 2544
       },
       "0.8.2": {
-        "windows": 191816
+        "windows": 191860
       },
       "0.8.1": {
         "windows": 2084
@@ -67,7 +67,7 @@
         "windows": 11819
       },
       "cielo": {
-        "windows": 956
+        "windows": 958
       },
       "0.7.29": {
         "windows": 77883
@@ -106,13 +106,13 @@
         "windows": 94583
       },
       "0.7.20": {
-        "windows": 79607
+        "windows": 79611
       },
       "0.7.19": {
         "windows": 42709
       },
       "0.7.18": {
-        "windows": 94433
+        "windows": 94438
       },
       "0.7.17": {
         "windows": 49780
@@ -142,7 +142,7 @@
         "windows": 3037
       },
       "0.7.7": {
-        "windows": 10880
+        "windows": 10886
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 19
@@ -226,7 +226,7 @@
         "windows": 433
       },
       "0.6.1": {
-        "windows": 1111
+        "windows": 1112
       },
       "0.6.0-canary-1ab833a": {
         "windows": 37
@@ -345,15 +345,15 @@
     },
     "lite": {
       "2.3.1": {
-        "android": 394,
-        "gecko": 77
+        "android": 419,
+        "gecko": 90
       },
       "2.3.0": {
         "android": 242,
         "gecko": 43
       },
       "2.2.3": {
-        "android": 399,
+        "android": 402,
         "gecko": 27
       },
       "2.2.2": {
