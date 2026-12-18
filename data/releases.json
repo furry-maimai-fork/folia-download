@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T14:59:27.482Z",
+  "generatedAt": "2026-12-18T15:00:08.639Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -25,22 +25,22 @@
     }
   },
   "lite": {
-    "tag": "2.3.2",
+    "tag": "2.3.3",
     "date": "2026.12.18",
-    "publishedAt": "2026-12-18T13:47:56Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.3.2",
-    "note": "修复了町景左右滑动视角时切歌的问题",
+    "publishedAt": "2026-12-18T14:59:33Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.3.3",
+    "note": "修复了群唱模式下悬浮窗状态没有自定义表情的问题",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.2/Folia-Lite-2.3.2.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.2/Folia-Lite-Gecko-2.3.2-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.3/Folia-Lite-2.3.3.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.3/Folia-Lite-Gecko-2.3.3-arm64.apk"
     },
     "sizes": {
       "android": "14.2 MB",
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 85,
-      "gecko": 38
+      "android": 0,
+      "gecko": 0
     }
   },
   "downloadsByVersion": {
@@ -344,6 +344,10 @@
       }
     },
     "lite": {
+      "2.3.3": {
+        "android": 0,
+        "gecko": 0
+      },
       "2.3.2": {
         "android": 85,
         "gecko": 38

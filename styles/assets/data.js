@@ -21,7 +21,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '2.3.2', date: '2026.12.18', latest: true, size: '14.2 MB',
+      v: '2.3.3', date: '2026.12.18', latest: true, size: '14.2 MB',
+      note: '修复了群唱模式下悬浮窗状态没有自定义表情的问题',
+    },
+    {
+      v: '2.3.2', date: '2026.12.18', latest: false, size: '14.2 MB',
       note: '修复了町景左右滑动视角时切歌的问题',
     },
     {
@@ -202,7 +206,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.3.2' },
+    latest: { main: '0.8.4', lite: '2.3.3' },
     assets: {},
     downloads: {},
     limits: { main: '237.7 MB', lite: '14.2 MB' },
