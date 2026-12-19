@@ -66,12 +66,13 @@
     const meta = D.platformMeta[platform] || D.platformMeta.windows;
     const name = channel === 'lite' ? 'Folia Lite' : 'Folia';
     const size = channel === 'lite' ? D.sizes.android : (D.sizes[platform] || D.limits.main);
-    link.href = D.fileFor(channel, platform, D.latest[channel]);
+    const version = platform === 'ios' ? D.latest.ios : D.latest[channel];
+    link.href = D.fileFor(channel, platform, version);
     link.classList.remove('is-unavailable');
     link.setAttribute('download', '');
     link.setAttribute('aria-disabled', 'false');
     delete link.dataset.dlmBypass;
-    if (label) label.textContent = `下载 ${name} ${D.latest[channel]}`;
+    if (label) label.textContent = `下载 ${name} ${version}`;
     if (note) {
       note.textContent = platform === 'ios'
         ? `iOS 未签名实验包 · ${size} · 需自行签名`
@@ -130,6 +131,7 @@
     const render = () => {
       const meta = D.platformMeta[state.platform] || D.platformMeta.windows;
       const vd = versionData(state.version);
+      const shownVersion = state.platform === 'ios' ? D.latest.ios : state.version;
       const isLite = state.channel === 'lite';
       const branchRow = document.querySelector('[data-lite-branch-row]');
       if (branchRow) branchRow.hidden = !isLite;
@@ -142,10 +144,11 @@
         ? '#download'
         : geckoBranch
           ? geckoUrl
-          : D.fileFor(state.channel, state.platform, state.version);
+          : D.fileFor(state.channel, state.platform, shownVersion);
       const fileLabel = unavailable ? '暂无安装包' : (isLite ? 'APK 安装包' : meta.file);
       const latestSize = geckoBranch ? (D.sizes?.gecko || '196.9 MB') : (isLite ? D.sizes.android : (D.sizes[state.platform] || D.limits.main));
-      const size = unavailable ? '—' : (state.version === D.latest[state.channel] ? latestSize : (vd.size || '—'));
+      const atLatest = state.platform === 'ios' || state.version === D.latest[state.channel];
+      const size = unavailable ? '—' : (atLatest ? latestSize : (vd.size || '—'));
       // 版本选择器切到旧版本时要用那个版本自己的下载量；没有记录就留空，别把最新版的数当成它的。
       const versionDownloads = D.downloadsByVersion?.[state.channel]?.[state.version];
       const latestDownloads = state.channel === 'lite' ? D.downloads?.lite : D.downloads?.main;
@@ -153,8 +156,8 @@
       const downloadCount = isLite
         ? (geckoBranch ? picked?.gecko : picked?.android)
         : (state.platform === 'ios' ? picked?.ios : picked?.windows);
-      const title = unavailable ? `${meta.label} 暂无发行版` : `${name} ${state.version}`;
-      const label = unavailable ? `${meta.label} 暂无发行版` : `下载 ${name} ${state.version}`;
+      const title = unavailable ? `${meta.label} 暂无发行版` : `${name} ${shownVersion}`;
+      const label = unavailable ? `${meta.label} 暂无发行版` : `下载 ${name} ${shownVersion}`;
       const detail = unavailable ? '暂无发行版' : meta.detail;
 
       // 仓库 / 更新日志 / 反馈 / 协议跟着当前选中的版本走：切到精简版或旧版本后，
@@ -189,7 +192,7 @@
       qa('[data-dl-title]').forEach((el) => { el.textContent = title; });
       qa('[data-dl-label]').forEach((el) => { el.textContent = label; });
       qa('[data-dl-name]').forEach((el) => { el.textContent = name; });
-      qa('[data-dl-version]').forEach((el) => { el.textContent = state.version; });
+      qa('[data-dl-version]').forEach((el) => { el.textContent = shownVersion; });
       qa('[data-dl-file]').forEach((el) => { el.textContent = fileLabel; });
       qa('[data-dl-size]').forEach((el) => { el.textContent = size; });
       qa('[data-download-count]').forEach((el) => {
@@ -203,13 +206,13 @@
       qa('[data-dl-channel]').forEach((el) => {
         el.textContent = isLite ? '安卓精简版' : (state.platform === 'ios' ? 'iOS 实验包' : '桌面完整版');
       });
-      qa('[data-latest-note]').forEach((el) => { el.textContent = `最新 ${state.version} · ${vd.date}`; });
-      qa('[data-release-version]').forEach((el) => { el.textContent = unavailable ? '暂无' : `v${state.version}`; });
+      qa('[data-latest-note]').forEach((el) => { el.textContent = `最新 ${shownVersion} · ${vd.date}`; });
+      qa('[data-release-version]').forEach((el) => { el.textContent = unavailable ? '暂无' : `v${shownVersion}`; });
       qa('[data-release-note]').forEach((el) => {
         el.textContent = unavailable ? '该平台暂无发行版，可以先在线体验，或选择其他平台。' : vd.note;
       });
-      qa('[data-version-btn]').forEach((el) => { el.textContent = `v${state.version}`; });
-      qa('[data-version-current]').forEach((el) => { el.textContent = `v${state.version}`; });
+      qa('[data-version-btn]').forEach((el) => { el.textContent = `v${shownVersion}`; });
+      qa('[data-version-current]').forEach((el) => { el.textContent = `v${shownVersion}`; });
       qa('[data-unavailable]').forEach((el) => { el.hidden = !unavailable; });
       qa('[data-release]').forEach((el) => { el.hidden = unavailable; });
       qa('[data-unavailable-platform]').forEach((el) => { el.textContent = meta.label; });
