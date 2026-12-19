@@ -8,6 +8,7 @@
   const REPOS = {
     main: 'chthollyphile/folia-major',
     lite: 'furry-maimai-fork/folia-lite',
+    winlite: 'furry-maimai-fork/folia-lite-win',
   };
 
   const setStatus = (text, state) => {
@@ -22,10 +23,13 @@
     if (!rel || !rel.tag) return false;
     const version = String(rel.tag).replace(/^v/, '');
     const isLite = channel === 'lite';
-    const list = isLite ? D.liteVersions : D.mainVersions;
-    const size = isLite
-      ? (rel.sizes && rel.sizes.android) || D.limits.lite
-      : (rel.sizes && rel.sizes.windows) || D.limits.main;
+    const isWinLite = channel === 'winlite';
+    const list = isWinLite ? D.winLiteVersions : isLite ? D.liteVersions : D.mainVersions;
+    const size = isWinLite
+      ? (rel.sizes && rel.sizes.windows) || D.limits.winlite
+      : isLite
+        ? (rel.sizes && rel.sizes.android) || D.limits.lite
+        : (rel.sizes && rel.sizes.windows) || D.limits.main;
 
     D.latest[channel] = version;
     D.assets[channel] = rel.assets || {};
@@ -54,6 +58,7 @@
       });
       if (!isLite && rel.sizes.windows) D.limits.main = rel.sizes.windows;
       if (isLite && rel.sizes.android) D.limits.lite = rel.sizes.android;
+      if (isWinLite && rel.sizes.windows) D.limits.winlite = rel.sizes.windows;
     }
     return true;
   };
@@ -128,6 +133,13 @@
         }
         return;
       }
+      if (channel === 'winlite') {
+        if (!name.endsWith('.zip')) return;
+        assets.windows = url;
+        sizes.windows = formatSize(asset.size);
+        downloads.windows = Number(asset.download_count || 0);
+        return;
+      }
       if (name.endsWith('.exe')) {
         assets.windows = url;
         downloads.windows = Number(asset.download_count || 0);
@@ -181,6 +193,7 @@
     if (data.downloadsByVersion) D.downloadsByVersion = data.downloadsByVersion;
     applyRelease('main', data.main);
     if (data.lite && data.lite.tag) applyRelease('lite', data.lite);
+    if (data.winlite && data.winlite.tag) applyRelease('winlite', data.winlite);
     updatePageMeta(data);
     return data;
   };
@@ -205,12 +218,12 @@
       setStatus('正在直接检测 GitHub 最新版…', 'is-loading');
     }
 
-    const results = await Promise.allSettled([fetchLatest('main'), fetchLatest('lite')]);
+    const results = await Promise.allSettled([fetchLatest('main'), fetchLatest('lite'), fetchLatest('winlite')]);
     let liveCount = 0;
     let mainDate = snapshot?.main?.date || D.mainVersions[0].date;
     results.forEach((result, index) => {
       if (result.status !== 'fulfilled') return;
-      const channel = index === 0 ? 'main' : 'lite';
+      const channel = index === 0 ? 'main' : index === 1 ? 'lite' : 'winlite';
       const rel = result.value;
       if (!rel?.tag) return;
       liveCount += 1;

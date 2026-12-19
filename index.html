@@ -188,6 +188,7 @@
             </div>
             <div class="console-tabs" role="tablist" aria-label="版本类型">
               <button type="button" class="is-active" data-channel-btn data-channel="main" role="tab">桌面完整版</button>
+              <button type="button" data-channel-btn data-channel="winlite" role="tab">电脑版精简版</button>
               <button type="button" data-channel-btn data-channel="lite" role="tab">安卓精简版</button>
             </div>
           </div>
@@ -220,6 +221,10 @@
                       <button type="button" class="ver-item" data-version="0.8.1"><b>v0.8.1</b><span>2026.11.15</span></button>
                       <button type="button" class="ver-item" data-version="0.8.0"><b>v0.8.0</b><span>2026.11.02</span></button>
                       <button type="button" class="ver-item" data-version="0.7.29"><b>v0.7.29</b><span>2026.10.21</span></button>
+                    </div>
+                    <div data-version-group="winlite" hidden>
+                      <div class="ver-head">电脑版精简版 · 最近版本</div>
+                      <button type="button" class="ver-item is-active" data-version="0.0.1"><b>v0.0.1</b><span>最新 · 2026.12.19</span></button>
                     </div>
                     <div data-version-group="lite" hidden>
                       <div class="ver-head">精简版 · 最近版本</div>
@@ -316,6 +321,12 @@
             <b>Folia Lite <em>2.3.5</em></b>
             <p>14.2 MB · 悬浮窗 / 锁屏 / 通知栏取词</p>
             <span class="aside-link">下载 APK <svg><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="aside-card aside-lite" href="https://github.com/furry-maimai-fork/folia-lite-win/releases/latest" target="_blank" rel="noreferrer">
+            <span class="aside-label">Windows 想更轻？</span>
+            <b>Folia Lite Windows <em>0.0.1</em></b>
+            <p>20.7 MB · 透明背景 / 妙控窗 / 托盘 / PlayerCap</p>
+            <span class="aside-link">查看 Release <svg><use href="#i-arrow"/></svg></span>
           </a>
         </aside>
       </div>
@@ -539,7 +550,7 @@
         <div class="head-grid">
           <h2>旧版本也都<br />在这里。</h2>
           <div class="head-copy">
-            <p>需要回退或收藏旧版时，可以在 GitHub Releases 下载桌面版和精简版的安装包。</p>
+            <p>需要回退或收藏旧版时，可以在 GitHub Releases 下载桌面版、电脑版精简版和安卓精简版的安装包。</p>
             <span data-archive-hint>Windows · EXE</span>
           </div>
         </div>
@@ -549,7 +560,8 @@
         <div class="archive-bar">
           <div class="archive-tabs" role="tablist" aria-label="版本档案" data-archive-tabs>
             <button type="button" class="is-active" data-archive="main" role="tab" aria-selected="true">桌面版</button>
-            <button type="button" data-archive="lite" role="tab" aria-selected="false">精简版</button>
+            <button type="button" data-archive="winlite" role="tab" aria-selected="false">电脑版精简版</button>
+            <button type="button" data-archive="lite" role="tab" aria-selected="false">安卓精简版</button>
           </div>
           <a data-archive-link href="https://github.com/chthollyphile/folia-major/releases" target="_blank" rel="noreferrer">GitHub Releases <span>↗</span></a>
         </div>
@@ -581,7 +593,7 @@
         <img class="brand-mark" src="styles/assets/icon.svg" alt="" width="26" height="26" />
         <span class="brand-name">Folia</span>
       </a>
-      <p>歌词动画播放器。<br />桌面版与 Android 精简版。</p>
+      <p>歌词动画播放器。<br />桌面版、电脑版精简版与 Android 精简版。</p>
       <span class="footer-license">AGPL-3.0 · 代码与主题开放</span>
     </div>
     <div class="footer-cols">

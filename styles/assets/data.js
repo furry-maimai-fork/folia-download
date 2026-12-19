@@ -1,9 +1,11 @@
-﻿/* Shared download data for the Folia download concept pages. */
+/* Shared download data for the Folia download concept pages. */
 window.FOLIA = (() => {
   const MAIN_BASE = 'https://github.com/chthollyphile/folia-major/releases/download';
   const LITE_BASE = 'https://github.com/furry-maimai-fork/folia-lite/releases/download';
+  const WINLITE_BASE = 'https://github.com/furry-maimai-fork/folia-lite-win/releases/download';
   const MAIN_REPO = 'https://github.com/chthollyphile/folia-major';
   const LITE_REPO = 'https://github.com/furry-maimai-fork/folia-lite';
+  const WINLITE_REPO = 'https://github.com/furry-maimai-fork/folia-lite-win';
   const IOS_REPO = 'https://github.com/furry-maimai-fork/folia-sonnet';
   const IOS_VERSION = '0.8.4.2';
   const IOS_DOWNLOAD_BASE = `${IOS_REPO}/releases/download/${IOS_VERSION}`;
@@ -129,11 +131,21 @@ window.FOLIA = (() => {
     { v: '1.1.5', date: '2026.12.02', size: '12.4 MB', note: '模组市场更新，全局帧率限制。' },
   ];
 
+  const winLiteVersions = [
+    {
+      v: '0.0.1', date: '2026.12.19', latest: true, size: '20.7 MB',
+      note: 'Windows 原生版首发：上游 WindowControls 标题栏、播放页透明背景、妙控窗、壁纸模式、托盘、内置 PlayerCap、汽水音乐控制、安卓版图标。',
+    },
+  ];
+
   const fileFor = (channel, platform, v) => {
     const live = window.FOLIA && window.FOLIA.assets && window.FOLIA.assets[channel];
     if (live && v === window.FOLIA.latest[channel] && live[platform]) return live[platform];
     if (channel === 'lite') {
       return `${LITE_BASE}/v${v}/Folia-Lite-${v}.apk`;
+    }
+    if (channel === 'winlite') {
+      return `${WINLITE_BASE}/v${v}/Folia-Lite-Win-Setup-v${v}.zip`;
     }
     const map = {
       windows: `${MAIN_BASE}/v${v}/Folia-Setup-${v}.exe`,
@@ -218,15 +230,15 @@ window.FOLIA = (() => {
   ];
 
   return {
-    mainVersions, liteVersions, mods, platformMeta, fileFor,
-    mainRepo: MAIN_REPO, liteRepo: LITE_REPO, iosRepo: IOS_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.3.5', ios: IOS_VERSION },
+    mainVersions, liteVersions, winLiteVersions, mods, platformMeta, fileFor,
+    mainRepo: MAIN_REPO, liteRepo: LITE_REPO, winLiteRepo: WINLITE_REPO, iosRepo: IOS_REPO, market: MARKET,
+    latest: { main: '0.8.4', lite: '2.3.5', winlite: '0.0.1', ios: IOS_VERSION },
     assets: {},
     downloads: {},
-    limits: { main: '237.7 MB', lite: '14.2 MB' },
+    limits: { main: '237.7 MB', lite: '14.2 MB', winlite: '20.7 MB' },
     sizes: {
       windows: '237.7 MB', macos: '266.1 MB', linux: '237.7 MB', android: '14.2 MB', gecko: '188.7 MB',
-      ios: '20.7 MB', harmony: '—',
+      winlite: '20.7 MB', ios: '20.7 MB', harmony: '—',
     },
   };
 })();

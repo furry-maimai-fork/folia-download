@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T14:48:31.881Z",
+  "generatedAt": "2026-12-19T15:34:33.110Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 58205
+      "windows": 58934
     }
   },
   "lite": {
@@ -39,23 +39,39 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 269,
+      "android": 323,
       "gecko": 58
+    }
+  },
+  "winlite": {
+    "tag": "0.0.1",
+    "date": "2026.12.19",
+    "publishedAt": "2026-12-19T15:09:53Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite-win/releases/tag/v0.0.1",
+    "note": "首个 Windows 版本，基于 Folia-Lite 2.3.5 的前端构建 + Windows 原生 C#/WebView2 外壳。",
+    "assets": {
+      "windows": "https://github.com/furry-maimai-fork/folia-lite-win/releases/download/v0.0.1/Folia-Lite-Win-Setup-v0.0.1.zip"
+    },
+    "sizes": {
+      "windows": "20.7 MB"
+    },
+    "downloads": {
+      "windows": 0
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 58205
+        "windows": 58934
       },
       "limo": {
-        "windows": 518
+        "windows": 523
       },
       "0.8.3": {
-        "windows": 2592
+        "windows": 2598
       },
       "0.8.2": {
-        "windows": 193027
+        "windows": 193089
       },
       "0.8.1": {
         "windows": 2089
@@ -73,7 +89,7 @@
         "windows": 78023
       },
       "0.7.28": {
-        "windows": 69742
+        "windows": 69743
       },
       "0.7.27": {
         "windows": 55824
@@ -142,7 +158,7 @@
         "windows": 3037
       },
       "0.7.7": {
-        "windows": 10944
+        "windows": 10945
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 19
@@ -345,7 +361,7 @@
     },
     "lite": {
       "2.3.5": {
-        "android": 269,
+        "android": 323,
         "gecko": 58
       },
       "2.3.4": {
@@ -362,7 +378,7 @@
       },
       "2.3.1": {
         "android": 674,
-        "gecko": 145
+        "gecko": 146
       },
       "2.3.0": {
         "android": 247,
@@ -523,6 +539,11 @@
       "1.0.4": {
         "android": 8,
         "gecko": 0
+      }
+    },
+    "winlite": {
+      "0.0.1": {
+        "windows": 0
       }
     }
   }

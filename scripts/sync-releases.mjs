@@ -106,6 +106,22 @@ const liteRelease = (release) => {
   };
 };
 
+const winLiteRelease = (release) => {
+  const tag = String(release.tag_name || '').replace(/^v/, '');
+  const assets = release.assets || [];
+  const windows = asset(assets, (name) => name.endsWith('.zip') && /setup/i.test(name));
+  return {
+    tag,
+    date: String(release.published_at || '').slice(0, 10).replaceAll('-', '.'),
+    publishedAt: release.published_at,
+    url: release.html_url,
+    note: summaryFromBody(release.body),
+    assets: { windows: windows?.browser_download_url || null },
+    sizes: { windows: formatSize(windows?.size) },
+    downloads: { windows: Number(windows?.download_count || 0) },
+  };
+};
+
 /** 每个版本自己的下载次数：版本选择器切到旧版本时，计数要跟着换。 */
 const collectDownloads = (releases, pick) => {
   const out = {};
@@ -121,11 +137,13 @@ const collectDownloads = (releases, pick) => {
 
 const main = await latestRelease('chthollyphile/folia-major');
 const lite = await latestRelease('furry-maimai-fork/folia-lite');
+const winlite = await latestRelease('furry-maimai-fork/folia-lite-win');
 const payload = {
   generatedAt: new Date().toISOString(),
   source: 'GitHub Releases API',
   main: mainRelease(main),
   lite: liteRelease(lite),
+  winlite: winLiteRelease(winlite),
   // 版本选择器用：{ lite: { '2.1.2': { android, gecko } }, main: { '0.8.3': { windows } } }
   downloadsByVersion: {
     main: collectDownloads(await allReleases('chthollyphile/folia-major'), (assets) => {
@@ -141,6 +159,10 @@ const payload = {
         gecko: Number(gecko?.download_count || 0),
       };
     }),
+    winlite: collectDownloads(await allReleases('furry-maimai-fork/folia-lite-win'), (assets) => {
+      const zip = assets.find((item) => String(item.name).endsWith('.zip') && /setup/i.test(item.name));
+      return zip ? { windows: Number(zip.download_count || 0) } : null;
+    }),
   },
 };
 
@@ -150,7 +172,7 @@ await mkdir(dirname(OUT), { recursive: true });
 // run would create an empty daily commit.
 try {
   const previous = JSON.parse(await readFile(OUT, 'utf8'));
-  const fingerprint = (value) => JSON.stringify({ source: value.source, main: value.main, lite: value.lite, downloadsByVersion: value.downloadsByVersion });
+  const fingerprint = (value) => JSON.stringify({ source: value.source, main: value.main, lite: value.lite, winlite: value.winlite, downloadsByVersion: value.downloadsByVersion });
   if (fingerprint(previous) === fingerprint(payload)) {
     payload.generatedAt = previous.generatedAt;
   }
@@ -160,3 +182,4 @@ try {
 
 await writeFile(OUT, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
 console.log(`[sync] ${payload.main.tag} / ${payload.lite.tag} -> ${OUT}`);
+console.log(`[sync] winlite ${payload.winlite.tag} -> ${OUT}`);

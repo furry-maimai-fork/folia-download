@@ -120,20 +120,22 @@
   const archiveHint = $('[data-archive-hint]');
   let currentArchive = 'main';
 
-  const platformLabel = (channel) => (channel === 'lite' ? 'Android · APK' : 'Windows · EXE');
+  const platformLabel = (channel) => (channel === 'lite' ? 'Android · APK' : channel === 'winlite' ? 'Windows · ZIP' : 'Windows · EXE');
 
   const renderArchive = (channel) => {
     if (!table) return;
     currentArchive = channel;
-    const list = channel === 'lite' ? D.liteVersions : D.mainVersions;
+    const list = channel === 'lite' ? D.liteVersions : channel === 'winlite' ? D.winLiteVersions : D.mainVersions;
     if (archiveLink) {
-      archiveLink.href = channel === 'lite' ? D.liteRepo + '/releases' : D.mainRepo + '/releases';
+      archiveLink.href = channel === 'lite' ? D.liteRepo + '/releases' : channel === 'winlite' ? D.winLiteRepo + '/releases' : D.mainRepo + '/releases';
     }
     if (archiveHint) archiveHint.textContent = platformLabel(channel);
     table.innerHTML = list.map((ver) => {
       const url = channel === 'lite'
         ? D.fileFor('lite', 'android', ver.v)
-        : D.fileFor('main', 'windows', ver.v);
+        : channel === 'winlite'
+          ? D.fileFor('winlite', 'windows', ver.v)
+          : D.fileFor('main', 'windows', ver.v);
       return `<a class="archive-row${ver.latest ? ' is-latest' : ''}" href="${esc(url)}">
         <span class="ar-version">${esc(ver.v)}${ver.latest ? '<i>最新</i>' : ''}</span>
         <span class="ar-date">${esc(ver.date)}</span>

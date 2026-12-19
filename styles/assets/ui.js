@@ -38,12 +38,14 @@
   const initialPlatform = os === 'android' ? 'android' : (D.platformMeta[os] ? os : 'windows');
   const channelDefaultPlatform = (channel) => {
     if (channel === 'lite') return 'android';
+    if (channel === 'winlite') return 'windows';
     // The main channel now carries the experimental iOS IPA as well, but must
     // never inherit the Android Lite APK platform or an unavailable platform.
     if (os === 'android' || os === 'harmony') return 'windows';
     return D.platformMeta[os] && D.platformMeta[os].available !== false ? os : 'windows';
   };
   const instances = [];
+  const versionListFor = (channel) => (channel === 'lite' ? D.liteVersions : channel === 'winlite' ? (D.winLiteVersions || []) : D.mainVersions);
 
   const updateCta = () => {
     const link = document.querySelector('[data-cta-download]');
@@ -87,7 +89,7 @@
       version: null,
       autoVersion: true,
     };
-    const versions = () => (state.channel === 'lite' ? D.liteVersions : D.mainVersions);
+    const versions = () => versionListFor(state.channel);
     const versionData = (v) => versions().find((x) => x.v === v) || versions()[0];
     state.version = versions()[0].v;
 
@@ -115,8 +117,8 @@
     const renderMenus = () => {
       qa('[data-version-group]').forEach((group) => {
         const channel = group.dataset.versionGroup;
-        const list = channel === 'lite' ? D.liteVersions : D.mainVersions;
-        const head = channel === 'lite' ? '安卓精简版 · 最近版本' : '桌面版 · 最近版本';
+        const list = versionListFor(channel);
+        const head = channel === 'lite' ? '安卓精简版 · 最近版本' : channel === 'winlite' ? '电脑版精简版 · 最近版本' : '桌面版 · 最近版本';
         group.innerHTML = `<div class="ver-head">${head}</div>` + list.map((vd) => {
           const latest = vd.v === D.latest[channel];
           const active = vd.v === state.version;
@@ -133,10 +135,11 @@
       const vd = versionData(state.version);
       const shownVersion = state.platform === 'ios' ? D.latest.ios : state.version;
       const isLite = state.channel === 'lite';
+      const isWinLite = state.channel === 'winlite';
       const branchRow = document.querySelector('[data-lite-branch-row]');
       if (branchRow) branchRow.hidden = !isLite;
       const unavailable = meta.available === false;
-      const name = isLite ? 'Folia Lite' : 'Folia';
+      const name = isLite ? 'Folia Lite' : isWinLite ? 'Folia Lite Windows' : 'Folia';
       const geckoBranch = isLite && window.__FOLIA_LITE_BRANCH === 'gecko' && state.version === D.latest.lite;
       const geckoUrl = D.assets?.lite?.gecko
         || `https://github.com/furry-maimai-fork/folia-lite/releases/download/v${state.version}/Folia-Lite-Gecko-${state.version}-arm64.apk`;
@@ -145,13 +148,13 @@
         : geckoBranch
           ? geckoUrl
           : D.fileFor(state.channel, state.platform, shownVersion);
-      const fileLabel = unavailable ? '暂无安装包' : (isLite ? 'APK 安装包' : meta.file);
-      const latestSize = geckoBranch ? (D.sizes?.gecko || '196.9 MB') : (isLite ? D.sizes.android : (D.sizes[state.platform] || D.limits.main));
+      const fileLabel = unavailable ? '暂无安装包' : (isLite ? 'APK 安装包' : isWinLite ? 'Windows 安装包 .zip' : meta.file);
+      const latestSize = geckoBranch ? (D.sizes?.gecko || '196.9 MB') : (isLite ? D.sizes.android : isWinLite ? (D.sizes.winlite || D.limits.winlite) : (D.sizes[state.platform] || D.limits.main));
       const atLatest = state.platform === 'ios' || state.version === D.latest[state.channel];
       const size = unavailable ? '—' : (atLatest ? latestSize : (vd.size || '—'));
       // 版本选择器切到旧版本时要用那个版本自己的下载量；没有记录就留空，别把最新版的数当成它的。
       const versionDownloads = D.downloadsByVersion?.[state.channel]?.[state.version];
-      const latestDownloads = state.channel === 'lite' ? D.downloads?.lite : D.downloads?.main;
+      const latestDownloads = D.downloads?.[state.channel] || D.downloads?.main;
       const picked = versionDownloads || (state.version === D.latest[state.channel] ? latestDownloads : undefined);
       const downloadCount = isLite
         ? (geckoBranch ? picked?.gecko : picked?.android)
@@ -162,7 +165,7 @@
 
       // 仓库 / 更新日志 / 反馈 / 协议跟着当前选中的版本走：切到精简版或旧版本后，
       // 页面上的这些入口不能再指向电脑版仓库。
-      const repo = state.platform === 'ios' ? D.iosRepo : isLite ? D.liteRepo : D.mainRepo;
+      const repo = state.platform === 'ios' ? D.iosRepo : isLite ? D.liteRepo : isWinLite ? D.winLiteRepo : D.mainRepo;
       const changelogUrl = unavailable
         ? `${repo}/releases`
         : state.platform === 'ios'
@@ -202,9 +205,9 @@
       });
       qa('[data-dl-platform]').forEach((el) => { el.textContent = detail; });
       qa('[data-sha-note]').forEach((el) => { el.textContent = unavailable ? '暂无安装包' : 'SHA256 校验在 GitHub'; });
-      qa('[data-dl-os]').forEach((el) => { el.textContent = isLite && !unavailable ? 'Android 安装包' : detail; });
+      qa('[data-dl-os]').forEach((el) => { el.textContent = isLite && !unavailable ? 'Android 安装包' : isWinLite && !unavailable ? 'Windows 安装包 · ZIP' : detail; });
       qa('[data-dl-channel]').forEach((el) => {
-        el.textContent = isLite ? '安卓精简版' : (state.platform === 'ios' ? 'iOS 实验包' : '桌面完整版');
+        el.textContent = isLite ? '安卓精简版' : isWinLite ? '电脑版精简版' : (state.platform === 'ios' ? 'iOS 实验包' : '桌面完整版');
       });
       qa('[data-latest-note]').forEach((el) => { el.textContent = `最新 ${shownVersion} · ${vd.date}`; });
       qa('[data-release-version]').forEach((el) => { el.textContent = unavailable ? '暂无' : `v${shownVersion}`; });
@@ -225,9 +228,11 @@
         group.hidden = group.dataset.versionGroup !== state.channel;
       });
 
+      const windowsSmall = q('[data-platform-btn][data-platform="windows"] small');
+      if (windowsSmall) windowsSmall.textContent = isWinLite ? 'ZIP' : 'EXE';
       qa('[data-platform-btn]').forEach((el) => {
         const p = el.dataset.platform;
-        const disabled = isLite && p !== 'android';
+        const disabled = isLite ? p !== 'android' : isWinLite ? p !== 'windows' : false;
         el.classList.toggle('is-disabled', disabled);
         el.setAttribute('aria-disabled', disabled ? 'true' : 'false');
       });
@@ -242,7 +247,6 @@
         state.channel = btn.dataset.channel;
         state.version = D.latest[state.channel];
         state.platform = channelDefaultPlatform(state.channel);
-        if (state.channel === 'lite') state.platform = 'android';
         state.autoVersion = true;
         closeMenu();
         render();
@@ -253,13 +257,14 @@
       btn.addEventListener('click', async () => {
         const p = btn.dataset.platform;
         if (state.channel === 'lite' && p !== 'android') return;
+        if (state.channel === 'winlite' && p !== 'windows') return;
         if (p === 'ios' && window.FoliaIosWarning?.ask) {
           const accepted = await window.FoliaIosWarning.ask('select');
           if (!accepted) return;
           window.FoliaIosWarning.approve?.();
         }
         state.platform = p;
-        state.channel = p === 'android' ? 'lite' : 'main';
+        state.channel = p === 'android' ? 'lite' : (state.channel === 'winlite' && p === 'windows' ? 'winlite' : 'main');
         state.version = D.latest[state.channel];
         state.autoVersion = true;
         closeMenu();
