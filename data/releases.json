@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T01:18:38.838Z",
+  "generatedAt": "2026-12-19T02:57:12.230Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 48905
+      "windows": 49435
     }
   },
   "lite": {
@@ -39,23 +39,23 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 288,
-      "gecko": 46
+      "android": 340,
+      "gecko": 63
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 48905
+        "windows": 49435
       },
       "limo": {
-        "windows": 442
+        "windows": 446
       },
       "0.8.3": {
-        "windows": 2557
+        "windows": 2558
       },
       "0.8.2": {
-        "windows": 192385
+        "windows": 192402
       },
       "0.8.1": {
         "windows": 2087
@@ -64,13 +64,13 @@
         "windows": 15
       },
       "0.8.0": {
-        "windows": 11820
+        "windows": 11821
       },
       "cielo": {
         "windows": 964
       },
       "0.7.29": {
-        "windows": 77893
+        "windows": 77894
       },
       "0.7.28": {
         "windows": 69735
@@ -103,10 +103,10 @@
         "windows": 80968
       },
       "0.7.21": {
-        "windows": 94590
+        "windows": 94593
       },
       "0.7.20": {
-        "windows": 79633
+        "windows": 79636
       },
       "0.7.19": {
         "windows": 42709
@@ -115,7 +115,7 @@
         "windows": 94445
       },
       "0.7.17": {
-        "windows": 49780
+        "windows": 49784
       },
       "0.7.16": {
         "windows": 17266
@@ -142,7 +142,7 @@
         "windows": 3037
       },
       "0.7.7": {
-        "windows": 10909
+        "windows": 10918
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 19
@@ -345,8 +345,8 @@
     },
     "lite": {
       "2.3.3": {
-        "android": 288,
-        "gecko": 46
+        "android": 340,
+        "gecko": 63
       },
       "2.3.2": {
         "android": 104,
