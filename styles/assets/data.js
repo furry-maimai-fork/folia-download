@@ -1,11 +1,11 @@
-/* Shared download data for the Folia download concept pages. */
+﻿/* Shared download data for the Folia download concept pages. */
 window.FOLIA = (() => {
   const MAIN_BASE = 'https://github.com/chthollyphile/folia-major/releases/download';
   const LITE_BASE = 'https://github.com/furry-maimai-fork/folia-lite/releases/download';
   const MAIN_REPO = 'https://github.com/chthollyphile/folia-major';
   const LITE_REPO = 'https://github.com/furry-maimai-fork/folia-lite';
   const IOS_REPO = 'https://github.com/furry-maimai-fork/folia-sonnet';
-  const IOS_VERSION = '0.8.4.1';
+  const IOS_VERSION = '0.8.4.2';
   const IOS_DOWNLOAD_BASE = `${IOS_REPO}/releases/download/${IOS_VERSION}`;
   const MARKET = 'https://folium-compound.cielaniska.top';
 
