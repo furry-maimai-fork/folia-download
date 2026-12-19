@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T17:44:35.245Z",
+  "generatedAt": "2026-12-19T18:20:36.728Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 60137
+      "windows": 60272
     }
   },
   "lite": {
@@ -39,18 +39,18 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 437,
-      "gecko": 98
+      "android": 462,
+      "gecko": 100
     }
   },
   "winlite": {
-    "tag": "0.0.2",
+    "tag": "0.0.3",
     "date": "2026.12.19",
-    "publishedAt": "2026-12-19T17:34:45Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite-win/releases/tag/v0.0.2",
-    "note": "0.0.1 之后的 hook-only 修复版：只使用内置 PlayerCap hook，删除 Windows 系统媒体（SMTC）与歌词 API，并修复妙控窗透明度、拖动和鼠标指针隐藏。",
+    "publishedAt": "2026-12-19T18:20:27Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite-win/releases/tag/v0.0.3",
+    "note": "0.0.2 的 hook-only 基础上，补齐 网易云音乐 的 hook 控制：上一首、下一首、暂停/恢复、拖动进度都可以在应用里用了。",
     "assets": {
-      "windows": "https://github.com/furry-maimai-fork/folia-lite-win/releases/download/v0.0.2/Folia-Lite-Win-Setup-v0.0.2.exe"
+      "windows": "https://github.com/furry-maimai-fork/folia-lite-win/releases/download/v0.0.3/Folia-Lite-Win-Setup-v0.0.3.exe"
     },
     "sizes": {
       "windows": "20.7 MB"
@@ -62,7 +62,7 @@
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 60137
+        "windows": 60272
       },
       "limo": {
         "windows": 534
@@ -71,7 +71,7 @@
         "windows": 2602
       },
       "0.8.2": {
-        "windows": 193134
+        "windows": 193140
       },
       "0.8.1": {
         "windows": 2091
@@ -119,10 +119,10 @@
         "windows": 80969
       },
       "0.7.21": {
-        "windows": 94594
+        "windows": 94595
       },
       "0.7.20": {
-        "windows": 79676
+        "windows": 79678
       },
       "0.7.19": {
         "windows": 42709
@@ -361,11 +361,11 @@
     },
     "lite": {
       "2.3.5": {
-        "android": 437,
-        "gecko": 98
+        "android": 462,
+        "gecko": 100
       },
       "2.3.4": {
-        "android": 105,
+        "android": 109,
         "gecko": 16
       },
       "2.3.3": {
@@ -373,7 +373,7 @@
         "gecko": 82
       },
       "2.3.2": {
-        "android": 104,
+        "android": 107,
         "gecko": 38
       },
       "2.3.1": {
@@ -542,11 +542,14 @@
       }
     },
     "winlite": {
-      "0.0.2": {
+      "0.0.3": {
         "windows": 0
       },
-      "0.0.1": {
+      "0.0.2": {
         "windows": 1
+      },
+      "0.0.1": {
+        "windows": 2
       }
     }
   }
