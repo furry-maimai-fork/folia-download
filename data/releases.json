@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T16:59:01.184Z",
+  "generatedAt": "2026-12-19T17:36:08.654Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 59771
+      "windows": 60101
     }
   },
   "lite": {
@@ -39,18 +39,18 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 403,
-      "gecko": 95
+      "android": 430,
+      "gecko": 98
     }
   },
   "winlite": {
-    "tag": "0.0.1",
+    "tag": "0.0.2",
     "date": "2026.12.19",
-    "publishedAt": "2026-12-19T15:09:53Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite-win/releases/tag/v0.0.1",
-    "note": "首个 Windows 版本，基于 Folia-Lite 2.3.5 的前端构建 + Windows 原生 C#/WebView2 外壳。",
+    "publishedAt": "2026-12-19T17:34:45Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite-win/releases/tag/v0.0.2",
+    "note": "0.0.1 之后的 hook-only 修复版：只使用内置 PlayerCap hook，删除 Windows 系统媒体（SMTC）与歌词 API，并修复妙控窗透明度、拖动和鼠标指针隐藏。",
     "assets": {
-      "windows": "https://github.com/furry-maimai-fork/folia-lite-win/releases/download/v0.0.1/Folia-Lite-Win-Setup-v0.0.1.exe"
+      "windows": "https://github.com/furry-maimai-fork/folia-lite-win/releases/download/v0.0.2/Folia-Lite-Win-Setup-v0.0.2.exe"
     },
     "sizes": {
       "windows": "20.7 MB"
@@ -62,7 +62,7 @@
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 59771
+        "windows": 60101
       },
       "limo": {
         "windows": 534
@@ -71,7 +71,7 @@
         "windows": 2602
       },
       "0.8.2": {
-        "windows": 193122
+        "windows": 193128
       },
       "0.8.1": {
         "windows": 2091
@@ -98,7 +98,7 @@
         "windows": 26463
       },
       "0.7.25": {
-        "windows": 127758
+        "windows": 127764
       },
       "0.7.24": {
         "windows": 9567
@@ -122,13 +122,13 @@
         "windows": 94594
       },
       "0.7.20": {
-        "windows": 79674
+        "windows": 79676
       },
       "0.7.19": {
         "windows": 42709
       },
       "0.7.18": {
-        "windows": 94445
+        "windows": 94447
       },
       "0.7.17": {
         "windows": 49784
@@ -158,7 +158,7 @@
         "windows": 3037
       },
       "0.7.7": {
-        "windows": 10945
+        "windows": 10947
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 19
@@ -361,8 +361,8 @@
     },
     "lite": {
       "2.3.5": {
-        "android": 403,
-        "gecko": 95
+        "android": 430,
+        "gecko": 98
       },
       "2.3.4": {
         "android": 105,
@@ -542,8 +542,11 @@
       }
     },
     "winlite": {
-      "0.0.1": {
+      "0.0.2": {
         "windows": 0
+      },
+      "0.0.1": {
+        "windows": 1
       }
     }
   }

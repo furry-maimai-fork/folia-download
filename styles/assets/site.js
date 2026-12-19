@@ -120,7 +120,7 @@
   const archiveHint = $('[data-archive-hint]');
   let currentArchive = 'main';
 
-  const platformLabel = (channel) => (channel === 'lite' ? 'Android · APK' : channel === 'winlite' ? 'Windows · ZIP' : 'Windows · EXE');
+  const platformLabel = (channel) => (channel === 'lite' ? 'Android · APK' : channel === 'winlite' ? 'Windows · EXE' : 'Windows · EXE');
 
   const renderArchive = (channel) => {
     if (!table) return;

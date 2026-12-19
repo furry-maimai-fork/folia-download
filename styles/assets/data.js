@@ -133,8 +133,12 @@ window.FOLIA = (() => {
 
   const winLiteVersions = [
     {
-      v: '0.0.1', date: '2026.12.19', latest: true, size: '20.7 MB',
-      note: 'hook-only：曲目/进度/歌词全部来自内置 PlayerCap，已删除系统媒体 SMTC、歌词 API 与在线歌词兜底；上一首/下一首/暂停/拖动全部走 hook（汽水 inspector）。单文件 exe，点击画面不隐藏鼠标；妙控窗透明度/拖动已修复，歌词来源显示 hook。',
+      v: '0.0.2', date: '2026.12.20', latest: true, size: '20.7 MB',
+      note: 'hook-only 修复版：只使用内置 PlayerCap，删除系统媒体 SMTC、歌词 API 与在线歌词兜底；上一首/下一首/暂停/拖动全部走 hook（汽水 inspector）。修复妙控窗透明度/拖动，歌词来源显示 hook，点击画面不隐藏鼠标。单文件 exe。',
+    },
+    {
+      v: '0.0.1', date: '2026.12.19', latest: false, size: '20.7 MB',
+      note: '首个 Windows 版：上游 WindowControls 标题栏、播放页透明背景、妙控窗、壁纸模式、托盘、内置 PlayerCap、汽水音乐控制、安卓版图标。',
     },
   ];
 
@@ -232,7 +236,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, winLiteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, winLiteRepo: WINLITE_REPO, iosRepo: IOS_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.3.5', winlite: '0.0.1', ios: IOS_VERSION },
+    latest: { main: '0.8.4', lite: '2.3.5', winlite: '0.0.2', ios: IOS_VERSION },
     assets: {},
     downloads: {},
     limits: { main: '237.7 MB', lite: '14.2 MB', winlite: '20.7 MB' },
