@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T08:54:33.511Z",
+  "generatedAt": "2026-12-19T09:33:20.395Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,41 +21,41 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 53379
+      "windows": 53848
     }
   },
   "lite": {
-    "tag": "2.3.4",
+    "tag": "2.3.5",
     "date": "2026.12.19",
-    "publishedAt": "2026-12-19T07:49:39Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.3.4",
-    "note": "优化封面兜底搜索：改用初叶 Meting API，不再直连多个音乐源，找封面更快",
+    "publishedAt": "2026-12-19T09:33:09Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.3.5",
+    "note": "修复悬浮窗下莫奈歌词没有扫光、直接逐字点亮的问题",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.4/Folia-Lite-2.3.4.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.4/Folia-Lite-Gecko-2.3.4-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.5/Folia-Lite-2.3.5.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.5/Folia-Lite-Gecko-2.3.5-arm64.apk"
     },
     "sizes": {
       "android": "14.2 MB",
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 65,
-      "gecko": 6
+      "android": 0,
+      "gecko": 0
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 53379
+        "windows": 53848
       },
       "limo": {
-        "windows": 473
+        "windows": 494
       },
       "0.8.3": {
         "windows": 2574
       },
       "0.8.2": {
-        "windows": 192574
+        "windows": 192607
       },
       "0.8.1": {
         "windows": 2088
@@ -64,13 +64,13 @@
         "windows": 16
       },
       "0.8.0": {
-        "windows": 11821
+        "windows": 11824
       },
       "cielo": {
         "windows": 969
       },
       "0.7.29": {
-        "windows": 77904
+        "windows": 77916
       },
       "0.7.28": {
         "windows": 69742
@@ -106,7 +106,7 @@
         "windows": 94594
       },
       "0.7.20": {
-        "windows": 79652
+        "windows": 79657
       },
       "0.7.19": {
         "windows": 42709
@@ -118,10 +118,10 @@
         "windows": 49784
       },
       "0.7.16": {
-        "windows": 17281
+        "windows": 17287
       },
       "0.7.15": {
-        "windows": 7949
+        "windows": 7951
       },
       "0.7.13": {
         "windows": 29595
@@ -344,12 +344,16 @@
       }
     },
     "lite": {
+      "2.3.5": {
+        "android": 0,
+        "gecko": 0
+      },
       "2.3.4": {
-        "android": 65,
-        "gecko": 6
+        "android": 96,
+        "gecko": 16
       },
       "2.3.3": {
-        "android": 600,
+        "android": 601,
         "gecko": 81
       },
       "2.3.2": {
