@@ -24,7 +24,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '2.3.3', date: '2026.12.18', latest: true, size: '14.2 MB',
+      v: '2.3.4', date: '2026.12.19', latest: true, size: '14.2 MB',
+      note: '封面兜底搜索改用初叶 Meting API，找封面更快；手动搜歌词自动补齐真实封面；更新弹窗显示 Release 更新日志。',
+    },
+    {
+      v: '2.3.3', date: '2026.12.18', latest: false, size: '14.2 MB',
       note: '修复了群唱模式下悬浮窗状态没有自定义表情的问题',
     },
     {
@@ -212,7 +216,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, iosRepo: IOS_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.3.3', ios: IOS_VERSION },
+    latest: { main: '0.8.4', lite: '2.3.4', ios: IOS_VERSION },
     assets: {},
     downloads: {},
     limits: { main: '237.7 MB', lite: '14.2 MB' },

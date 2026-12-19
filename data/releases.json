@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T07:09:30.732Z",
+  "generatedAt": "2026-12-19T07:50:12.245Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,41 +21,41 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 51831
+      "windows": 52378
     }
   },
   "lite": {
-    "tag": "2.3.3",
-    "date": "2026.12.18",
-    "publishedAt": "2026-12-18T14:59:33Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.3.3",
-    "note": "修复了群唱模式下悬浮窗状态没有自定义表情的问题",
+    "tag": "2.3.4",
+    "date": "2026.12.19",
+    "publishedAt": "2026-12-19T07:49:39Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.3.4",
+    "note": "优化封面兜底搜索：改用初叶 Meting API，不再直连多个音乐源，找封面更快",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.3/Folia-Lite-2.3.3.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.3/Folia-Lite-Gecko-2.3.3-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.4/Folia-Lite-2.3.4.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.4/Folia-Lite-Gecko-2.3.4-arm64.apk"
     },
     "sizes": {
       "android": "14.2 MB",
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 541,
-      "gecko": 76
+      "android": 0,
+      "gecko": 0
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 51831
+        "windows": 52378
       },
       "limo": {
-        "windows": 464
+        "windows": 468
       },
       "0.8.3": {
-        "windows": 2569
+        "windows": 2571
       },
       "0.8.2": {
-        "windows": 192500
+        "windows": 192542
       },
       "0.8.1": {
         "windows": 2087
@@ -67,7 +67,7 @@
         "windows": 11821
       },
       "cielo": {
-        "windows": 965
+        "windows": 968
       },
       "0.7.29": {
         "windows": 77904
@@ -106,7 +106,7 @@
         "windows": 94594
       },
       "0.7.20": {
-        "windows": 79647
+        "windows": 79650
       },
       "0.7.19": {
         "windows": 42709
@@ -344,9 +344,13 @@
       }
     },
     "lite": {
+      "2.3.4": {
+        "android": 0,
+        "gecko": 0
+      },
       "2.3.3": {
-        "android": 541,
-        "gecko": 76
+        "android": 591,
+        "gecko": 81
       },
       "2.3.2": {
         "android": 104,
