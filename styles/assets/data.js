@@ -5,7 +5,7 @@ window.FOLIA = (() => {
   const MAIN_REPO = 'https://github.com/chthollyphile/folia-major';
   const LITE_REPO = 'https://github.com/furry-maimai-fork/folia-lite';
   const IOS_REPO = 'https://github.com/furry-maimai-fork/folia-sonnet';
-  const IOS_VERSION = '0.8.4.1';
+  const IOS_VERSION = '0.8.4.2';
   const IOS_DOWNLOAD_BASE = `${IOS_REPO}/releases/download/${IOS_VERSION}`;
   const MARKET = 'https://folium-compound.cielaniska.top';
 
@@ -24,7 +24,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '2.3.4', date: '2026.12.19', latest: true, size: '14.2 MB',
+      v: '2.3.5', date: '2026.12.19', latest: true, size: '14.2 MB',
+      note: '悬浮窗莫奈恢复扫光并隐藏封面；修复隐藏界面后盲点仍能点到看不见的控件；修复纯音乐歌词导致打开软件崩溃。',
+    },
+    {
+      v: '2.3.4', date: '2026.12.19', latest: false, size: '14.2 MB',
       note: '封面兜底搜索改用初叶 Meting API，找封面更快；手动搜歌词自动补齐真实封面；更新弹窗显示 Release 更新日志。',
     },
     {
@@ -216,7 +220,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, iosRepo: IOS_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.3.4', ios: IOS_VERSION },
+    latest: { main: '0.8.4', lite: '2.3.5', ios: IOS_VERSION },
     assets: {},
     downloads: {},
     limits: { main: '237.7 MB', lite: '14.2 MB' },
