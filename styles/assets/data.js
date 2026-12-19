@@ -5,7 +5,7 @@ window.FOLIA = (() => {
   const MAIN_REPO = 'https://github.com/chthollyphile/folia-major';
   const LITE_REPO = 'https://github.com/furry-maimai-fork/folia-lite';
   const IOS_REPO = 'https://github.com/furry-maimai-fork/folia-sonnet';
-  const IOS_VERSION = '0.8.4.2';
+  const IOS_VERSION = '0.8.4.1';
   const IOS_DOWNLOAD_BASE = `${IOS_REPO}/releases/download/${IOS_VERSION}`;
   const MARKET = 'https://folium-compound.cielaniska.top';
 
