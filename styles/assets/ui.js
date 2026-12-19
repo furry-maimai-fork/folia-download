@@ -38,9 +38,10 @@
   const initialPlatform = os === 'android' ? 'android' : (D.platformMeta[os] ? os : 'windows');
   const channelDefaultPlatform = (channel) => {
     if (channel === 'lite') return 'android';
-    // The desktop channel must never inherit the mobile APK platform.
-    if (os === 'android' || os === 'ios' || os === 'harmony') return 'windows';
-    return D.platformMeta[os] ? os : 'windows';
+    // The main channel now carries the experimental iOS IPA as well, but must
+    // never inherit the Android Lite APK platform or an unavailable platform.
+    if (os === 'android' || os === 'harmony') return 'windows';
+    return D.platformMeta[os] && D.platformMeta[os].available !== false ? os : 'windows';
   };
   const instances = [];
 
@@ -49,12 +50,13 @@
     if (!link) return;
     const label = document.querySelector('[data-cta-label]');
     const note = document.querySelector('[data-cta-note]');
-    const unavailable = os === 'ios' || os === 'harmony';
+    const unavailable = os === 'harmony';
     if (unavailable) {
       link.href = 'https://www.bilibili.com/toy/foila';
       link.classList.remove('is-unavailable');
       link.removeAttribute('download');
       link.setAttribute('aria-disabled', 'false');
+      delete link.dataset.dlmBypass;
       if (label) label.textContent = '在线体验 Folia';
       if (note) note.textContent = '该平台暂无安装包，可直接在线使用 · AGPL-3.0';
       return;
@@ -68,8 +70,14 @@
     link.classList.remove('is-unavailable');
     link.setAttribute('download', '');
     link.setAttribute('aria-disabled', 'false');
+    if (platform === 'ios') link.dataset.dlmBypass = 'true';
+    else delete link.dataset.dlmBypass;
     if (label) label.textContent = `下载 ${name} ${D.latest[channel]}`;
-    if (note) note.textContent = `${meta.label} 安装包 · ${size} · AGPL-3.0`;
+    if (note) {
+      note.textContent = platform === 'ios'
+        ? `iOS 未签名实验包 · ${size} · 需自行签名`
+        : `${meta.label} 安装包 · ${size} · AGPL-3.0`;
+    }
   };
 
   document.querySelectorAll('[data-dl-widget]').forEach((root) => {
@@ -145,17 +153,19 @@
       const picked = versionDownloads || (state.version === D.latest[state.channel] ? latestDownloads : undefined);
       const downloadCount = isLite
         ? (geckoBranch ? picked?.gecko : picked?.android)
-        : picked?.windows;
+        : (state.platform === 'ios' ? picked?.ios : picked?.windows);
       const title = unavailable ? `${meta.label} 暂无发行版` : `${name} ${state.version}`;
       const label = unavailable ? `${meta.label} 暂无发行版` : `下载 ${name} ${state.version}`;
       const detail = unavailable ? '暂无发行版' : meta.detail;
 
       // 仓库 / 更新日志 / 反馈 / 协议跟着当前选中的版本走：切到精简版或旧版本后，
       // 页面上的这些入口不能再指向电脑版仓库。
-      const repo = isLite ? D.liteRepo : D.mainRepo;
+      const repo = state.platform === 'ios' ? D.iosRepo : isLite ? D.liteRepo : D.mainRepo;
       const changelogUrl = unavailable
         ? `${repo}/releases`
-        : `${repo}/releases/tag/v${state.version}`;
+        : state.platform === 'ios'
+          ? `${repo}/releases`
+          : `${repo}/releases/tag/v${state.version}`;
       document.querySelectorAll('[data-repo-link]').forEach((a) => { a.href = repo; });
       document.querySelectorAll('[data-changelog-link]').forEach((a) => { a.href = changelogUrl; });
       document.querySelectorAll('[data-issues-link]').forEach((a) => { a.href = `${repo}/issues`; });
@@ -168,9 +178,14 @@
         if (unavailable) {
           a.removeAttribute('download');
           a.setAttribute('tabindex', '-1');
+          delete a.dataset.dlmBypass;
         } else {
           a.setAttribute('download', '');
           a.removeAttribute('tabindex');
+          // The experimental IPA goes straight to GitHub; the desktop/Lite
+          // download manager (latency probes) stays for the other packages.
+          if (state.platform === 'ios') a.dataset.dlmBypass = 'true';
+          else delete a.dataset.dlmBypass;
         }
       });
       qa('[data-dl-title]').forEach((el) => { el.textContent = title; });
@@ -187,7 +202,9 @@
       qa('[data-dl-platform]').forEach((el) => { el.textContent = detail; });
       qa('[data-sha-note]').forEach((el) => { el.textContent = unavailable ? '暂无安装包' : 'SHA256 校验在 GitHub'; });
       qa('[data-dl-os]').forEach((el) => { el.textContent = isLite && !unavailable ? 'Android 安装包' : detail; });
-      qa('[data-dl-channel]').forEach((el) => { el.textContent = isLite ? '安卓精简版' : '桌面完整版'; });
+      qa('[data-dl-channel]').forEach((el) => {
+        el.textContent = isLite ? '安卓精简版' : (state.platform === 'ios' ? 'iOS 实验包' : '桌面完整版');
+      });
       qa('[data-latest-note]').forEach((el) => { el.textContent = `最新 ${state.version} · ${vd.date}`; });
       qa('[data-release-version]').forEach((el) => { el.textContent = unavailable ? '暂无' : `v${state.version}`; });
       qa('[data-release-note]').forEach((el) => {
@@ -232,9 +249,14 @@
     });
 
     qa('[data-platform-btn]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const p = btn.dataset.platform;
         if (state.channel === 'lite' && p !== 'android') return;
+        if (p === 'ios' && window.FoliaIosWarning?.ask) {
+          const accepted = await window.FoliaIosWarning.ask('select');
+          if (!accepted) return;
+          window.FoliaIosWarning.approve?.();
+        }
         state.platform = p;
         state.channel = p === 'android' ? 'lite' : 'main';
         state.version = D.latest[state.channel];

@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="styles/assets/embed.css" />
 <link rel="stylesheet" href="styles/assets/official.css" />
 <link rel="stylesheet" href="styles/assets/download.css" />
+<link rel="stylesheet" href="styles/assets/ios-warning.css" />
 <link rel="stylesheet" href="styles/assets/i18n.css" />
 <script>
   (function () {
@@ -142,7 +143,7 @@
           <span data-dl-size>255.4 MB</span><i></i>
           <span data-dl-platform>Windows 10 / 11 · x64</span>
         </div>
-        <p class="hero-unavailable" data-unavailable hidden><span data-unavailable-platform>iOS</span> 暂无发行版，可以先 <a href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验</a>。</p>
+        <p class="hero-unavailable" data-unavailable hidden><span data-unavailable-platform>HarmonyOS</span> 暂无发行版，可以先 <a href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验</a>。</p>
       </div>
 
       <div class="hero-links">
@@ -160,7 +161,7 @@
     </a>
     <div class="hero-foot">
       <span>LATEST <b data-hero-version>0.8.4</b> / <b data-hero-date>2026.12.14</b></span>
-      <span>WINDOWS · MACOS · LINUX · ANDROID</span>
+          <span>WINDOWS · MACOS · LINUX · ANDROID · IOS（实验）</span>
       <span>AGPL-3.0</span>
     </div>
   </section>
@@ -267,7 +268,7 @@
                     <svg><use href="#i-android"/></svg><b>Android</b><small>APK</small>
                   </button>
                   <button type="button" data-platform-btn data-platform="ios">
-                    <svg><use href="#i-apple"/></svg><b>iOS</b><small>暂无</small>
+                    <svg><use href="#i-apple"/></svg><b>iOS</b><small>实验</small>
                   </button>
                   <button type="button" data-platform-btn data-platform="harmony">
                     <svg><use href="#i-harmony"/></svg><b>HarmonyOS</b><small>暂无</small>
@@ -283,7 +284,7 @@
             <a data-changelog-link href="https://github.com/chthollyphile/folia-major/releases" target="_blank" rel="noreferrer">更新日志 <svg><use href="#i-arrow"/></svg></a>
           </div>
           <div class="console-unavailable" data-unavailable hidden>
-            <span data-unavailable-platform>iOS</span> 暂无发行版，可以先 <a href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验</a>，或选择其他平台。
+            <span data-unavailable-platform>HarmonyOS</span> 暂无发行版，可以先 <a href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验</a>，或选择其他平台。
           </div>
           <div class="console-foot">
             <span><i></i>免费 · 开源 · 无广告</span>
@@ -299,7 +300,7 @@
               <li><b>macOS</b><span>Apple Silicon / Intel</span></li>
               <li><b>Linux</b><span>Debian · Fedora · tar.gz</span></li>
               <li><b>Android</b><span>9.0 及以上</span></li>
-              <li><b>iOS</b><span class="unavailable">暂无发行版</span></li>
+              <li><b>iOS</b><span>15+ · arm64 · 未签名实验包</span></li>
               <li><b>HarmonyOS</b><span class="unavailable">暂无发行版</span></li>
             </ul>
             <p class="aside-alt">其他格式：
@@ -695,6 +696,7 @@
 <script src="styles/assets/style-manifest.js"></script>
 <script src="styles/assets/data.js"></script>
 <script src="styles/assets/site.js"></script>
+<script src="styles/assets/ios-warning.js"></script>
 <script src="styles/assets/ui.js"></script>
 <script src="styles/assets/live.js"></script>
 <script src="styles/assets/group.js"></script>

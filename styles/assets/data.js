@@ -4,6 +4,8 @@ window.FOLIA = (() => {
   const LITE_BASE = 'https://github.com/furry-maimai-fork/folia-lite/releases/download';
   const MAIN_REPO = 'https://github.com/chthollyphile/folia-major';
   const LITE_REPO = 'https://github.com/furry-maimai-fork/folia-lite';
+  const IOS_REPO = 'https://github.com/furry-maimai-fork/folia-sonnet';
+  const IOS_LATEST_DOWNLOAD = `${IOS_REPO}/releases/latest/download`;
   const MARKET = 'https://folium-compound.cielaniska.top';
 
   const mainVersions = [
@@ -131,7 +133,7 @@ window.FOLIA = (() => {
       linux: `${MAIN_BASE}/v${v}/folia-major-${v}-linux-amd64.deb`,
       linuxRpm: `${MAIN_BASE}/v${v}/folia-major-${v}-linux-x86_64.rpm`,
       linuxTar: `${MAIN_BASE}/v${v}/folia-major-${v}-linux-x64.tar.gz`,
-      ios: '#download',
+      ios: `${IOS_LATEST_DOWNLOAD}/Folia-${v}-ios-unsigned.ipa`,
       harmony: '#download',
     };
     return map[platform] || map.windows;
@@ -142,7 +144,10 @@ window.FOLIA = (() => {
     macos: { label: 'macOS', detail: 'Apple Silicon · arm64', file: '磁盘映像 .dmg', icon: 'apple' },
     linux: { label: 'Linux', detail: 'Debian / Ubuntu · amd64', file: '软件包 .deb', icon: 'linux' },
     android: { label: 'Android', detail: 'Android 9 及以上', file: '安装包 .apk', icon: 'android' },
-    ios: { label: 'iOS', detail: '暂无发行版', file: '暂无安装包', icon: 'apple', available: false },
+    ios: {
+      label: 'iOS', detail: 'iOS 15+ · arm64 · 未签名实验包', file: '未签名安装包 .ipa',
+      icon: 'apple', available: true, experimental: true,
+    },
     harmony: { label: 'HarmonyOS', detail: '暂无发行版', file: '暂无安装包', icon: 'harmony', available: false },
   };
 
@@ -205,14 +210,14 @@ window.FOLIA = (() => {
 
   return {
     mainVersions, liteVersions, mods, platformMeta, fileFor,
-    mainRepo: MAIN_REPO, liteRepo: LITE_REPO, market: MARKET,
+    mainRepo: MAIN_REPO, liteRepo: LITE_REPO, iosRepo: IOS_REPO, market: MARKET,
     latest: { main: '0.8.4', lite: '2.3.3' },
     assets: {},
     downloads: {},
     limits: { main: '237.7 MB', lite: '14.2 MB' },
     sizes: {
       windows: '237.7 MB', macos: '266.1 MB', linux: '237.7 MB', android: '14.2 MB', gecko: '188.7 MB',
-      ios: '—', harmony: '—',
+      ios: '20.7 MB', harmony: '—',
     },
   };
 })();
