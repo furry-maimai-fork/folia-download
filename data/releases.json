@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T16:53:02.502Z",
+  "generatedAt": "2026-12-19T16:59:01.184Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -40,7 +40,7 @@
     },
     "downloads": {
       "android": 403,
-      "gecko": 94
+      "gecko": 95
     }
   },
   "winlite": {
@@ -98,7 +98,7 @@
         "windows": 26463
       },
       "0.7.25": {
-        "windows": 127757
+        "windows": 127758
       },
       "0.7.24": {
         "windows": 9567
@@ -362,7 +362,7 @@
     "lite": {
       "2.3.5": {
         "android": 403,
-        "gecko": 94
+        "gecko": 95
       },
       "2.3.4": {
         "android": 105,
