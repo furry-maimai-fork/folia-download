@@ -210,10 +210,10 @@ window.FOLIA = (() => {
       url: `${MARKET}/downloads/particles3d-2.1.0.zip`,
     },
     {
-      id: 'smtc-bridge', name: 'PlayerCap 歌词桥', en: 'PLAYERCAP BRIDGE', version: '0.6.0', author: 'furry-maimai-fork',
+      id: 'smtc-bridge', name: 'PlayerCap 歌词桥', en: 'PLAYERCAP BRIDGE', version: '0.7.0', author: 'furry-maimai-fork',
       category: '系统集成', size: '10.4 MB', accent: '#7dd3fc', preview: 'assets/mods/smtc-bridge.png',
-      desc: '内置 PlayerCap v4.0.11：只用 hook 读逐字歌词，控制面板可拖动进度、上一首 / 下一首。',
-      url: 'https://github.com/furry-maimai-fork/smtc-bridge/releases/download/v0.6.0/smtc-bridge-0.6.0.zip',
+      desc: '内置 PlayerCap v4.0.11：Folia 同款悬浮控制条覆盖原播放条；多播放器进度、上一首 / 下一首控制，歌词只走 hook。',
+      url: 'https://github.com/furry-maimai-fork/smtc-bridge/releases/download/v0.7.0/smtc-bridge-0.7.0.zip',
     },
     {
       id: 'letterpress', name: '活字印刷', en: 'LETTERPRESS', version: '1.1.8', author: 'Aria',
