@@ -134,7 +134,7 @@
         return;
       }
       if (channel === 'winlite') {
-        if (!name.endsWith('.zip')) return;
+        if (!name.endsWith('.exe')) return;
         assets.windows = url;
         sizes.windows = formatSize(asset.size);
         downloads.windows = Number(asset.download_count || 0);

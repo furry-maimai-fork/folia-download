@@ -148,7 +148,7 @@
         : geckoBranch
           ? geckoUrl
           : D.fileFor(state.channel, state.platform, shownVersion);
-      const fileLabel = unavailable ? '暂无安装包' : (isLite ? 'APK 安装包' : isWinLite ? 'Windows 安装包 .zip' : meta.file);
+      const fileLabel = unavailable ? '暂无安装包' : (isLite ? 'APK 安装包' : isWinLite ? '单文件安装包 .exe' : meta.file);
       const latestSize = geckoBranch ? (D.sizes?.gecko || '196.9 MB') : (isLite ? D.sizes.android : isWinLite ? (D.sizes.winlite || D.limits.winlite) : (D.sizes[state.platform] || D.limits.main));
       const atLatest = state.platform === 'ios' || state.version === D.latest[state.channel];
       const size = unavailable ? '—' : (atLatest ? latestSize : (vd.size || '—'));
@@ -205,7 +205,7 @@
       });
       qa('[data-dl-platform]').forEach((el) => { el.textContent = detail; });
       qa('[data-sha-note]').forEach((el) => { el.textContent = unavailable ? '暂无安装包' : 'SHA256 校验在 GitHub'; });
-      qa('[data-dl-os]').forEach((el) => { el.textContent = isLite && !unavailable ? 'Android 安装包' : isWinLite && !unavailable ? 'Windows 安装包 · ZIP' : detail; });
+      qa('[data-dl-os]').forEach((el) => { el.textContent = isLite && !unavailable ? 'Android 安装包' : isWinLite && !unavailable ? 'Windows 单文件安装程序 · EXE' : detail; });
       qa('[data-dl-channel]').forEach((el) => {
         el.textContent = isLite ? '安卓精简版' : isWinLite ? '电脑版精简版' : (state.platform === 'ios' ? 'iOS 实验包' : '桌面完整版');
       });
@@ -229,7 +229,7 @@
       });
 
       const windowsSmall = q('[data-platform-btn][data-platform="windows"] small');
-      if (windowsSmall) windowsSmall.textContent = isWinLite ? 'ZIP' : 'EXE';
+      if (windowsSmall) windowsSmall.textContent = 'EXE';
       qa('[data-platform-btn]').forEach((el) => {
         const p = el.dataset.platform;
         const disabled = isLite ? p !== 'android' : isWinLite ? p !== 'windows' : false;

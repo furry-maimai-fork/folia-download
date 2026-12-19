@@ -145,7 +145,7 @@ window.FOLIA = (() => {
       return `${LITE_BASE}/v${v}/Folia-Lite-${v}.apk`;
     }
     if (channel === 'winlite') {
-      return `${WINLITE_BASE}/v${v}/Folia-Lite-Win-Setup-v${v}.zip`;
+      return `${WINLITE_BASE}/v${v}/Folia-Lite-Win-Setup-v${v}.exe`;
     }
     const map = {
       windows: `${MAIN_BASE}/v${v}/Folia-Setup-${v}.exe`,

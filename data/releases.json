@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T15:48:05.013Z",
+  "generatedAt": "2026-12-19T15:51:28.960Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 59054
+      "windows": 59181
     }
   },
   "lite": {
@@ -39,7 +39,7 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 339,
+      "android": 369,
       "gecko": 63
     }
   },
@@ -50,7 +50,7 @@
     "url": "https://github.com/furry-maimai-fork/folia-lite-win/releases/tag/v0.0.1",
     "note": "首个 Windows 版本，基于 Folia-Lite 2.3.5 的前端构建 + Windows 原生 C#/WebView2 外壳。",
     "assets": {
-      "windows": "https://github.com/furry-maimai-fork/folia-lite-win/releases/download/v0.0.1/Folia-Lite-Win-Setup-v0.0.1.zip"
+      "windows": "https://github.com/furry-maimai-fork/folia-lite-win/releases/download/v0.0.1/Folia-Lite-Win-Setup-v0.0.1.exe"
     },
     "sizes": {
       "windows": "20.7 MB"
@@ -62,7 +62,7 @@
   "downloadsByVersion": {
     "main": {
       "0.8.4": {
-        "windows": 59054
+        "windows": 59181
       },
       "limo": {
         "windows": 523
@@ -71,7 +71,7 @@
         "windows": 2598
       },
       "0.8.2": {
-        "windows": 193100
+        "windows": 193110
       },
       "0.8.1": {
         "windows": 2089
@@ -361,7 +361,7 @@
     },
     "lite": {
       "2.3.5": {
-        "android": 339,
+        "android": 369,
         "gecko": 63
       },
       "2.3.4": {

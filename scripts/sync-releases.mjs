@@ -109,7 +109,7 @@ const liteRelease = (release) => {
 const winLiteRelease = (release) => {
   const tag = String(release.tag_name || '').replace(/^v/, '');
   const assets = release.assets || [];
-  const windows = asset(assets, (name) => name.endsWith('.zip') && /setup/i.test(name));
+  const windows = asset(assets, (name) => name.endsWith('.exe') && /setup/i.test(name));
   return {
     tag,
     date: String(release.published_at || '').slice(0, 10).replaceAll('-', '.'),
@@ -160,8 +160,8 @@ const payload = {
       };
     }),
     winlite: collectDownloads(await allReleases('furry-maimai-fork/folia-lite-win'), (assets) => {
-      const zip = assets.find((item) => String(item.name).endsWith('.zip') && /setup/i.test(item.name));
-      return zip ? { windows: Number(zip.download_count || 0) } : null;
+      const inst = assets.find((item) => String(item.name).endsWith('.exe') && /setup/i.test(item.name));
+      return inst ? { windows: Number(inst.download_count || 0) } : null;
     }),
   },
 };
