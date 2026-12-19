@@ -5,7 +5,7 @@ window.FOLIA = (() => {
   const MAIN_REPO = 'https://github.com/chthollyphile/folia-major';
   const LITE_REPO = 'https://github.com/furry-maimai-fork/folia-lite';
   const IOS_REPO = 'https://github.com/furry-maimai-fork/folia-sonnet';
-  const IOS_LATEST_DOWNLOAD = `${IOS_REPO}/releases/latest/download`;
+  const IOS_DOWNLOAD_BASE = `${IOS_REPO}/releases/download/mobile-0.8.4`;
   const MARKET = 'https://folium-compound.cielaniska.top';
 
   const mainVersions = [
@@ -133,7 +133,7 @@ window.FOLIA = (() => {
       linux: `${MAIN_BASE}/v${v}/folia-major-${v}-linux-amd64.deb`,
       linuxRpm: `${MAIN_BASE}/v${v}/folia-major-${v}-linux-x86_64.rpm`,
       linuxTar: `${MAIN_BASE}/v${v}/folia-major-${v}-linux-x64.tar.gz`,
-      ios: `${IOS_LATEST_DOWNLOAD}/Folia-${v}-ios-unsigned.ipa`,
+      ios: `${IOS_DOWNLOAD_BASE}/Folia-${v}-ios-unsigned.ipa`,
       harmony: '#download',
     };
     return map[platform] || map.windows;

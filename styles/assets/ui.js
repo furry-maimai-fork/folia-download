@@ -70,8 +70,7 @@
     link.classList.remove('is-unavailable');
     link.setAttribute('download', '');
     link.setAttribute('aria-disabled', 'false');
-    if (platform === 'ios') link.dataset.dlmBypass = 'true';
-    else delete link.dataset.dlmBypass;
+    delete link.dataset.dlmBypass;
     if (label) label.textContent = `下载 ${name} ${D.latest[channel]}`;
     if (note) {
       note.textContent = platform === 'ios'
@@ -182,10 +181,9 @@
         } else {
           a.setAttribute('download', '');
           a.removeAttribute('tabindex');
-          // The experimental IPA goes straight to GitHub; the desktop/Lite
-          // download manager (latency probes) stays for the other packages.
-          if (state.platform === 'ios') a.dataset.dlmBypass = 'true';
-          else delete a.dataset.dlmBypass;
+          // Every package, including the experimental IPA, goes through the
+          // shared mirror-latency/download manager.
+          delete a.dataset.dlmBypass;
         }
       });
       qa('[data-dl-title]').forEach((el) => { el.textContent = title; });

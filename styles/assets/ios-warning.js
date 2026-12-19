@@ -96,8 +96,8 @@
     }
   });
 
-  // Capture before download.js: the experimental IPA bypasses the accelerated
-  // desktop download-manager modal, but never skips this warning.
+  // Capture before download.js: warn first, then let the same click bubble up
+  // to the shared mirror-latency/download-manager modal.
   document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
     const anchor = event.target.closest('a[href]');
@@ -108,7 +108,6 @@
     }
     if (!/\/releases\/(?:latest\/)?download\/[^?#]*\.ipa(?:[?#]|$)/i.test(anchor.href)) return;
     if (consumeApproval()) {
-      anchor.dataset.dlmBypass = 'true';
       return;
     }
     event.preventDefault();
@@ -116,7 +115,6 @@
     void ask().then((accepted) => {
       if (!accepted) return;
       anchor.dataset.iosWarningApproved = 'true';
-      anchor.dataset.dlmBypass = 'true';
       anchor.click();
       delete anchor.dataset.iosWarningApproved;
     });
