@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T08:01:01.143Z",
+  "generatedAt": "2026-12-20T08:56:14.722Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 63880
+      "windows": 64471
     }
   },
   "lite": {
@@ -39,8 +39,8 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 775,
-      "gecko": 123
+      "android": 783,
+      "gecko": 126
     }
   },
   "winlite": {
@@ -56,34 +56,34 @@
       "windows": "20.7 MB"
     },
     "downloads": {
-      "windows": 5
+      "windows": 8
     }
   },
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 80
+        "windows": 88
       },
       "0.8.4": {
-        "windows": 63880
+        "windows": 64471
       },
       "0.8.3": {
-        "windows": 2608
+        "windows": 2614
       },
       "0.8.2": {
-        "windows": 193400
+        "windows": 193459
       },
       "0.8.1": {
-        "windows": 2091
+        "windows": 2092
       },
       "cielo-main-2ac1f62": {
         "windows": 16
       },
       "0.8.0": {
-        "windows": 11829
+        "windows": 11830
       },
       "cielo": {
-        "windows": 988
+        "windows": 990
       },
       "0.7.29": {
         "windows": 78024
@@ -98,7 +98,7 @@
         "windows": 26463
       },
       "0.7.25": {
-        "windows": 127768
+        "windows": 127769
       },
       "0.7.24": {
         "windows": 9567
@@ -122,7 +122,7 @@
         "windows": 94604
       },
       "0.7.20": {
-        "windows": 79694
+        "windows": 79702
       },
       "0.7.19": {
         "windows": 42709
@@ -361,8 +361,8 @@
     },
     "lite": {
       "2.3.5": {
-        "android": 775,
-        "gecko": 123
+        "android": 783,
+        "gecko": 126
       },
       "2.3.4": {
         "android": 109,
@@ -543,7 +543,7 @@
     },
     "winlite": {
       "0.0.5": {
-        "windows": 5
+        "windows": 8
       },
       "0.0.4": {
         "windows": 4
