@@ -1,4 +1,4 @@
-/* Shared download data for the Folia download concept pages. */
+﻿/* Shared download data for the Folia download concept pages. */
 window.FOLIA = (() => {
   const MAIN_BASE = 'https://github.com/chthollyphile/folia-major/releases/download';
   const LITE_BASE = 'https://github.com/furry-maimai-fork/folia-lite/releases/download';
@@ -26,7 +26,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '2.3.5', date: '2026.12.19', latest: true, size: '14.2 MB',
+      v: '2.3.6', date: '2026.12.20', latest: true, size: '14.2 MB',
+      note: '修复模组页打开偶尔卡顿（目录改后台异步加载）；调整无歌提示层级，不再挡住设置界面；修复 FPS 限制开关重置回 60 帧的问题。',
+    },
+    {
+      v: '2.3.5', date: '2026.12.19', latest: false, size: '14.2 MB',
       note: '悬浮窗莫奈恢复扫光并隐藏封面；修复隐藏界面后盲点仍能点到看不见的控件；修复纯音乐歌词导致打开软件崩溃。',
     },
     {
@@ -252,7 +256,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, winLiteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, winLiteRepo: WINLITE_REPO, iosRepo: IOS_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.3.5', winlite: '0.0.6', ios: IOS_VERSION },
+    latest: { main: '0.8.4', lite: '2.3.6', winlite: '0.0.6', ios: IOS_VERSION },
     assets: {},
     downloads: {},
     limits: { main: '237.7 MB', lite: '14.2 MB', winlite: '20.7 MB' },
