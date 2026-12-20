@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T14:03:46.104Z",
+  "generatedAt": "2026-12-20T14:37:28.036Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,26 +21,26 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 68008
+      "windows": 68331
     }
   },
   "lite": {
-    "tag": "2.3.6",
+    "tag": "2.3.7",
     "date": "2026.12.20",
-    "publishedAt": "2026-12-20T09:48:51Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.3.6",
-    "note": "修复打开模组页时偶尔会卡的问题（模组市场目录改为后台异步加载）",
+    "publishedAt": "2026-12-20T14:37:08Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.3.7",
+    "note": "修复控制端选择每首随机导致一直随机的问题；控制模式下不再提供随机",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.6/Folia-Lite-2.3.6.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.6/Folia-Lite-Gecko-2.3.6-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.7/Folia-Lite-2.3.7.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.7/Folia-Lite-Gecko-2.3.7-arm64.apk"
     },
     "sizes": {
-      "android": "14.2 MB",
-      "gecko": "188.7 MB"
+      "android": "14.9 MB",
+      "gecko": "189.4 MB"
     },
     "downloads": {
-      "android": 171,
-      "gecko": 14
+      "android": 0,
+      "gecko": 0
     }
   },
   "winlite": {
@@ -62,16 +62,16 @@
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 181
+        "windows": 186
       },
       "0.8.4": {
-        "windows": 68008
+        "windows": 68331
       },
       "0.8.3": {
-        "windows": 2622
+        "windows": 2625
       },
       "0.8.2": {
-        "windows": 193661
+        "windows": 193715
       },
       "0.8.1": {
         "windows": 2092
@@ -83,7 +83,7 @@
         "windows": 11830
       },
       "cielo": {
-        "windows": 999
+        "windows": 1000
       },
       "0.7.29": {
         "windows": 78024
@@ -98,7 +98,7 @@
         "windows": 26463
       },
       "0.7.25": {
-        "windows": 127785
+        "windows": 127787
       },
       "0.7.24": {
         "windows": 9567
@@ -360,9 +360,13 @@
       }
     },
     "lite": {
+      "2.3.7": {
+        "android": 0,
+        "gecko": 0
+      },
       "2.3.6": {
-        "android": 171,
-        "gecko": 14
+        "android": 179,
+        "gecko": 15
       },
       "2.3.5": {
         "android": 828,
@@ -546,6 +550,9 @@
       }
     },
     "winlite": {
+      "0.0.8": {
+        "windows": 10
+      },
       "0.0.7": {
         "windows": 1
       },
