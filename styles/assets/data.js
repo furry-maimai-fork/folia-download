@@ -214,10 +214,10 @@ window.FOLIA = (() => {
       url: `${MARKET}/downloads/particles3d-2.1.0.zip`,
     },
     {
-      id: 'smtc-bridge', name: 'PlayerCap 歌词桥', en: 'PLAYERCAP BRIDGE', version: '0.7.7', author: 'furry-maimai-fork',
+      id: 'smtc-bridge', name: 'PlayerCap 歌词桥', en: 'PLAYERCAP BRIDGE', version: '0.7.8', author: 'furry-maimai-fork',
       category: '系统集成', size: '10.4 MB', accent: '#7dd3fc', preview: 'assets/mods/smtc-bridge.png',
-      desc: '用 Folia 控制音乐客户端：自动改宿主设置并开启舞台；切歌时手动上一首/下一首立即快速获取新歌词，临近结尾自动预轮询；修复旧 PlayerCap 空闲卡死；网易云 / 汽水 / 酷狗 / Spotify hook 直连。',
-      url: 'https://github.com/furry-maimai-fork/smtc-bridge/releases/download/v0.7.7/smtc-bridge-0.7.7.zip',
+      desc: '用 Folia 控制音乐客户端：自动改宿主设置并开启舞台；切歌快速获取新歌词、末尾预轮询；随包直接内置官方 PlayerCap 普通 exe（不再压缩），解包约 19.25 MiB；网易云 / 汽水 / 酷狗 / Spotify hook 直连。',
+      url: 'https://github.com/furry-maimai-fork/smtc-bridge/releases/download/v0.7.8/smtc-bridge-0.7.8.zip',
     },
     {
       id: 'letterpress', name: '活字印刷', en: 'LETTERPRESS', version: '1.1.8', author: 'Aria',
