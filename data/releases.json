@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T10:49:31.233Z",
+  "generatedAt": "2026-12-20T11:05:25.791Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 65759
+      "windows": 65935
     }
   },
   "lite": {
@@ -39,39 +39,39 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 33,
+      "android": 43,
       "gecko": 2
     }
   },
   "winlite": {
-    "tag": "0.0.6",
+    "tag": "0.0.7",
     "date": "2026.12.20",
-    "publishedAt": "2026-12-20T09:39:06Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite-win/releases/tag/v0.0.6",
-    "note": "同步安卓 ae026f6 / Folia-Lite 2.3.6：模组目录后台异步加载、无歌提示层级修复、限帧记住上次档位。保留 0.0.5 的安装/卸载安全限制与全部 hook 功能。",
+    "publishedAt": "2026-12-20T11:04:57Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite-win/releases/tag/v0.0.7",
+    "note": "修复 0.0.6 之后的几个实际使用问题：歌词恢复、模组下载、设置页误关闭、多端同步封面与随机样式。同步安卓 ae026f6 的 0.0.6 内容全部保留。",
     "assets": {
-      "windows": "https://github.com/furry-maimai-fork/folia-lite-win/releases/download/v0.0.6/Folia-Lite-Win-Setup-v0.0.6.exe"
+      "windows": "https://github.com/furry-maimai-fork/folia-lite-win/releases/download/v0.0.7/Folia-Lite-Win-Setup-v0.0.7.exe"
     },
     "sizes": {
       "windows": "20.7 MB"
     },
     "downloads": {
-      "windows": 2
+      "windows": 0
     }
   },
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 108
+        "windows": 111
       },
       "0.8.4": {
-        "windows": 65759
+        "windows": 65935
       },
       "0.8.3": {
         "windows": 2620
       },
       "0.8.2": {
-        "windows": 193526
+        "windows": 193532
       },
       "0.8.1": {
         "windows": 2092
@@ -361,7 +361,7 @@
     },
     "lite": {
       "2.3.6": {
-        "android": 33,
+        "android": 43,
         "gecko": 2
       },
       "2.3.5": {
@@ -546,6 +546,9 @@
       }
     },
     "winlite": {
+      "0.0.7": {
+        "windows": 0
+      },
       "0.0.6": {
         "windows": 2
       },

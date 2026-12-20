@@ -1,4 +1,4 @@
-﻿/* Shared download data for the Folia download concept pages. */
+/* Shared download data for the Folia download concept pages. */
 window.FOLIA = (() => {
   const MAIN_BASE = 'https://github.com/chthollyphile/folia-major/releases/download';
   const LITE_BASE = 'https://github.com/furry-maimai-fork/folia-lite/releases/download';
@@ -137,7 +137,11 @@ window.FOLIA = (() => {
 
   const winLiteVersions = [
     {
-      v: '0.0.6', date: '2026.12.20', latest: true, size: '20.7 MB',
+      v: '0.0.7', date: '2026.12.20', latest: true, size: '20.7 MB',
+      note: '修复 PlayerCap 空闲卡死导致读不到歌词（自动重启 player_running=[]）；模组下载绕过卡顿系统代理；设置页点空白不再关闭；被控端状态带封面；随机样式由安卓 2.3.7 控制端驱动同步。含 0.0.6 前端同步与 0.0.5 安装/卸载安全限制。',
+    },
+    {
+      v: '0.0.6', date: '2026.12.20', latest: false, size: '20.7 MB',
       note: '同步安卓 ae026f6 / Folia-Lite 2.3.6：模组目录后台异步加载（modMarketCatalogAsync 桥）、无歌提示层级修复、限帧记住上次档位。保留 0.0.5 安装/卸载安全限制与全部 hook 功能。',
     },
     {
@@ -256,7 +260,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, winLiteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, winLiteRepo: WINLITE_REPO, iosRepo: IOS_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.3.6', winlite: '0.0.6', ios: IOS_VERSION },
+    latest: { main: '0.8.4', lite: '2.3.6', winlite: '0.0.7', ios: IOS_VERSION },
     assets: {},
     downloads: {},
     limits: { main: '237.7 MB', lite: '14.2 MB', winlite: '20.7 MB' },
