@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T11:05:25.791Z",
+  "generatedAt": "2026-12-20T11:11:52.788Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 65935
+      "windows": 66025
     }
   },
   "lite": {
@@ -39,18 +39,18 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 43,
+      "android": 47,
       "gecko": 2
     }
   },
   "winlite": {
-    "tag": "0.0.7",
+    "tag": "0.0.8",
     "date": "2026.12.20",
-    "publishedAt": "2026-12-20T11:04:57Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite-win/releases/tag/v0.0.7",
-    "note": "修复 0.0.6 之后的几个实际使用问题：歌词恢复、模组下载、设置页误关闭、多端同步封面与随机样式。同步安卓 ae026f6 的 0.0.6 内容全部保留。",
+    "publishedAt": "2026-12-20T11:11:39Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite-win/releases/tag/v0.0.8",
+    "note": "修复 AI 主题云缓存延迟测试/查询被系统代理卡住而超时的问题；包含 0.0.7 的歌词、模组下载、设置页、封面/随机样式修复。",
     "assets": {
-      "windows": "https://github.com/furry-maimai-fork/folia-lite-win/releases/download/v0.0.7/Folia-Lite-Win-Setup-v0.0.7.exe"
+      "windows": "https://github.com/furry-maimai-fork/folia-lite-win/releases/download/v0.0.8/Folia-Lite-Win-Setup-v0.0.8.exe"
     },
     "sizes": {
       "windows": "20.7 MB"
@@ -62,10 +62,10 @@
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 111
+        "windows": 118
       },
       "0.8.4": {
-        "windows": 65935
+        "windows": 66025
       },
       "0.8.3": {
         "windows": 2620
@@ -122,7 +122,7 @@
         "windows": 94604
       },
       "0.7.20": {
-        "windows": 79705
+        "windows": 79706
       },
       "0.7.19": {
         "windows": 42709
@@ -361,7 +361,7 @@
     },
     "lite": {
       "2.3.6": {
-        "android": 43,
+        "android": 47,
         "gecko": 2
       },
       "2.3.5": {
@@ -546,6 +546,9 @@
       }
     },
     "winlite": {
+      "0.0.8": {
+        "windows": 0
+      },
       "0.0.7": {
         "windows": 0
       },
