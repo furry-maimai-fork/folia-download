@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T05:50:41.776Z",
+  "generatedAt": "2026-12-20T05:57:15.082Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -39,30 +39,30 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 696,
+      "android": 700,
       "gecko": 119
     }
   },
   "winlite": {
-    "tag": "0.0.4",
-    "date": "2026.12.19",
-    "publishedAt": "2026-12-19T18:30:34Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite-win/releases/tag/v0.0.4",
-    "note": "继续把其余 PlayerCap 已经打开调试通道的播放器接进 hook 控制：Spotify、酷狗音乐、酷我音乐、COOL Radio。",
+    "tag": "0.0.5",
+    "date": "2026.12.20",
+    "publishedAt": "2026-12-20T05:57:04Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite-win/releases/tag/v0.0.5",
+    "note": "默认最终装到 %LOCALAPPDATA%\\Programs\\Folia-Lite，不需要管理员权限；首次运行需要 WebView2 运行时（安装向导可引导安装）。",
     "assets": {
-      "windows": "https://github.com/furry-maimai-fork/folia-lite-win/releases/download/v0.0.4/Folia-Lite-Win-Setup-v0.0.4.exe"
+      "windows": "https://github.com/furry-maimai-fork/folia-lite-win/releases/download/v0.0.5/Folia-Lite-Win-Setup-v0.0.5.exe"
     },
     "sizes": {
       "windows": "20.7 MB"
     },
     "downloads": {
-      "windows": 3
+      "windows": 0
     }
   },
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 52
+        "windows": 55
       },
       "0.8.4": {
         "windows": 62598
@@ -89,7 +89,7 @@
         "windows": 78024
       },
       "0.7.28": {
-        "windows": 69755
+        "windows": 69758
       },
       "0.7.27": {
         "windows": 55825
@@ -137,7 +137,7 @@
         "windows": 17306
       },
       "0.7.15": {
-        "windows": 7967
+        "windows": 7969
       },
       "0.7.13": {
         "windows": 29596
@@ -361,7 +361,7 @@
     },
     "lite": {
       "2.3.5": {
-        "android": 696,
+        "android": 700,
         "gecko": 119
       },
       "2.3.4": {
@@ -542,6 +542,9 @@
       }
     },
     "winlite": {
+      "0.0.5": {
+        "windows": 0
+      },
       "0.0.4": {
         "windows": 3
       },
