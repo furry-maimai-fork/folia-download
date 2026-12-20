@@ -26,11 +26,7 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '2.3.7', date: '2026.12.20', latest: true, size: '14.9 MB',
-      note: '控制端禁用随机并修复一直随机；新增自定义桌面图标（Sonnet/Lite/Folia 黑色、彩色等），支持当前歌曲封面或上传图片作为桌面快捷方式。',
-    },
-    {
-      v: '2.3.6', date: '2026.12.20', latest: false, size: '14.2 MB',
+      v: '2.3.6', date: '2026.12.20', latest: true, size: '14.2 MB',
       note: '修复模组页打开偶尔卡顿（目录改后台异步加载）；调整无歌提示层级，不再挡住设置界面；修复 FPS 限制开关重置回 60 帧的问题。',
     },
     {
@@ -268,7 +264,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, winLiteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, winLiteRepo: WINLITE_REPO, iosRepo: IOS_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.3.7', winlite: '0.0.8', ios: IOS_VERSION },
+    latest: { main: '0.8.4', lite: '2.3.6', winlite: '0.0.8', ios: IOS_VERSION },
     assets: {},
     downloads: {},
     limits: { main: '237.7 MB', lite: '14.2 MB', winlite: '20.7 MB' },

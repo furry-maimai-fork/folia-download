@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T13:08:16.367Z",
+  "generatedAt": "2026-12-20T13:11:16.301Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,26 +21,26 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 67286
+      "windows": 67415
     }
   },
   "lite": {
-    "tag": "2.3.7",
+    "tag": "2.3.6",
     "date": "2026.12.20",
-    "publishedAt": "2026-12-20T12:40:53Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.3.7",
-    "note": "修复控制别人时选择随机导致一直随机的问题；控制模式下不再提供随机选项",
+    "publishedAt": "2026-12-20T09:48:51Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.3.6",
+    "note": "修复打开模组页时偶尔会卡的问题（模组市场目录改为后台异步加载）",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.7/Folia-Lite-2.3.7.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.7/Folia-Lite-Gecko-2.3.7-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.6/Folia-Lite-2.3.6.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.3.6/Folia-Lite-Gecko-2.3.6-arm64.apk"
     },
     "sizes": {
-      "android": "14.9 MB",
-      "gecko": "189.4 MB"
+      "android": "14.2 MB",
+      "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 11,
-      "gecko": 1
+      "android": 118,
+      "gecko": 12
     }
   },
   "winlite": {
@@ -62,16 +62,16 @@
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 151
+        "windows": 163
       },
       "0.8.4": {
-        "windows": 67286
+        "windows": 67415
       },
       "0.8.3": {
         "windows": 2622
       },
       "0.8.2": {
-        "windows": 193620
+        "windows": 193626
       },
       "0.8.1": {
         "windows": 2092
@@ -158,7 +158,7 @@
         "windows": 3037
       },
       "0.7.7": {
-        "windows": 10986
+        "windows": 10992
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 19
@@ -361,8 +361,8 @@
     },
     "lite": {
       "2.3.7": {
-        "android": 11,
-        "gecko": 1
+        "android": 26,
+        "gecko": 2
       },
       "2.3.6": {
         "android": 118,
@@ -550,6 +550,9 @@
       }
     },
     "winlite": {
+      "0.0.8": {
+        "windows": 7
+      },
       "0.0.7": {
         "windows": 1
       },
