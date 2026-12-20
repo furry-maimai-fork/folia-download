@@ -133,7 +133,11 @@ window.FOLIA = (() => {
 
   const winLiteVersions = [
     {
-      v: '0.0.5', date: '2026.12.20', latest: true, size: '20.7 MB',
+      v: '0.0.6', date: '2026.12.20', latest: true, size: '20.7 MB',
+      note: '同步安卓 ae026f6 / Folia-Lite 2.3.6：模组目录后台异步加载（modMarketCatalogAsync 桥）、无歌提示层级修复、限帧记住上次档位。保留 0.0.5 安装/卸载安全限制与全部 hook 功能。',
+    },
+    {
+      v: '0.0.5', date: '2026.12.20', latest: false, size: '20.7 MB',
       note: '安装/卸载安全修复：安装必须先选上级目录并由安装器创建 Folia-Lite 子文件夹；卸载只删除 install-manifest.txt 登记的文件，绝不递归删目录或用户额外文件，拒绝磁盘根目录。含 0.0.4 全部功能。',
     },
     {
@@ -248,7 +252,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, winLiteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, winLiteRepo: WINLITE_REPO, iosRepo: IOS_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.3.5', winlite: '0.0.5', ios: IOS_VERSION },
+    latest: { main: '0.8.4', lite: '2.3.5', winlite: '0.0.6', ios: IOS_VERSION },
     assets: {},
     downloads: {},
     limits: { main: '237.7 MB', lite: '14.2 MB', winlite: '20.7 MB' },
