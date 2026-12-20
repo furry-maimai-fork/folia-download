@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T14:59:21.083Z",
+  "generatedAt": "2026-12-20T15:52:38.448Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 68586
+      "windows": 69194
     }
   },
   "lite": {
@@ -39,7 +39,7 @@
       "gecko": "189.4 MB"
     },
     "downloads": {
-      "android": 14,
+      "android": 44,
       "gecko": 1
     }
   },
@@ -62,16 +62,16 @@
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 191
+        "windows": 199
       },
       "0.8.4": {
-        "windows": 68586
+        "windows": 69194
       },
       "0.8.3": {
         "windows": 2625
       },
       "0.8.2": {
-        "windows": 193743
+        "windows": 193770
       },
       "0.8.1": {
         "windows": 2092
@@ -83,7 +83,7 @@
         "windows": 11831
       },
       "cielo": {
-        "windows": 1000
+        "windows": 1001
       },
       "0.7.29": {
         "windows": 78024
@@ -98,7 +98,7 @@
         "windows": 26463
       },
       "0.7.25": {
-        "windows": 127788
+        "windows": 127791
       },
       "0.7.24": {
         "windows": 9567
@@ -128,16 +128,16 @@
         "windows": 42709
       },
       "0.7.18": {
-        "windows": 94448
+        "windows": 94449
       },
       "0.7.17": {
-        "windows": 49784
+        "windows": 49785
       },
       "0.7.16": {
-        "windows": 17306
+        "windows": 17307
       },
       "0.7.15": {
-        "windows": 7970
+        "windows": 7973
       },
       "0.7.13": {
         "windows": 29596
@@ -361,15 +361,15 @@
     },
     "lite": {
       "2.3.7": {
-        "android": 14,
+        "android": 44,
         "gecko": 1
       },
       "2.3.6": {
-        "android": 185,
+        "android": 186,
         "gecko": 15
       },
       "2.3.5": {
-        "android": 828,
+        "android": 830,
         "gecko": 130
       },
       "2.3.4": {
@@ -551,7 +551,7 @@
     },
     "winlite": {
       "0.0.7": {
-        "windows": 1
+        "windows": 2
       },
       "0.0.6": {
         "windows": 2
