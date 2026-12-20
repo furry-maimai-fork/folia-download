@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T05:57:15.082Z",
+  "generatedAt": "2026-12-20T07:14:15.396Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 62598
+      "windows": 63346
     }
   },
   "lite": {
@@ -39,8 +39,8 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 700,
-      "gecko": 119
+      "android": 756,
+      "gecko": 120
     }
   },
   "winlite": {
@@ -56,22 +56,22 @@
       "windows": "20.7 MB"
     },
     "downloads": {
-      "windows": 0
+      "windows": 5
     }
   },
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 55
+        "windows": 78
       },
       "0.8.4": {
-        "windows": 62598
+        "windows": 63346
       },
       "0.8.3": {
         "windows": 2606
       },
       "0.8.2": {
-        "windows": 193306
+        "windows": 193358
       },
       "0.8.1": {
         "windows": 2091
@@ -83,13 +83,13 @@
         "windows": 11829
       },
       "cielo": {
-        "windows": 986
+        "windows": 988
       },
       "0.7.29": {
         "windows": 78024
       },
       "0.7.28": {
-        "windows": 69758
+        "windows": 69775
       },
       "0.7.27": {
         "windows": 55825
@@ -98,7 +98,7 @@
         "windows": 26463
       },
       "0.7.25": {
-        "windows": 127764
+        "windows": 127767
       },
       "0.7.24": {
         "windows": 9567
@@ -119,10 +119,10 @@
         "windows": 80970
       },
       "0.7.21": {
-        "windows": 94603
+        "windows": 94604
       },
       "0.7.20": {
-        "windows": 79691
+        "windows": 79694
       },
       "0.7.19": {
         "windows": 42709
@@ -137,7 +137,7 @@
         "windows": 17306
       },
       "0.7.15": {
-        "windows": 7969
+        "windows": 7970
       },
       "0.7.13": {
         "windows": 29596
@@ -146,7 +146,7 @@
         "windows": 4305
       },
       "0.7.11": {
-        "windows": 2162
+        "windows": 2164
       },
       "0.7.10": {
         "windows": 305
@@ -158,7 +158,7 @@
         "windows": 3037
       },
       "0.7.7": {
-        "windows": 10953
+        "windows": 10954
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 19
@@ -361,8 +361,8 @@
     },
     "lite": {
       "2.3.5": {
-        "android": 700,
-        "gecko": 119
+        "android": 756,
+        "gecko": 120
       },
       "2.3.4": {
         "android": 109,
@@ -543,10 +543,10 @@
     },
     "winlite": {
       "0.0.5": {
-        "windows": 0
+        "windows": 5
       },
       "0.0.4": {
-        "windows": 3
+        "windows": 4
       },
       "0.0.3": {
         "windows": 1
