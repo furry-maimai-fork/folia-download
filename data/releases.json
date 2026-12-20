@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T03:56:42.568Z",
+  "generatedAt": "2026-12-20T04:55:07.287Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 61547
+      "windows": 62041
     }
   },
   "lite": {
@@ -39,8 +39,8 @@
       "gecko": "188.7 MB"
     },
     "downloads": {
-      "android": 655,
-      "gecko": 114
+      "android": 683,
+      "gecko": 117
     }
   },
   "winlite": {
@@ -62,16 +62,16 @@
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 29
+        "windows": 38
       },
       "0.8.4": {
-        "windows": 61547
+        "windows": 62041
       },
       "0.8.3": {
-        "windows": 2605
+        "windows": 2606
       },
       "0.8.2": {
-        "windows": 193206
+        "windows": 193242
       },
       "0.8.1": {
         "windows": 2091
@@ -83,7 +83,7 @@
         "windows": 11829
       },
       "cielo": {
-        "windows": 981
+        "windows": 983
       },
       "0.7.29": {
         "windows": 78024
@@ -119,10 +119,10 @@
         "windows": 80970
       },
       "0.7.21": {
-        "windows": 94595
+        "windows": 94603
       },
       "0.7.20": {
-        "windows": 79688
+        "windows": 79690
       },
       "0.7.19": {
         "windows": 42709
@@ -137,7 +137,7 @@
         "windows": 17306
       },
       "0.7.15": {
-        "windows": 7960
+        "windows": 7963
       },
       "0.7.13": {
         "windows": 29596
@@ -158,7 +158,7 @@
         "windows": 3037
       },
       "0.7.7": {
-        "windows": 10952
+        "windows": 10953
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 19
@@ -361,8 +361,8 @@
     },
     "lite": {
       "2.3.5": {
-        "android": 655,
-        "gecko": 114
+        "android": 683,
+        "gecko": 117
       },
       "2.3.4": {
         "android": 109,
