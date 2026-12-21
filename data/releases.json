@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T07:21:03.077Z",
+  "generatedAt": "2026-12-21T17:57:54.992Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 71917
+      "windows": 77590
     }
   },
   "lite": {
@@ -39,8 +39,8 @@
       "gecko": "189.4 MB"
     },
     "downloads": {
-      "android": 293,
-      "gecko": 32
+      "android": 491,
+      "gecko": 55
     }
   },
   "winlite": {
@@ -56,58 +56,58 @@
       "windows": "20.7 MB"
     },
     "downloads": {
-      "windows": 26
+      "windows": 44
     }
   },
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 93
+        "windows": 190
       },
       "0.8.4": {
-        "windows": 71917
+        "windows": 77590
       },
       "0.8.3": {
-        "windows": 2635
+        "windows": 2645
       },
       "0.8.2": {
-        "windows": 193913
+        "windows": 194159
       },
       "0.8.1": {
-        "windows": 2096
+        "windows": 2103
       },
       "cielo-main-2ac1f62": {
-        "windows": 16
+        "windows": 17
       },
       "0.8.0": {
-        "windows": 11832
+        "windows": 11833
       },
       "cielo": {
-        "windows": 1008
+        "windows": 1014
       },
       "0.7.29": {
-        "windows": 78026
+        "windows": 78038
       },
       "0.7.28": {
-        "windows": 69776
+        "windows": 69784
       },
       "0.7.27": {
         "windows": 55827
       },
       "0.7.26": {
-        "windows": 26463
+        "windows": 26464
       },
       "0.7.25": {
-        "windows": 127796
+        "windows": 127800
       },
       "0.7.24": {
-        "windows": 9567
+        "windows": 9568
       },
       "0.7.23": {
-        "windows": 96706
+        "windows": 96707
       },
       "cielo-claude-nifty-bardeen-wvna8s-dc7c665": {
-        "windows": 773
+        "windows": 774
       },
       "cielo-claude-nifty-bardeen-wvna8s-d4347a5": {
         "windows": 441
@@ -116,37 +116,37 @@
         "windows": 911
       },
       "0.7.22": {
-        "windows": 80973
+        "windows": 80975
       },
       "0.7.21": {
-        "windows": 94607
+        "windows": 94610
       },
       "0.7.20": {
-        "windows": 79721
+        "windows": 79733
       },
       "0.7.19": {
-        "windows": 42709
+        "windows": 42710
       },
       "0.7.18": {
         "windows": 94450
       },
       "0.7.17": {
-        "windows": 49786
+        "windows": 49789
       },
       "0.7.16": {
-        "windows": 17307
+        "windows": 17308
       },
       "0.7.15": {
-        "windows": 7973
+        "windows": 7974
       },
       "0.7.13": {
-        "windows": 29596
+        "windows": 29598
       },
       "0.7.12": {
-        "windows": 4305
+        "windows": 4306
       },
       "0.7.11": {
-        "windows": 2164
+        "windows": 2165
       },
       "0.7.10": {
         "windows": 306
@@ -158,25 +158,25 @@
         "windows": 3038
       },
       "0.7.7": {
-        "windows": 11024
+        "windows": 11047
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
-        "windows": 19
+        "windows": 20
       },
       "0.7.6": {
-        "windows": 1091
+        "windows": 1092
       },
       "0.7.4": {
-        "windows": 1490
+        "windows": 1501
       },
       "0.7.3": {
-        "windows": 995
+        "windows": 996
       },
       "0.7.2": {
         "windows": 1259
       },
       "0.7.1": {
-        "windows": 771
+        "windows": 772
       },
       "0.7.0": {
         "windows": 1471
@@ -188,28 +188,28 @@
         "windows": 789
       },
       "0.6.20": {
-        "windows": 204
+        "windows": 205
       },
       "0.6.19": {
-        "windows": 1181
+        "windows": 1182
       },
       "0.6.17": {
-        "windows": 461
+        "windows": 462
       },
       "0.6.16": {
         "windows": 1090
       },
       "0.6.15": {
-        "windows": 508
+        "windows": 509
       },
       "0.6.14": {
         "windows": 768
       },
       "0.6.13": {
-        "windows": 548
+        "windows": 549
       },
       "0.6.12": {
-        "windows": 326
+        "windows": 327
       },
       "0.6.11": {
         "windows": 479
@@ -221,28 +221,28 @@
         "windows": 56
       },
       "0.6.8": {
-        "windows": 879
+        "windows": 880
       },
       "0.6.7": {
         "windows": 635
       },
       "0.6.6": {
-        "windows": 245
+        "windows": 246
       },
       "0.6.5": {
-        "windows": 283
+        "windows": 284
       },
       "0.6.4": {
-        "windows": 582
+        "windows": 583
       },
       "0.6.3": {
-        "windows": 383
+        "windows": 384
       },
       "0.6.2": {
-        "windows": 433
+        "windows": 434
       },
       "0.6.1": {
-        "windows": 1112
+        "windows": 1113
       },
       "0.6.0-canary-1ab833a": {
         "windows": 38
@@ -275,13 +275,13 @@
         "windows": 1359
       },
       "0.5.24-canary-f66ad7a": {
-        "windows": 15
+        "windows": 16
       },
       "0.5.24-canary-6fc0fea": {
         "windows": 7
       },
       "0.5.23": {
-        "windows": 806
+        "windows": 807
       },
       "0.5.22": {
         "windows": 968
@@ -290,7 +290,7 @@
         "windows": 43
       },
       "0.5.21": {
-        "windows": 1155
+        "windows": 1156
       },
       "0.5.20": {
         "windows": 337
@@ -302,7 +302,7 @@
         "windows": 5
       },
       "0.5.19": {
-        "windows": 539
+        "windows": 540
       },
       "0.5.18": {
         "windows": 487
@@ -314,37 +314,37 @@
         "windows": 615
       },
       "0.5.15": {
-        "windows": 471
+        "windows": 472
       },
       "0.5.14": {
         "windows": 42
       },
       "0.5.13": {
-        "windows": 78
+        "windows": 79
       },
       "0.5.12-canary-cfebd0c": {
         "windows": 5
       },
       "0.5.12-canary-1dd53ae": {
-        "windows": 7
+        "windows": 8
       },
       "0.5.11": {
-        "windows": 175
+        "windows": 176
       },
       "0.5.10": {
         "windows": 14
       },
       "0.5.9-canary-61206b6": {
-        "windows": 7
+        "windows": 8
       },
       "0.5.9": {
-        "windows": 84
+        "windows": 85
       },
       "0.5.8": {
         "windows": 15
       },
       "0.5.7": {
-        "windows": 70
+        "windows": 71
       },
       "0.5.6": {
         "windows": 20
@@ -353,16 +353,16 @@
         "windows": 33
       },
       "0.5.4": {
-        "windows": 24
+        "windows": 25
       },
       "0.5.3-canary-5e663f5": {
-        "windows": 7
+        "windows": 8
       }
     },
     "lite": {
       "2.3.7": {
-        "android": 293,
-        "gecko": 32
+        "android": 491,
+        "gecko": 55
       },
       "2.3.6": {
         "android": 192,
@@ -449,7 +449,7 @@
         "gecko": 20
       },
       "1.3.1": {
-        "android": 808,
+        "android": 813,
         "gecko": 315
       },
       "1.3.0": {
@@ -569,7 +569,7 @@
         "windows": 1
       },
       "0.0.1": {
-        "windows": 2
+        "windows": 5
       }
     }
   }
