@@ -1,4 +1,4 @@
-﻿/* Shared download data for the Folia download concept pages. */
+/* Shared download data for the Folia download concept pages. */
 window.FOLIA = (() => {
   const MAIN_BASE = 'https://github.com/chthollyphile/folia-major/releases/download';
   const LITE_BASE = 'https://github.com/furry-maimai-fork/folia-lite/releases/download';
@@ -26,7 +26,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '2.3.7', date: '2026.12.20', latest: true, size: '14.9 MB',
+      v: '2.4.0', date: '2026.12.22', latest: true, size: '14.9 MB',
+      note: '修复 HUD 状态下屏幕横屏时方向错误的 Bug；修复部分地方没有翻译的问题；增加 Live Update 通知，实测部分机型会自动上岛。',
+    },
+    {
+      v: '2.3.7', date: '2026.12.20', latest: false, size: '14.9 MB',
       note: '控制端禁用随机并修复一直随机；新增自定义桌面图标：支持预设图标、上传图片和当前歌曲封面跟随换歌自动更新，快捷方式也会同步当前选择。',
     },
     {
@@ -268,7 +272,7 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, winLiteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, winLiteRepo: WINLITE_REPO, iosRepo: IOS_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.3.7', winlite: '0.0.8', ios: IOS_VERSION },
+    latest: { main: '0.8.4', lite: '2.4.0', winlite: '0.0.8', ios: IOS_VERSION },
     assets: {},
     downloads: {},
     limits: { main: '237.7 MB', lite: '14.2 MB', winlite: '20.7 MB' },
