@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T13:17:12.545Z",
+  "generatedAt": "2026-12-22T15:56:14.465Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,7 +21,7 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 82974
+      "windows": 85063
     }
   },
   "lite": {
@@ -39,8 +39,8 @@
       "gecko": "189.4 MB"
     },
     "downloads": {
-      "android": 0,
-      "gecko": 0
+      "android": 119,
+      "gecko": 6
     }
   },
   "winlite": {
@@ -56,37 +56,37 @@
       "windows": "20.7 MB"
     },
     "downloads": {
-      "windows": 56
+      "windows": 59
     }
   },
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 291
+        "windows": 313
       },
       "0.8.4": {
-        "windows": 82974
+        "windows": 85063
       },
       "0.8.3": {
-        "windows": 2662
+        "windows": 2663
       },
       "0.8.2": {
-        "windows": 194330
+        "windows": 194469
       },
       "0.8.1": {
-        "windows": 2105
+        "windows": 2106
       },
       "cielo-main-2ac1f62": {
         "windows": 17
       },
       "0.8.0": {
-        "windows": 11847
+        "windows": 11848
       },
       "cielo": {
-        "windows": 1025
+        "windows": 1028
       },
       "0.7.29": {
-        "windows": 78056
+        "windows": 78057
       },
       "0.7.28": {
         "windows": 69790
@@ -101,7 +101,7 @@
         "windows": 127803
       },
       "0.7.24": {
-        "windows": 9568
+        "windows": 9569
       },
       "0.7.23": {
         "windows": 96707
@@ -119,10 +119,10 @@
         "windows": 80975
       },
       "0.7.21": {
-        "windows": 94613
+        "windows": 94614
       },
       "0.7.20": {
-        "windows": 79744
+        "windows": 79747
       },
       "0.7.19": {
         "windows": 42710
@@ -361,12 +361,12 @@
     },
     "lite": {
       "2.4.0": {
-        "android": 0,
-        "gecko": 0
+        "android": 119,
+        "gecko": 6
       },
       "2.3.7": {
-        "android": 728,
-        "gecko": 76
+        "android": 743,
+        "gecko": 79
       },
       "2.3.6": {
         "android": 192,
@@ -554,9 +554,6 @@
       }
     },
     "winlite": {
-      "0.0.8": {
-        "windows": 56
-      },
       "0.0.7": {
         "windows": 2
       },
