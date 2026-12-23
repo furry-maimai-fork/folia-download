@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T10:18:37.520Z",
+  "generatedAt": "2026-12-23T13:03:27.971Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,26 +21,26 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 89063
+      "windows": 90851
     }
   },
   "lite": {
-    "tag": "2.4.0",
-    "date": "2026.12.22",
-    "publishedAt": "2026-12-22T13:16:24Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.4.0",
-    "note": "修复 HUD 状态下屏幕横屏时方向错误的 Bug",
+    "tag": "2.4.1",
+    "date": "2026.12.23",
+    "publishedAt": "2026-12-23T13:01:49Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.4.1",
+    "note": "修复旧版备用目录可能抢先返回、导致模组市场只显示部分模组的问题",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.4.0/Folia-Lite-2.4.0.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.4.0/Folia-Lite-Gecko-2.4.0-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.4.1/Folia-Lite-2.4.1.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.4.1/Folia-Lite-Gecko-2.4.1-arm64.apk"
     },
     "sizes": {
       "android": "14.9 MB",
       "gecko": "189.4 MB"
     },
     "downloads": {
-      "android": 458,
-      "gecko": 58
+      "android": 0,
+      "gecko": 0
     }
   },
   "winlite": {
@@ -62,16 +62,16 @@
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 366
+        "windows": 383
       },
       "0.8.4": {
-        "windows": 89063
+        "windows": 90851
       },
       "0.8.3": {
-        "windows": 2668
+        "windows": 2672
       },
       "0.8.2": {
-        "windows": 194649
+        "windows": 194747
       },
       "0.8.1": {
         "windows": 2108
@@ -83,7 +83,7 @@
         "windows": 11861
       },
       "cielo": {
-        "windows": 1033
+        "windows": 1034
       },
       "0.7.29": {
         "windows": 78061
@@ -104,7 +104,7 @@
         "windows": 9569
       },
       "0.7.23": {
-        "windows": 96707
+        "windows": 96710
       },
       "cielo-claude-nifty-bardeen-wvna8s-dc7c665": {
         "windows": 774
@@ -122,10 +122,10 @@
         "windows": 94619
       },
       "0.7.20": {
-        "windows": 79763
+        "windows": 79767
       },
       "0.7.19": {
-        "windows": 42710
+        "windows": 42711
       },
       "0.7.18": {
         "windows": 94471
@@ -158,7 +158,7 @@
         "windows": 3038
       },
       "0.7.7": {
-        "windows": 11057
+        "windows": 11058
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 20
@@ -360,9 +360,13 @@
       }
     },
     "lite": {
+      "2.4.1": {
+        "android": 0,
+        "gecko": 0
+      },
       "2.4.0": {
-        "android": 458,
-        "gecko": 58
+        "android": 519,
+        "gecko": 65
       },
       "2.3.7": {
         "android": 744,
@@ -429,7 +433,7 @@
         "gecko": 6
       },
       "2.1.2": {
-        "android": 167,
+        "android": 168,
         "gecko": 25
       },
       "2.1.1": {
@@ -554,6 +558,9 @@
       }
     },
     "winlite": {
+      "0.0.8": {
+        "windows": 80
+      },
       "0.0.7": {
         "windows": 2
       },
