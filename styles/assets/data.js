@@ -282,7 +282,7 @@ window.FOLIA = (() => {
     limits: { main: '237.7 MB', lite: '14.2 MB', winlite: '20.7 MB' },
     sizes: {
       windows: '237.7 MB', macos: '266.1 MB', linux: '237.7 MB', android: '14.2 MB', gecko: '188.7 MB',
-      winlite: '20.7 MB', ios: '20.7 MB', harmony: '—',
+      winlite: '20.7 MB', ios: '110.2 MB', harmony: '—',
     },
   };
 })();
