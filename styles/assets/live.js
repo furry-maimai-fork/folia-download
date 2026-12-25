@@ -19,6 +19,26 @@
     });
   };
 
+  // D.sizes 是页面按当前平台取体积的扁平表。桌面完整版和电脑版精简版的 Windows
+  // 安装包都叫 windows，但体积不同：精简版的体积只能写进 D.sizes.winlite，
+  // 不能覆盖 D.sizes.windows（否则完整版会显示成精简版的 20.7 MB）。
+  const applySizes = (channel, sizes) => {
+    if (!sizes) return;
+    if (channel === 'winlite') {
+      if (sizes.windows) {
+        D.sizes.winlite = sizes.windows;
+        D.limits.winlite = sizes.windows;
+      }
+      return;
+    }
+    const keys = channel === 'lite' ? ['android', 'gecko'] : ['windows', 'macos', 'linux'];
+    keys.forEach((key) => {
+      if (sizes[key]) D.sizes[key] = sizes[key];
+    });
+    const primary = channel === 'lite' ? 'android' : 'windows';
+    if (sizes[primary]) D.limits[channel] = sizes[primary];
+  };
+
   const applyRelease = (channel, rel) => {
     if (!rel || !rel.tag) return false;
     const version = String(rel.tag).replace(/^v/, '');
@@ -52,14 +72,7 @@
       });
     }
 
-    if (rel.sizes) {
-      Object.entries(rel.sizes).forEach(([key, value]) => {
-        if (value) D.sizes[key] = value;
-      });
-      if (!isLite && rel.sizes.windows) D.limits.main = rel.sizes.windows;
-      if (isLite && rel.sizes.android) D.limits.lite = rel.sizes.android;
-      if (isWinLite && rel.sizes.windows) D.limits.winlite = rel.sizes.windows;
-    }
+    applySizes(channel, rel.sizes);
     return true;
   };
 
@@ -140,18 +153,24 @@
         downloads.windows = Number(asset.download_count || 0);
         return;
       }
+      // 同一个 Release 里还有 arm64 / aarch64 的包。只按后缀取最后一个，
+      // 会把 amd64 的 Linux 安装包换成 arm64 的；每种平台按文件名精确匹配。
       if (name.endsWith('.exe')) {
         assets.windows = url;
         downloads.windows = Number(asset.download_count || 0);
-      } else if (name.endsWith('.dmg') && (name.includes('arm64') || name.includes('aarch64'))) assets.macos = url;
-      else if (name.endsWith('.dmg') && (name.includes('x64') || name.includes('intel') || name.includes('amd64'))) assets.macosIntel = url;
-      else if (name.endsWith('.deb')) assets.linux = url;
-      else if (name.endsWith('.rpm')) assets.linuxRpm = url;
-      else if (name.endsWith('.tar.gz')) assets.linuxTar = url;
-      if (asset.size) {
-        if (name.endsWith('.exe')) sizes.windows = formatSize(asset.size);
-        if (name.endsWith('.dmg') && assets.macos === url) sizes.macos = formatSize(asset.size);
-        if (name.endsWith('.deb')) sizes.linux = formatSize(asset.size);
+        if (asset.size) sizes.windows = formatSize(asset.size);
+      } else if (/-arm64\.dmg$/.test(name)) {
+        assets.macos = url;
+        if (asset.size) sizes.macos = formatSize(asset.size);
+      } else if (/-x64\.dmg$/.test(name)) {
+        assets.macosIntel = url;
+      } else if (/-linux-amd64\.deb$/.test(name)) {
+        assets.linux = url;
+        if (asset.size) sizes.linux = formatSize(asset.size);
+      } else if (/-linux-x86_64\.rpm$/.test(name)) {
+        assets.linuxRpm = url;
+      } else if (/-linux-x64\.tar\.gz$/.test(name)) {
+        assets.linuxTar = url;
       }
     });
     return {

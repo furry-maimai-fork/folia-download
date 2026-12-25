@@ -154,9 +154,17 @@
     window.applyTextFloor?.();
   };
 
+  const allRoutesFailed = () => state.results.length > 0 && state.results.every((r) => !r.ok);
+
   const updateConfirm = () => {
     const selected = state.results.find((r) => r.id === state.selected && r.ok);
     if (!selected) {
+      if (allRoutesFailed()) {
+        // 测速全部失败时不再把按钮锁死：直接走 GitHub 官方直连，下载仍然可用。
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = '测速失败 · 改用 GitHub 官方直连';
+        return;
+      }
       confirmBtn.disabled = true;
       confirmBtn.textContent = state.results.length ? '没有可用线路' : '正在测速…';
       return;
@@ -195,7 +203,11 @@
       return 0;
     }).forEach((line) => linesBox.append(line));
     failedEl.hidden = failed === 0;
-    failedEl.textContent = failed ? `其余 ${failed} 条公共加速线路在当前网络下连接失败，已隐藏。` : '';
+    failedEl.textContent = failed === 0
+      ? ''
+      : failed === state.results.length
+        ? '所有公共加速线路在当前网络下都连接失败，已改为 GitHub 官方直连。'
+        : `其余 ${failed} 条公共加速线路在当前网络下连接失败，已隐藏。`;
     updateConfirm();
     window.applyTextFloor?.();
   };
@@ -204,7 +216,8 @@
     const controller = new AbortController();
     const started = performance.now();
     let settled = false;
-    const timer = setTimeout(() => controller.abort(), 4500);
+    // 公共加速线路在晚高峰可能几秒才回第一个字；4.5 秒会把仍可用的线路误判成失败。
+    const timer = setTimeout(() => controller.abort(), 8000);
     const finish = (result) => {
       if (settled) return;
       settled = true;
@@ -407,7 +420,12 @@
 
   const startDownload = async () => {
     const selected = state.results.find((r) => r.id === state.selected && r.ok);
-    if (!selected || state.active) return;
+    if (state.active) return;
+    if (!selected) {
+      // 测速全部失败时，确认按钮就是 GitHub 官方直连的入口。
+      if (allRoutesFailed()) startDirect();
+      return;
+    }
     const proxy = PROXIES.find((p) => p.id === selected.id);
     if (!proxy) return;
 
