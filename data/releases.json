@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-26T14:56:50.416Z",
+  "generatedAt": "2026-12-26T19:26:50.443Z",
   "source": "GitHub Releases API",
   "main": {
-    "tag": "0.8.4",
-    "date": "2026.12.14",
-    "publishedAt": "2026-12-14T02:33:55Z",
-    "url": "https://github.com/chthollyphile/folia-major/releases/tag/v0.8.4",
-    "note": "修复 0.8.3 镜像地址返回错误导致应用崩溃的问题",
+    "tag": "0.8.6",
+    "date": "2026.12.26",
+    "publishedAt": "2026-12-26T18:52:34Z",
+    "url": "https://github.com/chthollyphile/folia-major/releases/tag/v0.8.6",
+    "note": "修复了莫奈连续切歌时右侧封面偶尔停在上一首或变空白的问题。过渡时会保留当前封面，网络加载失败后会自动重试。",
     "assets": {
-      "windows": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/Folia-Setup-0.8.4.exe",
-      "macos": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/Folia-0.8.4-arm64.dmg",
-      "macosIntel": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/Folia-0.8.4-x64.dmg",
-      "linux": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/folia-major-0.8.4-linux-amd64.deb",
-      "linuxRpm": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/folia-major-0.8.4-linux-x86_64.rpm",
-      "linuxTar": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/folia-major-0.8.4-linux-x64.tar.gz"
+      "windows": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.6/Folia-Setup-0.8.6.exe",
+      "macos": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.6/Folia-0.8.6-arm64.dmg",
+      "macosIntel": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.6/Folia-0.8.6-x64.dmg",
+      "linux": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.6/folia-major-0.8.6-linux-amd64.deb",
+      "linuxRpm": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.6/folia-major-0.8.6-linux-x86_64.rpm",
+      "linuxTar": "https://github.com/chthollyphile/folia-major/releases/download/v0.8.6/folia-major-0.8.6-linux-x64.tar.gz"
     },
     "sizes": {
-      "windows": "237.7 MB",
-      "macos": "266.1 MB",
-      "linux": "237.7 MB"
+      "windows": "258.2 MB",
+      "macos": "287.2 MB",
+      "linux": "258.6 MB"
     },
     "downloads": {
-      "windows": 117687
+      "windows": 51
     }
   },
   "lite": {
@@ -39,8 +39,8 @@
       "gecko": "189.5 MB"
     },
     "downloads": {
-      "android": 405,
-      "gecko": 64
+      "android": 595,
+      "gecko": 80
     }
   },
   "winlite": {
@@ -56,25 +56,31 @@
       "windows": "20.7 MB"
     },
     "downloads": {
-      "windows": 207
+      "windows": 216
     }
   },
   "downloadsByVersion": {
     "main": {
+      "0.8.6": {
+        "windows": 51
+      },
+      "0.8.5": {
+        "windows": 551
+      },
       "limo": {
-        "windows": 296
+        "windows": 317
       },
       "0.8.4": {
-        "windows": 117687
+        "windows": 119031
       },
       "0.8.3": {
-        "windows": 2748
+        "windows": 2761
       },
       "0.8.2": {
-        "windows": 196979
+        "windows": 197108
       },
       "0.8.1": {
-        "windows": 2123
+        "windows": 2127
       },
       "cielo-main-2ac1f62": {
         "windows": 18
@@ -83,10 +89,10 @@
         "windows": 11885
       },
       "cielo": {
-        "windows": 1057
+        "windows": 1059
       },
       "0.7.29": {
-        "windows": 78120
+        "windows": 78121
       },
       "0.7.28": {
         "windows": 69822
@@ -98,7 +104,7 @@
         "windows": 26464
       },
       "0.7.25": {
-        "windows": 127824
+        "windows": 127826
       },
       "0.7.24": {
         "windows": 9569
@@ -116,13 +122,13 @@
         "windows": 911
       },
       "0.7.22": {
-        "windows": 80980
+        "windows": 80981
       },
       "0.7.21": {
-        "windows": 94630
+        "windows": 94632
       },
       "0.7.20": {
-        "windows": 79840
+        "windows": 79851
       },
       "0.7.19": {
         "windows": 42711
@@ -351,21 +357,15 @@
       },
       "0.5.5": {
         "windows": 33
-      },
-      "0.5.4": {
-        "windows": 25
-      },
-      "0.5.3-canary-5e663f5": {
-        "windows": 8
       }
     },
     "lite": {
       "2.6.0": {
-        "android": 405,
-        "gecko": 64
+        "android": 595,
+        "gecko": 80
       },
       "2.5.0": {
-        "android": 338,
+        "android": 342,
         "gecko": 45
       },
       "2.4.1": {
@@ -374,7 +374,7 @@
       },
       "2.4.0": {
         "android": 541,
-        "gecko": 82
+        "gecko": 83
       },
       "2.3.7": {
         "android": 747,
@@ -505,7 +505,7 @@
         "gecko": 0
       },
       "1.2.2": {
-        "android": 335,
+        "android": 339,
         "gecko": 0
       },
       "1.2.1": {
@@ -517,7 +517,7 @@
         "gecko": 0
       },
       "1.1.5": {
-        "android": 97,
+        "android": 101,
         "gecko": 0
       },
       "1.1.4": {
