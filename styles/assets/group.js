@@ -96,7 +96,8 @@
     showGroupLoading();
     let loaded = false;
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 4500);
+    // 官方 QQ API 经公网/Cloudflare 往返可能超过 4.5 秒；给足时间，失败时仍恢复静态兜底。
+    const timer = window.setTimeout(() => controller.abort(), 12000);
     try {
       const cacheBust = `${GROUP_API}${GROUP_API.includes('?') ? '&' : '?'}_=${Date.now()}`;
       const response = await fetch(cacheBust, {
