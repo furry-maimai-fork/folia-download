@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T19:26:50.443Z",
+  "generatedAt": "2026-12-26T23:43:52.484Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.6",
@@ -21,26 +21,26 @@
       "linux": "258.6 MB"
     },
     "downloads": {
-      "windows": 51
+      "windows": 303
     }
   },
   "lite": {
-    "tag": "2.6.0",
+    "tag": "2.7.0",
     "date": "2026.12.26",
-    "publishedAt": "2026-12-26T08:17:09Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.6.0",
-    "note": "新增小部件显示功能",
+    "publishedAt": "2026-12-26T19:36:08Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.7.0",
+    "note": "优化歌词匹配逻辑，大幅提升匹配速度和正确度（精准直查路径约快一个数量级，实际速度视平台和网络而定）",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.6.0/Folia-Lite-2.6.0.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.6.0/Folia-Lite-Gecko-2.6.0-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.7.0/Folia-Lite-2.7.0.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.7.0/Folia-Lite-Gecko-2.7.0-arm64.apk"
     },
     "sizes": {
-      "android": "14.8 MB",
-      "gecko": "189.5 MB"
+      "android": "15.2 MB",
+      "gecko": "189.8 MB"
     },
     "downloads": {
-      "android": 595,
-      "gecko": 80
+      "android": 48,
+      "gecko": 3
     }
   },
   "winlite": {
@@ -62,37 +62,37 @@
   "downloadsByVersion": {
     "main": {
       "0.8.6": {
-        "windows": 51
+        "windows": 303
       },
       "0.8.5": {
-        "windows": 551
+        "windows": 552
       },
       "limo": {
-        "windows": 317
+        "windows": 319
       },
       "0.8.4": {
-        "windows": 119031
+        "windows": 119063
       },
       "0.8.3": {
-        "windows": 2761
+        "windows": 2767
       },
       "0.8.2": {
-        "windows": 197108
+        "windows": 197114
       },
       "0.8.1": {
-        "windows": 2127
+        "windows": 2133
       },
       "cielo-main-2ac1f62": {
         "windows": 18
       },
       "0.8.0": {
-        "windows": 11885
+        "windows": 11892
       },
       "cielo": {
         "windows": 1059
       },
       "0.7.29": {
-        "windows": 78121
+        "windows": 78124
       },
       "0.7.28": {
         "windows": 69822
@@ -104,7 +104,7 @@
         "windows": 26464
       },
       "0.7.25": {
-        "windows": 127826
+        "windows": 127827
       },
       "0.7.24": {
         "windows": 9569
@@ -164,7 +164,7 @@
         "windows": 3038
       },
       "0.7.7": {
-        "windows": 11070
+        "windows": 11072
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 20
@@ -360,12 +360,16 @@
       }
     },
     "lite": {
+      "2.7.0": {
+        "android": 48,
+        "gecko": 3
+      },
       "2.6.0": {
-        "android": 595,
+        "android": 612,
         "gecko": 80
       },
       "2.5.0": {
-        "android": 342,
+        "android": 343,
         "gecko": 45
       },
       "2.4.1": {
@@ -406,7 +410,7 @@
       },
       "2.3.0": {
         "android": 249,
-        "gecko": 47
+        "gecko": 48
       },
       "2.2.3": {
         "android": 412,
