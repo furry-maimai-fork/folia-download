@@ -26,7 +26,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '2.4.1', date: '2026.12.23', latest: true, size: '14.9 MB',
+      v: '2.5.0', date: '2026.12.26', latest: true, size: '14.9 MB',
+      note: '优化设置界面的 UI；修复加载 AI 主题后主界面之外的所有界面被卸载重载的问题；新增壁纸显示功能（含壁纸触摸、独立壁纸背景）。',
+    },
+    {
+      v: '2.4.1', date: '2026.12.23', latest: false, size: '14.9 MB',
       note: '模组市场新增多源镜像检测：官方直连与多个备用源同时探测，先返回可用的目录直接使用；自动发现 mirrors 镜像，预览图、README 和下载跟随选中的源。',
     },
     {
@@ -276,12 +280,12 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, winLiteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, winLiteRepo: WINLITE_REPO, iosRepo: IOS_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.4.1', winlite: '0.0.8', ios: IOS_VERSION },
+    latest: { main: '0.8.4', lite: '2.5.0', winlite: '0.0.8', ios: IOS_VERSION },
     assets: {},
     downloads: {},
-    limits: { main: '237.7 MB', lite: '14.2 MB', winlite: '20.7 MB' },
+    limits: { main: '237.7 MB', lite: '14.9 MB', winlite: '20.7 MB' },
     sizes: {
-      windows: '237.7 MB', macos: '266.1 MB', linux: '237.7 MB', android: '14.2 MB', gecko: '188.7 MB',
+      windows: '237.7 MB', macos: '266.1 MB', linux: '237.7 MB', android: '14.9 MB', gecko: '189.4 MB',
       winlite: '20.7 MB', ios: '110.2 MB', harmony: '—',
     },
   };

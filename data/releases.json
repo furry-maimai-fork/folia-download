@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T01:16:45.862Z",
+  "generatedAt": "2026-12-26T03:31:29.816Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.4",
@@ -21,26 +21,26 @@
       "linux": "237.7 MB"
     },
     "downloads": {
-      "windows": 110043
+      "windows": 110634
     }
   },
   "lite": {
-    "tag": "2.4.1",
-    "date": "2026.12.23",
-    "publishedAt": "2026-12-23T13:01:49Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.4.1",
-    "note": "修复旧版备用目录可能抢先返回、导致模组市场只显示部分模组的问题",
+    "tag": "2.5.0",
+    "date": "2026.12.26",
+    "publishedAt": "2026-12-26T03:15:17Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.5.0",
+    "note": "优化的设置界面的ui",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.4.1/Folia-Lite-2.4.1.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.4.1/Folia-Lite-Gecko-2.4.1-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.5.0/Folia-Lite-2.5.0.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.5.0/Folia-Lite-Gecko-2.5.0-arm64.apk"
     },
     "sizes": {
       "android": "14.9 MB",
       "gecko": "189.4 MB"
     },
     "downloads": {
-      "android": 1201,
-      "gecko": 117
+      "android": 46,
+      "gecko": 2
     }
   },
   "winlite": {
@@ -56,25 +56,25 @@
       "windows": "20.7 MB"
     },
     "downloads": {
-      "windows": 185
+      "windows": 189
     }
   },
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 154
+        "windows": 169
       },
       "0.8.4": {
-        "windows": 110043
+        "windows": 110634
       },
       "0.8.3": {
         "windows": 2739
       },
       "0.8.2": {
-        "windows": 196152
+        "windows": 196182
       },
       "0.8.1": {
-        "windows": 2119
+        "windows": 2121
       },
       "cielo-main-2ac1f62": {
         "windows": 18
@@ -86,10 +86,10 @@
         "windows": 1046
       },
       "0.7.29": {
-        "windows": 78086
+        "windows": 78099
       },
       "0.7.28": {
-        "windows": 69820
+        "windows": 69821
       },
       "0.7.27": {
         "windows": 55836
@@ -98,7 +98,7 @@
         "windows": 26464
       },
       "0.7.25": {
-        "windows": 127815
+        "windows": 127816
       },
       "0.7.24": {
         "windows": 9569
@@ -116,19 +116,19 @@
         "windows": 911
       },
       "0.7.22": {
-        "windows": 80976
+        "windows": 80977
       },
       "0.7.21": {
         "windows": 94625
       },
       "0.7.20": {
-        "windows": 79827
+        "windows": 79830
       },
       "0.7.19": {
         "windows": 42711
       },
       "0.7.18": {
-        "windows": 94493
+        "windows": 94495
       },
       "0.7.17": {
         "windows": 49791
@@ -360,8 +360,12 @@
       }
     },
     "lite": {
+      "2.5.0": {
+        "android": 46,
+        "gecko": 2
+      },
       "2.4.1": {
-        "android": 1201,
+        "android": 1272,
         "gecko": 117
       },
       "2.4.0": {
@@ -457,7 +461,7 @@
         "gecko": 20
       },
       "1.3.1": {
-        "android": 820,
+        "android": 821,
         "gecko": 315
       },
       "1.3.0": {
@@ -501,7 +505,7 @@
         "gecko": 0
       },
       "1.2.1": {
-        "android": 375,
+        "android": 382,
         "gecko": 0
       },
       "1.2.0": {
@@ -558,6 +562,9 @@
       }
     },
     "winlite": {
+      "0.0.8": {
+        "windows": 189
+      },
       "0.0.7": {
         "windows": 3
       },
