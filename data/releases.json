@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T13:30:05.052Z",
+  "generatedAt": "2026-12-27T17:44:15.266Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.6",
@@ -21,26 +21,26 @@
       "linux": "258.6 MB"
     },
     "downloads": {
-      "windows": 8393
+      "windows": 11032
     }
   },
   "lite": {
-    "tag": "2.7.0",
-    "date": "2026.12.26",
-    "publishedAt": "2026-12-26T19:36:08Z",
-    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v2.7.0",
-    "note": "优化歌词匹配逻辑，大幅提升匹配速度和正确度（精准直查路径约快一个数量级，实际速度视平台和网络而定）",
+    "tag": "3.0.0",
+    "date": "2026.12.27",
+    "publishedAt": "2026-12-27T17:44:08Z",
+    "url": "https://github.com/furry-maimai-fork/folia-lite/releases/tag/v3.0.0",
+    "note": "优化整体性能与稳定性：设置与跨窗口同步、媒体与队列、歌词缓存、频谱和后台组件减少重复计算与资源占用",
     "assets": {
-      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.7.0/Folia-Lite-2.7.0.apk",
-      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.7.0/Folia-Lite-Gecko-2.7.0-arm64.apk"
+      "android": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v3.0.0/Folia-Lite-3.0.0.apk",
+      "gecko": "https://github.com/furry-maimai-fork/folia-lite/releases/download/v3.0.0/Folia-Lite-Gecko-3.0.0-arm64.apk"
     },
     "sizes": {
       "android": "15.2 MB",
       "gecko": "189.8 MB"
     },
     "downloads": {
-      "android": 774,
-      "gecko": 53
+      "android": 0,
+      "gecko": 0
     }
   },
   "winlite": {
@@ -56,46 +56,46 @@
       "windows": "20.7 MB"
     },
     "downloads": {
-      "windows": 222
+      "windows": 231
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.6": {
-        "windows": 8393
+        "windows": 11032
       },
       "0.8.5": {
-        "windows": 573
+        "windows": 595
       },
       "limo": {
-        "windows": 85
+        "windows": 115
       },
       "0.8.4": {
-        "windows": 119532
+        "windows": 119836
       },
       "0.8.3": {
-        "windows": 2773
+        "windows": 2776
       },
       "0.8.2": {
-        "windows": 197399
+        "windows": 197570
       },
       "0.8.1": {
-        "windows": 2134
+        "windows": 2138
       },
       "cielo-main-2ac1f62": {
         "windows": 18
       },
       "0.8.0": {
-        "windows": 11892
+        "windows": 11893
       },
       "cielo": {
-        "windows": 1074
+        "windows": 1076
       },
       "0.7.29": {
-        "windows": 78127
+        "windows": 78132
       },
       "0.7.28": {
-        "windows": 69830
+        "windows": 69841
       },
       "0.7.27": {
         "windows": 55844
@@ -110,7 +110,7 @@
         "windows": 9569
       },
       "0.7.23": {
-        "windows": 96734
+        "windows": 96743
       },
       "cielo-claude-nifty-bardeen-wvna8s-dc7c665": {
         "windows": 774
@@ -122,13 +122,13 @@
         "windows": 911
       },
       "0.7.22": {
-        "windows": 80983
+        "windows": 80984
       },
       "0.7.21": {
         "windows": 94633
       },
       "0.7.20": {
-        "windows": 79880
+        "windows": 79888
       },
       "0.7.19": {
         "windows": 42712
@@ -143,7 +143,7 @@
         "windows": 17314
       },
       "0.7.15": {
-        "windows": 7994
+        "windows": 7995
       },
       "0.7.13": {
         "windows": 29602
@@ -360,12 +360,16 @@
       }
     },
     "lite": {
+      "3.0.0": {
+        "android": 0,
+        "gecko": 0
+      },
       "2.7.0": {
-        "android": 774,
-        "gecko": 53
+        "android": 933,
+        "gecko": 56
       },
       "2.6.0": {
-        "android": 665,
+        "android": 687,
         "gecko": 81
       },
       "2.5.0": {
@@ -389,7 +393,7 @@
         "gecko": 16
       },
       "2.3.5": {
-        "android": 841,
+        "android": 842,
         "gecko": 132
       },
       "2.3.4": {
@@ -397,7 +401,7 @@
         "gecko": 16
       },
       "2.3.3": {
-        "android": 608,
+        "android": 609,
         "gecko": 82
       },
       "2.3.2": {
@@ -469,7 +473,7 @@
         "gecko": 20
       },
       "1.3.1": {
-        "android": 824,
+        "android": 826,
         "gecko": 315
       },
       "1.3.0": {
@@ -570,6 +574,9 @@
       }
     },
     "winlite": {
+      "0.0.8": {
+        "windows": 231
+      },
       "0.0.7": {
         "windows": 4
       },
