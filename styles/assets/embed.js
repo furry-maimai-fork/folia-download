@@ -3,8 +3,10 @@
 (() => {
   const ONLINE_URL = 'https://www.bilibili.com/toy/foila';
   const CLOUD_URL = 'https://api.folia-ce.cn/stage';
-  const MARKET_URL = 'https://folium-compound.cielaniska.top';
-  const QA_URL = 'qa.html?embed=1';
+  const inlineGuide = document.querySelector('[data-guide-clip]');
+  let guideTime = 0;
+  let guideHeld = false;
+  const isGuide = value => value === 'qa' || value === 'demo';
 
   const root = document.createElement('div');
   root.className = 'embed-browser';
@@ -28,20 +30,8 @@
     </div>`;
   document.body.appendChild(root);
 
-  // The main header's hamburger can be pushed out of the viewport once the
-  // 15px text floor widens the nav. Keep a dedicated, always-reachable control
-  // on phones and delegate to the original toggle.
-  const mobileToggle = document.createElement('button');
-  mobileToggle.className = 'mobile-menu-fixed';
-  mobileToggle.type = 'button';
-  mobileToggle.setAttribute('aria-label', '打开菜单');
-  mobileToggle.innerHTML = '<span></span><span></span>';
-  document.body.appendChild(mobileToggle);
-  mobileToggle.addEventListener('click', () => {
-    document.querySelector('[data-menu-toggle]')?.click();
-  });
-
-  const frame = root.querySelector('[data-embed-frame]');
+  let frame = root.querySelector('[data-embed-frame]');
+  let revision = 0;
   const modsBox = root.querySelector('[data-embed-mods]');
   const loading = root.querySelector('[data-embed-loading]');
   const titleEl = root.querySelector('[data-embed-title]');
@@ -51,67 +41,17 @@
   const closeBtn = root.querySelector('[data-embed-close]');
   const reloadBtn = root.querySelector('[data-embed-reload]');
   let mode = '';
-  let modsLoaded = false;
-  let modsLoading = false;
-  let activeSection = 'download';
+  let market;
+  const page = [...document.querySelectorAll('body > main, body > footer')];
+  function leaveMarket() {
+    if (mode !== 'mods') return;
+    market.suspend();
+    page.forEach(node => { node.inert = false; });
+  }
+  const setNavActive = value => document.dispatchEvent(new CustomEvent('folia:embed', { detail: value }));
   let lastFocus = null;
 
   root.inert = true;
-
-  const navLinks = Array.from(document.querySelectorAll('.nav-links a, .mobile-nav a'));
-  const sectionIds = ['download', 'interface', 'styles', 'features', 'mods', 'versions'];
-  const hrefForMode = (value) => {
-    if (value === 'online') return 'bilibili.com/toy/foila';
-    if (value === 'cloud') return 'api.folia-ce.cn/stage';
-    if (value === 'qa') return 'qa.html';
-    if (value === 'mods') return 'folium-compound.cielaniska.top';
-    if (value) return `#${value}`;
-    return '';
-  };
-  const setNavActive = (value) => {
-    const wanted = hrefForMode(value);
-    navLinks.forEach((link) => {
-      const href = link.getAttribute('href') || '';
-      const matches = Boolean(wanted) && (href.includes(wanted)
-        || (value === 'mods' && href.includes('#mods')));
-      link.classList.toggle('is-active', matches);
-    });
-  };
-
-  const initNav = () => {
-    if (!navLinks.length) return;
-    setNavActive(activeSection);
-    const sections = sectionIds
-      .map(id => document.getElementById(id))
-      .filter(Boolean);
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        if (mode) return;
-        const visible = entries
-          .filter(entry => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target?.id) {
-          activeSection = visible.target.id;
-          setNavActive(activeSection);
-        }
-      }, { rootMargin: '-25% 0px -55% 0px', threshold: [0.12, 0.3, 0.6] });
-      sections.forEach(section => observer.observe(section));
-    }
-    navLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        const href = link.getAttribute('href') || '';
-        if (href.startsWith('#')) {
-          activeSection = href.slice(1);
-          if (!mode) setNavActive(activeSection);
-        }
-      });
-    });
-  };
-  initNav();
-
-  const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
-  }[c]));
 
   const setLoading = (on) => {
     loading.classList.toggle('is-hidden', !on);
@@ -124,23 +64,45 @@
       && !href.includes('/downloads/')
       && !href.includes('/previews/')) return 'mods';
     if (href.includes('api.folia-ce.cn/stage')) return 'cloud';
-    if (/(^|\/)qa\.html(?:[?#]|$)/.test(href)) return 'qa';
+    if (/(^|\/)qa\.html(?:[?#]|$)/.test(href))
+      return new URL(href, document.baseURI).searchParams.has('demo') ? 'demo' : 'qa';
     return '';
   };
 
+  // Keep the loading cover until the *current* document has a painted
+  // frame. Neither an old URL nor about:blank can dismiss a new cover.
+  const navigate = (url) => {
+    const turn = ++revision;
+    const next = frame.cloneNode(false);
+    next.hidden = false;
+    next.removeAttribute('src');
+    setLoading(true);
+    note.classList.remove('is-hidden');
+    next.addEventListener('load', () => {
+      if (revision !== turn) return;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (revision !== turn || frame !== next) return;
+        setLoading(false);
+        note.classList.add('is-hidden');
+      }));
+    }, { once: true });
+    next.src = url;
+    frame.replaceWith(next);
+    frame = next;
+  };
+
   const showFrame = (nextMode, url) => {
+    leaveMarket();
+    delete root.dataset.marketOpen;
     mode = nextMode;
     modsBox.hidden = true;
-    frame.hidden = false;
-    frame.src = url;
-    loading.classList.remove('is-hidden');
-    note.classList.remove('is-hidden');
-    titleEl.textContent = nextMode === 'online' ? '在线体验' : nextMode === 'cloud' ? '云缓存' : nextMode === 'qa' ? 'QA 问答' : '模组市场';
-    domainEl.textContent = url.replace(/^https?:\/\//, '').replace(/\?.*$/, '');
-    external.href = url;
+    navigate(url);
+    const titles = { online:'在线体验', cloud:'云缓存', demo:'实机演示', qa:'常见问题' };
+    titleEl.textContent = window.__siteI18n.translate(titles[nextMode]);
+    domainEl.textContent = isGuide(nextMode) ? 'Folia Lite' : url.replace(/^https?:\/\//, '').replace(/\?.*$/, '');
+    external.href = isGuide(nextMode) ? url.replace('embed=1&', '') : url;
     external.hidden = false;
     reloadBtn.hidden = false;
-    lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     root.inert = false;
     document.body.classList.add('embed-open');
     root.classList.add('is-open');
@@ -151,150 +113,115 @@
   const closeMobileMenu = () => {
     document.body.classList.remove('nav-open');
     document.querySelector('[data-menu-toggle]')?.setAttribute('aria-expanded', 'false');
-    document.querySelector('[data-mobile-nav]')?.setAttribute('aria-hidden', 'true');
+    const menu = document.querySelector('[data-mobile-nav]');
+    if (menu) {
+      menu.inert = true;
+      menu.setAttribute('aria-hidden','true');
+    }
   };
 
-  const open = (nextMode) => {
+  const open = (nextMode, start = 0) => {
+    if (!mode) lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     closeMobileMenu();
+    root.querySelector('.embed-body').scrollTop = 0;
     if (nextMode === 'mods') {
+      if (mode === 'mods') return;
+      ++revision;
       mode = 'mods';
+      root.dataset.marketOpen = '';
       frame.hidden = true;
       frame.src = 'about:blank';
       modsBox.hidden = false;
-      titleEl.textContent = '社区模组';
-      domainEl.textContent = 'FOLIUM COMPOUND';
-      external.href = MARKET_URL;
-      external.hidden = false;
-      reloadBtn.hidden = true;
       note.classList.add('is-hidden');
-      lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       root.inert = false;
       document.body.classList.add('embed-open');
       root.classList.add('is-open');
       root.setAttribute('aria-hidden', 'false');
-      setNavActive('mods');
-      loadMods();
+      setLoading(false);
+      setNavActive(mode);
+      if (!market) market = window.createFoliaMarket(modsBox, close);
+      market.open();
+      page.forEach(node => { node.inert = true; });
       return;
     }
-    const url = nextMode === 'online' ? ONLINE_URL : nextMode === 'cloud' ? CLOUD_URL : QA_URL;
-    showFrame(nextMode, url);
+    if (isGuide(nextMode)) {
+      guideTime = start;
+      guideHeld = false;
+      const params = new URLSearchParams({
+        embed: '1', theme: document.documentElement.dataset.theme, lang: window.__siteI18n.lang,
+      });
+      if (nextMode === 'demo') params.set('demo', '1');
+      if (start) params.set('t', start.toFixed(3));
+      showFrame(nextMode, 'qa.html?' + params);
+    } else {
+      showFrame(nextMode, nextMode === 'online' ? ONLINE_URL : CLOUD_URL);
+    }
   };
 
   const close = () => {
+    if (!mode) return;
+    const turn = ++revision;
     const returnTo = lastFocus;
+    if (isGuide(mode)) {
+      frame.contentWindow?.postMessage({ foliaGuide: 'suspend' }, '*');
+      if (mode === 'demo' && inlineGuide?.readyState >= 1 && !inlineGuide.error) {
+        inlineGuide.toggleAttribute('data-held',guideHeld);
+        inlineGuide.currentTime = Math.min(guideTime, inlineGuide.duration);
+      }
+    }
+    leaveMarket();
     root.classList.remove('is-open');
     // aria-hidden must not hide a focused descendant. Move focus back to the
     // element that opened the panel before the panel becomes hidden.
-    if (returnTo && returnTo.isConnected && !root.contains(returnTo)) returnTo.focus();
-    else document.querySelector('.nav-links a')?.focus();
+    if (returnTo && returnTo.isConnected && !root.contains(returnTo) && !returnTo.closest('[inert],dialog:not([open])')) returnTo.focus({preventScroll:true});
+    else document.querySelector('.brand')?.focus({preventScroll:true});
     root.setAttribute('aria-hidden', 'true');
     root.inert = true;
     document.body.classList.remove('embed-open');
-    frame.src = 'about:blank';
     mode = '';
-    setNavActive(activeSection);
+    setNavActive('');
+    // Keep the frame visible until its last exposed strip leaves the page.
+    const settle = root.getAnimations().map(anim=>anim.finished);
+    Promise.allSettled(settle).then(()=>{
+      if (turn === revision && !mode) frame.src='about:blank';
+    });
   };
 
-  frame.addEventListener('load', () => {
-    setLoading(false);
-    note.classList.add('is-hidden');
+  reloadBtn.addEventListener('click', () => {
+    if (mode && mode !== 'mods') navigate(frame.getAttribute('src'));
   });
   closeBtn.addEventListener('click', close);
+  window.addEventListener('message', event => {
+    if (event.source !== frame.contentWindow || !isGuide(mode)) return;
+    const data = event.data;
+    if (Number.isFinite(data?.foliaGuideTime)) guideTime = Math.max(0, data.foliaGuideTime);
+    if (typeof data?.foliaGuideHeld === 'boolean') guideHeld = data.foliaGuideHeld;
+    if (data?.foliaGuide === 'close') close();
+  });
+  document.addEventListener('folia:language', () => {
+    if (isGuide(mode)) frame.contentWindow?.postMessage({ foliaLanguage: window.__siteI18n.lang }, '*');
+  });
   external.addEventListener('click', (event) => {
-    if (mode === 'mods') return;
     // Let the real link open outside; this is the explicit fallback.
     event.stopPropagation();
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && root.classList.contains('is-open')) close();
+    if (event.key !== 'Escape' || event.defaultPrevented || event.isComposing || event.repeat || !mode) return;
+    if (document.body.classList.contains('nav-open')) return;
+    if (mode === 'mods' && market.back()) return;
+    close();
   });
 
   root.addEventListener('click', (event) => {
     if (event.target === root) close();
   });
 
-  /* Mod market rendered in-page: the market's CSP forbids iframe embedding. */
-  const loadMods = async () => {
-    if (modsLoaded || modsLoading) return;
-    modsLoading = true;
-    modsBox.innerHTML = '<div class="embed-mod-error">正在读取模组目录…</div>';
-    try {
-      const response = await fetch(`${MARKET_URL}/catalog.json`, { cache: 'no-store' });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const data = await response.json();
-      const catalog = Array.isArray(data?.mods) ? data.mods : [];
-      if (!catalog.length) throw new Error('empty catalog');
-      modsLoaded = true;
-      renderMods(catalog);
-    } catch {
-      modsBox.innerHTML = `<div class="embed-mod-error">模组目录暂时不可用。<a href="${MARKET_URL}" target="_blank" rel="noreferrer">在新窗口打开</a></div>`;
-    } finally {
-      modsLoading = false;
-    }
-  };
-
-  const renderMods = (catalog) => {
-    const categories = ['全部', ...Array.from(new Set(catalog.map(mod => mod.category).filter(Boolean)))];
-    modsBox.innerHTML = `
-      <div class="embed-mods-head">
-        <div><h2>社区模组</h2><p>来自 Folium Compound 的只读目录；下载仍由浏览器接管。</p></div>
-        <span class="embed-mods-count">${catalog.length} 个模组</span>
-      </div>
-      <div class="embed-mods-toolbar">
-        <input class="embed-search" data-mod-search type="search" placeholder="搜索模组 / 作者 / 分类">
-        <div data-mod-chips>${categories.map((category, index) => `<button class="embed-chip${index === 0 ? ' is-active' : ''}" type="button" data-mod-category="${esc(category)}">${esc(category)}</button>`).join('')}</div>
-      </div>
-      <div class="embed-mod-grid" data-mod-grid></div>`;
-    const grid = modsBox.querySelector('[data-mod-grid]');
-    const search = modsBox.querySelector('[data-mod-search]');
-    const chips = modsBox.querySelector('[data-mod-chips]');
-    let category = '全部';
-
-    const paint = () => {
-      const query = String(search.value || '').trim().toLowerCase();
-      const filtered = catalog.filter(mod => {
-        const name = String(mod.name || '').toLowerCase();
-        const author = String(mod.owner?.login || mod.author || '').toLowerCase();
-        const cat = String(mod.category || '');
-        return (category === '全部' || cat === category)
-          && (!query || name.includes(query) || author.includes(query) || cat.toLowerCase().includes(query));
-      });
-      grid.innerHTML = filtered.length ? filtered.map(modCard).join('') : '<div class="embed-mod-empty">没有匹配的模组。</div>';
-    };
-
-    chips.addEventListener('click', (event) => {
-      const button = event.target.closest('[data-mod-category]');
-      if (!button) return;
-      category = button.dataset.modCategory;
-      chips.querySelectorAll('[data-mod-category]').forEach(el => el.classList.toggle('is-active', el === button));
-      paint();
-    });
-    search.addEventListener('input', paint);
-    paint();
-  };
-
-  const modCard = (mod) => {
-    const preview = mod.preview?.url ? `${MARKET_URL}${mod.preview.url}` : '';
-    const download = mod.download?.url ? `${MARKET_URL}${mod.download.url}` : '';
-    const owner = mod.owners?.[0]?.login || mod.owner?.login || mod.author || '社区';
-    return `
-      <article class="embed-mod-card">
-        ${preview ? `<img class="embed-mod-image" src="${esc(preview)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '<div class="embed-mod-image"></div>'}
-        <div class="embed-mod-body">
-          <strong class="embed-mod-name">${esc(mod.name || mod.id)}</strong>
-          <span class="embed-mod-meta">${esc(owner)} · ${esc(mod.version || '')}</span>
-          <span class="embed-mod-desc">${esc(mod.description || '')}</span>
-          <div class="embed-mod-foot"><span class="embed-mod-meta">${esc(mod.category || '')}</span>${download ? `<a class="embed-mod-download" href="${esc(download)}" download>下载</a>` : ''}</div>
-        </div>
-      </article>`;
-  };
-
   document.addEventListener('click', (event) => {
     const anchor = event.target.closest('a[href]');
     if (!anchor || anchor.closest('[data-embed-browser]')) return;
     const href = anchor.getAttribute('href') || '';
-    if (mode && anchor.closest('.nav-links, .mobile-nav') && href.startsWith('#')) {
+    if (mode && anchor.closest('.site-header, .mobile-nav') && href.startsWith('#')) {
       // Section nav is the way back from an embedded view.
       close();
       return;
@@ -303,14 +230,15 @@
     if (!nextMode) return;
     // QA links are in-page switches too; direct qa.html remains available.
     event.preventDefault();
-    open(nextMode);
+    const resume = anchor.classList.contains('guide-phone') && inlineGuide && !inlineGuide.ended;
+    open(nextMode, resume ? inlineGuide.currentTime : 0);
   });
 
   window.FoliaEmbed = { open, close };
 
-  // Optional deep link for testing/sharing: index.html?embed=online|cloud|mods|qa
+  // Optional deep link for sharing a particular in-page view.
   const initial = new URLSearchParams(location.search).get('embed');
-  if (initial && ['online', 'cloud', 'mods', 'qa'].includes(initial)) {
+  if (initial && ['online', 'cloud', 'mods', 'qa', 'demo'].includes(initial)) {
     window.setTimeout(() => open(initial), 250);
   }
 })();

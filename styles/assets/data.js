@@ -213,12 +213,12 @@ window.FOLIA = (() => {
   };
 
   const platformMeta = {
-    windows: { label: 'Windows', detail: 'Windows 10 / 11 · x64', file: '安装包 .exe', icon: 'windows' },
-    macos: { label: 'macOS', detail: 'Apple Silicon · arm64', file: '磁盘映像 .dmg', icon: 'apple' },
-    linux: { label: 'Linux', detail: 'Debian / Ubuntu · amd64', file: '软件包 .deb', icon: 'linux' },
+    windows: { label: 'Windows', detail: 'Windows 10 / 11 x64', file: '安装包 .exe', icon: 'windows' },
+    macos: { label: 'macOS', detail: 'Apple Silicon arm64', file: '磁盘映像 .dmg', icon: 'apple' },
+    linux: { label: 'Linux', detail: 'Debian / Ubuntu amd64', file: '软件包 .deb', icon: 'linux' },
     android: { label: 'Android', detail: 'Android 9 及以上', file: '安装包 .apk', icon: 'android' },
     ios: {
-      label: 'iOS', detail: 'iOS 15+ · arm64 · 未签名实验包', file: '未签名安装包 .ipa',
+      label: 'iOS', detail: 'iOS 15+ arm64 未签名实验包', file: '未签名安装包 .ipa',
       icon: 'apple', available: true, experimental: true,
     },
     harmony: { label: 'HarmonyOS', detail: '暂无发行版', file: '暂无安装包', icon: 'harmony', available: false },

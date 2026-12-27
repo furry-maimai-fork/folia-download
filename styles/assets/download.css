@@ -3,10 +3,9 @@ body.dlm-open { overflow: hidden; }
 .dlm {
   position: fixed; inset: 0; z-index: 130;
   display: grid; place-items: center; padding: 24px;
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.2s ease;
+  visibility:hidden; pointer-events:none;
 }
-.dlm.is-open { opacity: 1; pointer-events: auto; }
+.dlm.is-open { visibility:visible; pointer-events:auto; }
 .dlm-backdrop {
   position: absolute; inset: 0;
   background: rgba(17, 24, 39, 0.42);
@@ -27,7 +26,7 @@ body.dlm-open { overflow: hidden; }
   position: absolute; right: 18px; top: 18px;
   width: 34px; height: 34px; border-radius: 50%;
   border: 1px solid rgba(17, 24, 39, 0.14);
-  background: #ffffff; transition: 0.16s;
+  background: #ffffff; transition:transform .28s var(--ease);
 }
 .dlm-close span {
   position: absolute; left: 10px; right: 10px; top: 16px;
@@ -66,11 +65,11 @@ body.dlm-open { overflow: hidden; }
   display: grid; grid-template-columns: 18px minmax(0, 1fr) auto 8px;
   align-items: center; gap: 10px; min-height: 62px; padding: 9px 10px;
   border-bottom: 1px solid rgba(17, 24, 39, 0.08);
-  border-radius: 9px; cursor: pointer; transition: background 0.15s;
+  border-radius: 9px; cursor: pointer; transition:transform .28s var(--ease);
 }
 .dlm-line:hover { background: #f7f7f8; }
 .dlm-line.is-selected { background: #f2f2f3; }
-.dlm-line.is-unavailable { cursor: default; opacity: 0.5; }
+.dlm-line.is-unavailable { cursor:default; color:var(--muted); }
 .dlm-line input { accent-color: #171717; width: 15px; height: 15px; }
 .dlm-line-main { min-width: 0; }
 .dlm-line-main b { display: block; font-size: 15px; font-weight: 600; color: var(--ink); }
@@ -96,13 +95,13 @@ body.dlm-open { overflow: hidden; }
 .dlm-actions { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 20px; }
 .dlm-confirm,
 .dlm-ghost {
-  height: 44px; padding: 0 20px; border-radius: 999px;
+  min-height: 44px; padding: 8px 20px; border-radius: 999px; line-height:1.3;
   font-family: var(--sans); font-size: 14px; font-weight: 600;
-  transition: 0.16s;
+  transition:transform .28s var(--ease);
 }
 .dlm-confirm { background: #171717; color: #ffffff; border: 1px solid #171717; }
 .dlm-confirm:hover:not(:disabled) { background: #2b2b2b; }
-.dlm-confirm:disabled { opacity: 0.42; cursor: wait; }
+.dlm-confirm:disabled { color:var(--muted); background:var(--soft); cursor:wait; }
 .dlm-ghost { background: #ffffff; color: var(--ink); border: 1px solid rgba(17, 24, 39, 0.18); }
 .dlm-ghost:hover { border-color: #171717; }
 .dlm-direct {
@@ -149,5 +148,7 @@ body.dlm-open { overflow: hidden; }
   .dlm-lines { max-height: 260px; }
   .dlm-line { min-height: 58px; padding: 8px 6px; }
   .dlm-actions { position: sticky; bottom: -20px; padding: 12px 0 4px; background: #ffffff; }
-  .dlm-confirm, .dlm-ghost { flex: 1; }
+  .dlm-actions { align-items: stretch; }
+  .dlm-confirm, .dlm-ghost { flex: 1; padding-inline:12px; }
+  .dlm-actions .dlm-confirm { flex-grow:1.6; }
 }
