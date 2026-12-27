@@ -76,40 +76,45 @@
         return normalizePunctuation(replaceBrands(out, table));
     }
 
-    function applyTextNode(node) {
-        var raw = node.nodeValue;
-        if (!raw || !/[\u4e00-\u9fff]/.test(raw)) return;
-        var original = originals.get(node);
-        if (original === undefined) {
-            original = raw;
-            originals.set(node, raw);
-        }
-        var key = original.trim();
-        if (!key) return;
-        var out = translate(key);
-        node.nodeValue = original.replace(key, out);
+    // Re-render the saved source, never the previous translation. Dynamic
+    // strings replace their source the moment the application rewrites them.
+    function localized(raw, saved) {
+        if (!raw) return null;
+        if (saved && raw === saved.output && lang === saved.lang) return saved;
+        var source = saved && raw === saved.output ? saved.source : raw;
+        if (!/[\u4e00-\u9fff]/.test(source)) return null;
+        var key = source.trim();
+        var output = lang === 'zh-CN' ? source : source.replace(key, translate(key));
+        return { source:source, output:output, lang:lang };
     }
-
+    function applyTextNode(node) {
+        var value = localized(node.nodeValue, originals.get(node));
+        if (!value) return;
+        originals.set(node,value);
+        if (node.nodeValue !== value.output) node.nodeValue = value.output;
+    }
     function applyElementAttributes(element) {
-        var attrs = ['placeholder', 'aria-label', 'title', 'alt'];
+        var attrs = ['placeholder','aria-label','title','alt'];
         var saved = attrOriginals.get(element);
-        for (var i = 0; i < attrs.length; i += 1) {
-            var name = attrs[i];
-            var value = element.getAttribute(name);
-            if (!value || !/[\u4e00-\u9fff]/.test(value)) continue;
+        for (var i=0; i<attrs.length; i++) {
+            var name = attrs[i], raw = element.getAttribute(name);
+            var value = localized(raw,saved && saved[name]);
+            if (!value) continue;
             if (!saved) saved = {};
-            if (saved[name] === undefined) saved[name] = value;
-            var key = saved[name].trim();
-            var out = translate(key);
-            element.setAttribute(name, saved[name].replace(key, out));
+            saved[name] = value;
+            if (raw !== value.output) element.setAttribute(name,value.output);
         }
-        if (saved) attrOriginals.set(element, saved);
+        if (saved) attrOriginals.set(element,saved);
     }
 
     function walk(root) {
         if (!root) return;
-        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        // The market localizes its controls itself. Keep publisher text intact
+        // and avoid walking the complete catalog while a cover is moving.
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, {
             acceptNode: function (node) {
+                if (node.nodeType === 1)
+                    return node.hasAttribute('data-market') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_SKIP;
                 var parent = node.parentElement;
                 if (!parent) return NodeFilter.FILTER_REJECT;
                 var tag = parent.tagName;
@@ -120,8 +125,9 @@
         var node;
         while ((node = walker.nextNode())) applyTextNode(node);
         if (root.querySelectorAll) {
-            var elements = root.querySelectorAll('*');
-            for (var i = 0; i < elements.length; i += 1) applyElementAttributes(elements[i]);
+            var elements = root.querySelectorAll('[aria-label],[title],[placeholder],[alt]');
+            for (var i = 0; i < elements.length; i += 1)
+                if (!elements[i].closest('[data-market]')) applyElementAttributes(elements[i]);
         }
     }
 
@@ -139,7 +145,7 @@
     function closeSwitch(wrap) {
         var menu = wrap.querySelector('.lang-menu');
         var button = wrap.querySelector('.lang-button');
-        if (menu) menu.hidden = true;
+        if (menu) menu.inert = true;
         if (button) button.setAttribute('aria-expanded', 'false');
         wrap.classList.remove('open');
     }
@@ -173,6 +179,8 @@
         if (observer) observer.disconnect();
         try {
             walk(document.body);
+            var title = document.body.dataset.pageTitle || 'Folia 歌词动画播放器';
+            document.title = lang === 'zh-CN' ? title : translate(title);
             updateSwitches();
         } finally {
             applying = false;
@@ -184,6 +192,7 @@
         try { localStorage.setItem(STORAGE_KEY, preference); } catch (_) {}
         lang = preference === 'system' ? detectSystem() : normalize(preference);
         apply();
+        document.dispatchEvent(new CustomEvent('folia:language', { detail:lang }));
     }
 
     function makeSwitch() {
@@ -198,7 +207,7 @@
         var menu = document.createElement('div');
         menu.className = 'lang-menu';
         menu.setAttribute('role', 'listbox');
-        menu.hidden = true;
+        menu.inert = true;
         for (var i = 0; i < OPTIONS.length; i += 1) {
             var option = document.createElement('button');
             option.type = 'button';
@@ -208,18 +217,18 @@
             option.setAttribute('data-label', OPTIONS[i][1]);
             option.innerHTML = '<span data-option-label></span>' + ICON_CHECK;
             option.addEventListener('click', function () {
-                try { localStorage.setItem(STORAGE_KEY, this.getAttribute('data-lang')); } catch (_) {}
-                // 重新载入后从中文原文重新套用目标语言，避免在已翻译的节点上反复替换。
-                window.location.reload();
+                setLanguage(this.getAttribute('data-lang'));
+                closeSwitch(wrap);
+                button.focus({preventScroll:true});
             });
             menu.appendChild(option);
         }
         button.addEventListener('click', function (event) {
             event.stopPropagation();
-            var open = menu.hidden;
+            var open = !wrap.classList.contains('open');
             var all = document.querySelectorAll('.lang-switch');
             for (var k = 0; k < all.length; k += 1) closeSwitch(all[k]);
-            menu.hidden = !open;
+            menu.inert = !open;
             button.setAttribute('aria-expanded', String(open));
             wrap.classList.toggle('open', open);
         });
@@ -242,6 +251,19 @@
 
     function init() {
         lang = savedPreference() === 'system' ? detectSystem() : normalize(savedPreference());
+        // The local guide may run in a separate file: storage scope.
+        if (document.body.classList.contains('qa-page')) {
+            var requested = new URLSearchParams(location.search).get('lang');
+            if (LANGS.indexOf(requested) >= 0) lang = requested;
+            apply();
+            window.addEventListener('message', function(event) {
+                if (event.source !== window.parent || LANGS.indexOf(event.data?.foliaLanguage) < 0) return;
+                lang = event.data.foliaLanguage;
+                apply();
+                document.dispatchEvent(new CustomEvent('folia:language', {detail:lang}));
+            });
+            return;
+        }
         mountSwitches();
         apply();
         document.addEventListener('click', function (event) {
@@ -255,8 +277,11 @@
             var switches = document.querySelectorAll('.lang-switch');
             for (var i = 0; i < switches.length; i += 1) closeSwitch(switches[i]);
         });
-        observer = new MutationObserver(function () {
-            if (applying) return;
+        observer = new MutationObserver(function (records) {
+            if (applying || lang === 'zh-CN') return;
+            if (records.every(function(r) {
+                return (r.target.nodeType === 1 ? r.target : r.target.parentElement)?.closest('[data-embed-mods]');
+            })) return;
             window.clearTimeout(observer._timer);
             observer._timer = window.setTimeout(apply, 40);
         });
@@ -266,5 +291,5 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
 
-    window.__siteI18n = { get lang() { return lang; }, setLanguage: setLanguage, apply: apply, dict: DICT };
+    window.__siteI18n = { get lang() { return lang; }, translate: translate, setLanguage: setLanguage, apply: apply, dict: DICT };
 })();

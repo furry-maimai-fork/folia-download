@@ -2,40 +2,38 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="description" content="Folia 下载中心：自动识别系统，直接下载最新版桌面端与安卓精简版，支持历史版本与社区模组。" />
 <meta name="theme-color" content="#f4f4f0" />
-<meta property="og:title" content="Folia · 下载中心" />
+<meta property="og:title" content="Folia 歌词动画播放器" />
 <meta property="og:description" content="自动识别系统，直接下载 Folia 最新桌面版与安卓精简版，支持历史版本与社区模组。" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://dl.folia-ce.cn/" />
 <link rel="canonical" href="https://dl.folia-ce.cn/" />
-<title>Folia · 下载中心</title>
+<title>Folia 歌词动画播放器</title>
 <link rel="icon" type="image/svg+xml" href="styles/assets/favicon.svg" />
+<link rel="preload" as="image" href="styles/assets/style-ribbon.webp" />
 <link rel="stylesheet" href="styles/assets/site.css" />
 <link rel="stylesheet" href="styles/assets/group.css" />
 <link rel="stylesheet" href="styles/assets/embed.css" />
-<link rel="stylesheet" href="styles/assets/official.css" />
 <link rel="stylesheet" href="styles/assets/download.css" />
 <link rel="stylesheet" href="styles/assets/ios-warning.css" />
 <link rel="stylesheet" href="styles/assets/i18n.css" />
+<link rel="stylesheet" href="styles/assets/folio.css">
+<link rel="stylesheet" href="styles/assets/gallery.css">
+<link rel="stylesheet" href="styles/assets/market.css">
 <script>
-  (function () {
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('motion-ready');
-      window.setTimeout(function () {
-        if (!document.documentElement.hasAttribute('data-motion-init')) {
-          document.documentElement.classList.add('motion-fallback');
-        }
-      }, 3500);
-    }
+  (() => {
+    let mode;
+    try { mode = localStorage.getItem('folia-appearance') } catch {}
+    document.documentElement.dataset.theme = mode || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
   })();
 </script>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
-<div class="scroll-progress" data-progress aria-hidden="true"></div>
-<noscript><style>[data-fly]{opacity:1!important;translate:none!important;scale:1!important;filter:none!important}</style></noscript>
+
+
 
 <svg class="sprite" aria-hidden="true">
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4L11 13.6V4a1 1 0 0 1 1-1ZM4 19a1 1 0 0 1 1-1h14a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Z"/></symbol>
@@ -47,136 +45,170 @@
   <symbol id="i-linux" viewBox="0 0 24 24"><path d="M12 2c-2.1 0-3.4 1.6-3.4 3.8 0 1.5.4 2.7.1 3.9-.5 1.8-2.2 3.3-2.7 5.2-.3 1.2 0 2.5 1 3.2.8.6 1.8.8 2.9.8.9 0 1.7-.2 2.1-.2s1.2.2 2.1.2c1.1 0 2.1-.2 2.9-.8 1-.7 1.3-2 1-3.2-.5-1.9-2.2-3.4-2.7-5.2-.3-1.2.1-2.4.1-3.9C15.4 3.6 14.1 2 12 2Zm-1.5 3.1c.3 0 .5.4.5.8s-.2.8-.5.8-.5-.4-.5-.8.2-.8.5-.8Zm3 0c.3 0 .5.4.5.8s-.2.8-.5.8-.5-.4-.5-.8.2-.8.5-.8ZM12 8.1c.7 0 1.3.4 1.3.8 0 .4-.6.9-1.3.9s-1.3-.5-1.3-.9c0-.4.6-.8 1.3-.8Zm-3.9 7.2c.3-.1.6 0 .8.2.5.5 1.3 1.1 3.1 1.1s2.6-.6 3.1-1.1c.2-.2.5-.3.8-.2.3.1.4.4.3.7-.4 1.2-2 2.4-4.2 2.4s-3.8-1.2-4.2-2.4c-.1-.3 0-.6.3-.7Z"/></symbol>
   <symbol id="i-android" viewBox="0 0 24 24"><path d="M6.3 8.2h11.4v8.1c0 .8-.6 1.4-1.4 1.4h-.6v2.1c0 .6-.5 1.1-1.1 1.1s-1.1-.5-1.1-1.1v-2.1h-2.9v2.1c0 .6-.5 1.1-1.1 1.1s-1.1-.5-1.1-1.1v-2.1h-.6c-.8 0-1.4-.6-1.4-1.4V8.2Zm9.9-1.3H7.8c.2-1.2 1-2.2 2-2.8l-.8-1.6c-.1-.2 0-.4.2-.5.2-.1.4 0 .5.2l.8 1.6c.5-.2 1-.3 1.5-.3s1.1.1 1.5.3l.8-1.6c.1-.2.3-.3.5-.2.2.1.3.3.2.5l-.8 1.6c1 .6 1.8 1.6 2 2.8ZM9.6 5.7c.2 0 .4.2.4.4s-.2.4-.4.4-.4-.2-.4-.4.2-.4.4-.4Zm4.8 0c.2 0 .4.2.4.4s-.2.4-.4.4-.4-.2-.4-.4.2-.4.4-.4ZM4.1 8.7c.6 0 1.1.5 1.1 1.1v4.3c0 .6-.5 1.1-1.1 1.1S3 14.7 3 14.1V9.8c0-.6.5-1.1 1.1-1.1Zm15.8 0c.6 0 1.1.5 1.1 1.1v4.3c0 .6-.5 1.1-1.1 1.1s-1.1-.5-1.1-1.1V9.8c0-.6.5-1.1 1.1-1.1Z"/></symbol>
   <symbol id="i-harmony" viewBox="0 0 24 24"><path d="M7.5 2h9A2.5 2.5 0 0 1 19 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 19.5v-15A2.5 2.5 0 0 1 7.5 2Zm0 2a.5.5 0 0 0-.5.5v15c0 .3.2.5.5.5h9a.5.5 0 0 0 .5-.5v-15a.5.5 0 0 0-.5-.5h-9Zm2.2 2.6h4.6v2.2h-2.2v2.4h2.2v2.2h-2.2v3.4H9.7V6.6Z"/></symbol>
+  <symbol id="f-moon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.4 14.45A8.8 8.8 0 0 1 9.55 3.6.67.67 0 0 0 8.7 2.8a9.75 9.75 0 1 0 12.5 12.5.67.67 0 0 0-.8-.85Z"/></symbol>
+  <symbol id="f-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></symbol>
+  <symbol id="f-dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V16"/></symbol>
+  <symbol id="f-gallery" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="f-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="f-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="f-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="f-out" viewBox="0 0 24 24"><path d="M6 18 18 6M6.5 6H18v11.5"/></symbol>
+  <symbol id="f-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.4M3 12h.4M3 19h.4"/></symbol>
+  <symbol id="f-shelf" viewBox="0 0 24 24"><rect x="6.5" y="4.5" width="11" height="15" rx="2"/><path d="m3 6-1.5.7v10.6L3 18m18-12 1.5.7v10.6L21 18"/></symbol>
+  <symbol id="f-sort" viewBox="0 0 24 24"><path d="M4 6h16M4 12h11M4 18h6"/></symbol>
+  <symbol id="f-search" viewBox="0 0 24 24"><circle cx="10.3" cy="10.3" r="6.9"/><path d="m15.6 15.6 5.2 5.2"/></symbol>
+  <symbol id="f-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 5a1.5 1.5 0 0 1 2.3-1.3l12 7a1.5 1.5 0 0 1 0 2.6l-12 7A1.5 1.5 0 0 1 6 19Z"/></symbol>
+  <symbol id="f-pause" viewBox="0 0 24 24"><path stroke-width="3.25" d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="f-desktop" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13.5" rx="2"/><path d="M12 17.5V21m-4 0h8"/></symbol>
+  <symbol id="f-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></symbol>
 </svg>
+
 
 <header class="site-header" data-header>
   <div class="nav-inner">
-    <a class="brand" href="#top" aria-label="Folia 下载中心">
-      <img class="brand-mark" src="styles/assets/icon.svg" alt="" width="26" height="26" />
+    <a class="brand" href="#top" aria-label="Folia 首页">
+      <img class="brand-mark" src="styles/assets/icon.svg" alt="" width="32" height="32">
       <span class="brand-name">Folia</span>
-      <span class="brand-tag">下载中心</span>
     </a>
     <nav class="nav-links" aria-label="主导航">
-      <a href="#download">下载</a>
-      <a href="#interface">界面</a>
+      <a href="#top" class="is-active">概览</a>
       <a href="#styles">样式</a>
-      <a href="#features">能力</a>
-      <a href="https://folium-compound.cielaniska.top" target="_blank" rel="noreferrer">模组</a>
-      <a href="#versions">版本</a>
-      <a href="qa.html">QA</a>
-      <a href="https://api.folia-ce.cn/stage" target="_blank" rel="noreferrer">云缓存</a>
-      <a class="nav-online" href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验 <i>↗</i></a>
-      <a href="#join" data-group-open>加群</a>
+      <a href="#interface">界面</a>
+      <a href="#download">下载</a>
+      <a href="#mods">模组</a>
+      <span class="nav-cursor" aria-hidden="true"></span>
     </nav>
     <div class="nav-right">
-      <span class="nav-build"><i></i><b data-live-version>v0.8.4</b><small>stable</small></span>
       <a class="nav-icon" data-repo-link href="https://github.com/chthollyphile/folia-major" target="_blank" rel="noreferrer" aria-label="GitHub">
         <svg><use href="#i-github"/></svg>
       </a>
-      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobileNav" aria-label="打开菜单">
+      <button type="button" class="f-icon appearance" aria-label="切换深浅色" title="切换深浅色" data-theme-switch>
+        <svg class="moon"><use href="#f-moon"/></svg><svg class="sun"><use href="#f-sun"/></svg>
+      </button>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobileNav" aria-label="更多">
         <span></span><span></span>
       </button>
     </div>
   </div>
 </header>
-
-<div class="mobile-nav" id="mobileNav" data-mobile-nav aria-hidden="true">
-  <nav>
-    <a href="#download"><span>01</span>下载</a>
-    <a href="#interface"><span>02</span>界面</a>
-    <a href="#styles"><span>03</span>样式</a>
-    <a href="#features"><span>04</span>能力</a>
-    <a href="https://folium-compound.cielaniska.top" target="_blank" rel="noreferrer"><span>05</span>模组</a>
-    <a href="#versions"><span>06</span>版本</a>
-    <a href="qa.html"><span>07</span>QA</a>
-    <a href="https://api.folia-ce.cn/stage" target="_blank" rel="noreferrer"><span>08</span>云缓存</a>
-    <a href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer"><span>09</span>在线体验 ↗</a>
-    <a href="#join" data-group-open><span>10</span>加群</a>
+<div class="mobile-nav" id="mobileNav" data-mobile-nav aria-hidden="true" inert>
+  <nav aria-label="全部导航">
+    <a class="small-nav" href="#top">概览</a>
+    <a class="small-nav" href="#styles">样式</a>
+    <a class="small-nav" href="#interface">界面</a>
+    <a class="small-nav" href="#download">下载</a>
+    <a class="small-nav" href="#mods">模组</a>
+    <a href="#versions">历史版本</a>
+    <a href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验 <svg class="line-icon"><use href="#f-out"/></svg></a>
+    <a href="https://folium-compound.cielaniska.top" target="_blank" rel="noreferrer">模组市场 <svg class="line-icon"><use href="#f-out"/></svg></a>
+    <a href="https://api.folia-ce.cn/stage" target="_blank" rel="noreferrer">云缓存</a>
+    <a href="https://folia-site.cielaniska.top/guide/" target="_blank" rel="noreferrer">使用指南 <svg class="line-icon"><use href="#f-out"/></svg></a>
+    <a href="qa.html">常见问题</a>
+    <a href="#join" data-group-open>交流群</a>
+    <a class="small-nav" data-repo-link href="https://github.com/chthollyphile/folia-major" target="_blank" rel="noreferrer">GitHub</a>
   </nav>
-  <div class="mobile-nav-foot">
-    <span>Folia 0.8.4</span>
-    <span>AGPL-3.0</span>
-    <a href="#download">下载 ↓</a>
-  </div>
+  <div class="mobile-nav-foot"></div>
 </div>
 
 <main id="main">
-  <section class="hero" id="top" data-hero>
-    <div class="hero-bg" aria-hidden="true">
-      <div class="hero-glow g1"></div>
-      <div class="hero-glow g2"></div>
-      <div class="hero-glow g3"></div>
-      <div class="ghost-line ghost-jp">君の言葉が光る</div>
-      <div class="ghost-line ghost-en">Beyond the void</div>
-      <div class="ghost-line ghost-cn">辞曲新境</div>
-      <span class="geo triangle" style="left:8%;top:20%;--s:54px;--r:12deg;--dx:18px;--dy:-22px;--dur:16s;--delay:-3s"></span>
-      <span class="geo square" style="left:19%;top:12%;--s:48px;--r:-8deg;--dx:-14px;--dy:16px;--dur:13s;--delay:-6s"></span>
-      <span class="geo dots" style="left:31%;top:8%;--s:74px;--o:.5;--dx:12px;--dy:10px;--dur:18s;--delay:-2s"></span>
-      <span class="geo circle" style="right:12%;top:18%;--s:88px;--dx:-20px;--dy:14px;--dur:15s;--delay:-8s"></span>
-      <span class="geo triangle" style="right:5%;top:44%;--s:62px;--r:-18deg;--dx:-12px;--dy:-18px;--dur:14s;--delay:-4s"></span>
-      <span class="geo square" style="left:6%;bottom:20%;--s:58px;--r:14deg;--dx:16px;--dy:-12px;--dur:17s;--delay:-7s"></span>
-      <span class="geo dots" style="right:23%;bottom:12%;--s:64px;--o:.42;--dx:-10px;--dy:18px;--dur:19s;--delay:-1s"></span>
-      <span class="geo circle" style="left:26%;bottom:10%;--s:34px;--dx:8px;--dy:-14px;--dur:12s;--delay:-5s"></span>
-      <span class="orbit orbit-a" aria-hidden="true"><i></i></span>
-      <span class="orbit orbit-b" aria-hidden="true"><i></i></span>
-    </div>
-
-    <div class="hero-inner">
-      <div class="hero-kicker"><span></span>FOLIA · 辞曲新境 · 2026</div>
-      <h1>Folia</h1>
-      <p class="hero-sub">Lyrics player.</p>
-      <p class="hero-cn">歌词动画播放器。</p>
-
-      <div class="hero-dl" data-dl-widget>
-        <div class="hero-detect"><i></i><span data-os-matched>已识别 Windows 64 位</span></div>
-        <div class="hero-actions">
-          <a class="btn btn-primary" data-download href="https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/Folia-Setup-0.8.4.exe">
-            <span data-dl-label>下载 Folia 0.8.4</span>
-            <i><svg><use href="#i-download"/></svg></i>
-          </a>
-          <a class="btn btn-ghost" href="#download">
-            所有版本 <span>↓</span>
-          </a>
-        </div>
-        <div class="hero-meta">
-          <span data-dl-file>安装包 .exe</span><i></i>
-          <span data-dl-size>255.4 MB</span><i></i>
-          <span data-dl-platform>Windows 10 / 11 · x64</span>
-        </div>
-        <p class="hero-unavailable" data-unavailable hidden><span data-unavailable-platform>HarmonyOS</span> 暂无发行版，可以先 <a href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验</a>。</p>
+  <section class="exhibit" id="top" aria-label="Folia">
+    <div class="reader-paper" aria-hidden="true"></div>
+    <div class="exhibit-pin">
+      <div class="exhibit-plane" data-plane>
+        <div class="wall" data-wall role="group" aria-label="歌词样式"></div>
       </div>
-
-      <div class="hero-links">
-        <a class="hero-online" href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验 <span>↗</span></a><span>/</span>
-        <a href="#download">桌面版与精简版</a><span>/</span>
-        <a href="https://folia-site.cielaniska.top/guide/" target="_blank" rel="noreferrer">使用指南</a><span>/</span>
-        <a data-repo-link href="https://github.com/chthollyphile/folia-major" target="_blank" rel="noreferrer">GitHub</a><span>/</span>
-        <button class="hero-group" type="button" data-group-open>交流群</button>
+      <div class="cover" data-cover>
+        <div class="cover-content" data-dl-widget>
+          <span data-dl-size hidden></span>
+          <h1 class="word" aria-label="Folia"><span aria-hidden="true"><i>F</i><i>o</i><i>l</i><i>i</i><i>a</i></span></h1>
+          <p class="descriptor">歌词动画播放器</p>
+          <div class="cover-actions">
+            <a class="action quiet" href="#styles"><svg class="line-icon"><use href="#f-gallery"/></svg>浏览样式</a>
+            <a class="action solid" href="#download" data-download>
+              <svg class="line-icon"><use href="#f-dl"/></svg><span data-dl-label>下载 Folia</span>
+            </a>
+          </div>
+          <p class="cover-platform" data-unavailable hidden>HarmonyOS 暂无发行版</p>
+        </div>
+        <div class="cover-links">
+          <a href="#download">所有版本</a>
+          <a href="#styles" class="f-icon go-down" aria-label="浏览样式"><svg><use href="#f-next"/></svg></a>
+          <a href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验<svg class="line-icon"><use href="#f-out"/></svg></a>
+        </div>
       </div>
+      <div class="wall-tools" data-tools inert>
+        <div class="wall-pick" role="group" aria-label="筛选样式">
+          <button type="button" data-kind="all" aria-pressed="false">全部 <span>56</span></button>
+          <button type="button" data-kind="builtin" aria-pressed="true">内置 <span>18</span></button>
+          <button type="button" data-kind="mod" aria-pressed="false">社区 <span>38</span></button>
+        </div>
+        <div class="wall-actions">
+          <button type="button" class="f-icon" data-motion aria-label="暂停滚动" title="暂停滚动">
+            <svg><use href="#f-pause"/></svg>
+          </button>
+          <button type="button" class="f-icon" data-index aria-label="样式索引" title="样式索引">
+            <svg><use href="#f-list"/></svg>
+          </button>
+        </div>
+      </div>
+      <noscript><a class="no-js" href="#download">下载 Folia</a></noscript>
     </div>
+    <div id="styles" class="wall-anchor"><h2 class="sr-only">样式</h2></div>
+  </section>
 
-    <a class="scroll-cue" href="#download" aria-label="向下滑动到下载区">
-      <span class="mouse"><i></i></span>
-      <span>向下滑动探索</span>
-    </a>
-    <div class="hero-foot">
-      <span>LATEST <b data-hero-version>0.8.4</b> / <b data-hero-date>2026.12.14</b></span>
-          <span>WINDOWS · MACOS · LINUX · ANDROID · IOS（实验）</span>
-      <span>AGPL-3.0</span>
+  <section class="product" id="interface" aria-label="界面">
+    <span class="product-anchor" id="features" aria-hidden="true"></span>
+    <span class="product-anchor" id="lite" aria-hidden="true"></span>
+    <div class="product-inner">
+      <div class="product-info">
+        <div class="device-controls" role="group" aria-label="界面">
+          <button type="button" data-device="desktop" aria-pressed="true"><svg class="line-icon"><use href="#f-desktop"/></svg>桌面版</button>
+          <button type="button" data-device="lite" aria-pressed="false"><svg class="line-icon"><use href="#f-phone"/></svg>安卓精简版</button>
+          <a class="guide-link" href="qa.html?demo=1"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8z" fill="currentColor" stroke="none"/></svg>实机演示</a>
+        </div>
+        <h2 class="product-title" aria-label="Folia">Folia<span aria-hidden="true"><span> Lite</span></span></h2>
+        <div class="product-pages">
+          <div class="product-copy" data-copy="desktop">
+            <div class="features-list">
+              <details open name="desktop-feature"><summary>全屏歌词</summary><p>隐藏播放控件，让歌词跟着人声逐字亮起。切换样式，字形和背景也随之变化。</p></details>
+              <details name="desktop-feature"><summary>AI 配色</summary><p>可以直接从专辑封面取色，也可以结合歌词内容生成主题。</p></details>
+              <details name="desktop-feature"><summary>音源与平台</summary><p>支持网易云音乐、QQ 音乐、酷狗、Navidrome 和本地曲库，可在 Windows、macOS 和 Linux 上使用。</p></details>
+            </div>
+            <div class="product-actions">
+              <a class="action solid" href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验 <svg class="line-icon"><use href="#f-out"/></svg></a>
+            </div>
+          </div>
+          <div class="product-copy" data-copy="lite" inert aria-hidden="true">
+            <div class="features-list">
+              <details open name="lite-feature"><summary>通知栏取词</summary><p>读取 Android 正在播放的歌曲，在桌面小部件和动态壁纸上同步显示歌词。</p></details>
+              <details name="lite-feature"><summary>悬浮窗与锁屏</summary><p>调整歌词在其他应用上方的位置、透明度和字号。锁屏后也能跟着看。</p></details>
+              <details name="lite-feature"><summary>全量模式</summary><p>可以在精简版和完整网页版之间切换。支持 Android 9 及以上版本。</p></details>
+            </div>
+            <div class="product-actions">
+              <a class="action solid" data-lite-download href="https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.6.0/Folia-Lite-2.6.0.apk"><svg class="line-icon"><use href="#f-dl"/></svg>下载 Folia Lite</a>
+              <a class="lite-git" href="https://github.com/furry-maimai-fork/folia-lite" target="_blank" rel="noreferrer" aria-label="Lite 仓库"><svg><use href="#i-github"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="product-visual" data-screen="desktop">
+        <figure class="screen-desktop"><img src="styles/assets/shots/desktop-wall.png" width="1440" height="900" alt="Folia 全屏歌词界面" decoding="async"></figure>
+        <figure class="screen-lite" inert aria-hidden="true">
+          <a href="qa.html?demo=1" class="guide-phone" aria-label="放大实机演示">
+            <img src="styles/assets/shots/lite-wall.png" width="786" height="1702" alt="Folia Lite 主界面" decoding="async">
+            <video data-guide-clip muted playsinline preload="none" width="360" height="800" disablepictureinpicture aria-hidden="true"></video>
+          </a>
+          <img src="styles/assets/shots/lite-player.png" width="786" height="1702" alt="Folia Lite 播放页" decoding="async">
+        </figure>
+      </div>
     </div>
   </section>
 
   <section class="section download" id="download">
     <div class="wrap">
-      <div class="section-head" data-fly="up">
-        <div class="eyebrow"><span>01</span>DOWNLOAD / 下载</div>
-        <div class="head-grid">
-          <h2>选择<br /><em>安装包</em>。</h2>
-          <div class="head-copy">
-            <p>系统会自动识别当前平台。选好平台和版本后，下载对应的 Release；旧版本也可以在这里回退。</p>
-            <span>安装包由 GitHub Releases 提供，本站不托管文件。</span>
-          </div>
-        </div>
+      <div class="edition-head" data-fly="up">
+        <h2>下载 Folia</h2>
+        <a class="f-link" href="#versions">历史版本 <svg class="line-icon"><use href="#f-next"/></svg></a>
       </div>
 
       <div class="download-grid">
@@ -195,15 +227,19 @@
 
           <div class="console-body">
             <div class="console-main">
-              <span class="field-label">当前选择 <b data-latest-note>最新 0.8.4 · 2026.12.14</b></span>
+              <span class="field-label">当前选择 <b data-latest-note>0.8.4 (2026.12.14)</b></span>
               <a class="download-big" data-download href="https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/Folia-Setup-0.8.4.exe">
+                <span class="sleeve" data-sleeve aria-hidden="true">
+                  <span class="sleeve-print"></span>
+                  <span class="sleeve-bars"><i></i><i></i><i></i><i></i><i></i></span>
+                </span>
                 <div>
                   <b data-dl-title>Folia 0.8.4</b>
-                  <small><span data-dl-file>安装包 .exe</span><span>·</span><span data-dl-size>255.4 MB</span></small>
+                  <small><span data-dl-file>安装包 .exe</span><span data-dl-size>255.4 MB</span></small>
                 </div>
                 <i><svg><use href="#i-download"/></svg></i>
               </a>
-              <div class="console-note"><span data-dl-platform>Windows 10 / 11 · x64</span><span data-sha-note>SHA256 校验在 GitHub</span><span data-download-count></span></div>
+              <div class="console-note"><span data-dl-platform>Windows 10 / 11 x64</span><span data-sha-note>SHA256 校验在 GitHub</span><span data-download-count></span></div>
             </div>
 
             <div class="console-options">
@@ -214,60 +250,20 @@
                     <b data-version-btn>v0.8.4</b><svg><use href="#i-chevron"/></svg>
                   </button>
                   <div class="ver-menu" data-version-menu>
-                    <div data-version-group="main">
-                      <div class="ver-head">桌面版 · 最近版本</div>
-                      <button type="button" class="ver-item is-active" data-version="0.8.4"><b>v0.8.4</b><span>最新 · 2026.12.14</span></button>
-            <button type="button" class="ver-item" data-version="0.8.2"><b>v0.8.2</b><span>2026.11.25</span></button>
-                      <button type="button" class="ver-item" data-version="0.8.1"><b>v0.8.1</b><span>2026.11.15</span></button>
-                      <button type="button" class="ver-item" data-version="0.8.0"><b>v0.8.0</b><span>2026.11.02</span></button>
-                      <button type="button" class="ver-item" data-version="0.7.29"><b>v0.7.29</b><span>2026.10.21</span></button>
-                    </div>
-                    <div data-version-group="winlite" hidden>
-                      <div class="ver-head">电脑版精简版 · 最近版本</div>
-                      <button type="button" class="ver-item is-active" data-version="0.0.7"><b>v0.0.7</b><span>最新 · 2026.12.20</span></button>
-                      <button type="button" class="ver-item" data-version="0.0.6"><b>v0.0.6</b><span>2026.12.20</span></button>
-                      <button type="button" class="ver-item" data-version="0.0.5"><b>v0.0.5</b><span>2026.12.20</span></button>
-                      <button type="button" class="ver-item" data-version="0.0.4"><b>v0.0.4</b><span>2026.12.20</span></button>
-                      <button type="button" class="ver-item" data-version="0.0.3"><b>v0.0.3</b><span>2026.12.20</span></button>
-                      <button type="button" class="ver-item" data-version="0.0.2"><b>v0.0.2</b><span>2026.12.20</span></button>
-                      <button type="button" class="ver-item" data-version="0.0.1"><b>v0.0.1</b><span>2026.12.19</span></button>
-                    </div>
-                    <div data-version-group="lite" hidden>
-                      <div class="ver-head">精简版 · 最近版本</div>
-                      <button type="button" class="ver-item is-active" data-version="2.6.0"><b>v2.6.0</b><span>最新 · 2026.12.26</span></button>
-                      <button type="button" class="ver-item" data-version="2.5.0"><b>v2.5.0</b><span>2026.12.26</span></button>
-                      <button type="button" class="ver-item" data-version="2.4.1"><b>v2.4.1</b><span>2026.12.23</span></button>
-                      <button type="button" class="ver-item" data-version="2.4.0"><b>v2.4.0</b><span>2026.12.22</span></button>
-                      <button type="button" class="ver-item" data-version="2.3.7"><b>v2.3.7</b><span>2026.12.20</span></button>
-                      <button type="button" class="ver-item" data-version="2.3.6"><b>v2.3.6</b><span>2026.12.20</span></button>
-                      <button type="button" class="ver-item" data-version="2.3.5"><b>v2.3.5</b><span>2026.12.19</span></button>
-                      <button type="button" class="ver-item" data-version="2.3.4"><b>v2.3.4</b><span>2026.12.19</span></button>
-                      <button type="button" class="ver-item" data-version="2.3.3"><b>v2.3.3</b><span>2026.12.18</span></button>
-                      <button type="button" class="ver-item" data-version="2.3.2"><b>v2.3.2</b><span>2026.12.18</span></button>
-                      <button type="button" class="ver-item" data-version="2.3.1"><b>v2.3.1</b><span>2026.12.17</span></button>
-                      <button type="button" class="ver-item" data-version="2.2.0"><b>v2.2.0</b><span>2026.12.16</span></button>
-                      <button type="button" class="ver-item" data-version="2.1.6"><b>v2.1.6</b><span>2026.12.14</span></button>
-                      <button type="button" class="ver-item" data-version="2.1.5"><b>v2.1.5</b><span>2026.12.14</span></button>
-            <button type="button" class="ver-item" data-version="2.1.4"><b>v2.1.4</b><span>2026.12.14</span></button>
-            <button type="button" class="ver-item" data-version="2.1.3"><b>v2.1.3</b><span>2026.12.14</span></button>
-            <button type="button" class="ver-item" data-version="2.1.2"><b>v2.1.2</b><span>2026.12.14</span></button>
-                      <button type="button" class="ver-item" data-version="2.1.1"><b>v2.1.1</b><span>2026.12.13</span></button>
-                      <button type="button" class="ver-item" data-version="1.3.1"><b>v1.3.1</b><span>2026.12.10</span></button>
-                      <button type="button" class="ver-item" data-version="1.3.0"><b>v1.3.0</b><span>2026.12.10</span></button>
-                      <button type="button" class="ver-item" data-version="1.2.3"><b>v1.2.3</b><span>2026.12.07</span></button>
-                      <button type="button" class="ver-item" data-version="1.2.2"><b>v1.2.2</b><span>2026.12.06</span></button>
-                      <button type="button" class="ver-item" data-version="1.2.1"><b>v1.2.1</b><span>2026.12.03</span></button>
-                      <button type="button" class="ver-item" data-version="1.2.0"><b>v1.2.0</b><span>2026.12.03</span></button>
-                    </div>
+                    <div data-version-group="main"></div>
+                    <div data-version-group="winlite" hidden></div>
+                    <div data-version-group="lite" hidden></div>
                   </div>
                 </div>
               </div>
 
-              <div class="option-row option-branch" data-lite-branch-row hidden>
-                <span class="option-label">分支</span>
-                <div class="branch-grid" role="group" aria-label="精简版分支">
-                  <button type="button" class="is-active" data-lite-branch="stable">稳定版</button>
-                  <button type="button" data-lite-branch="gecko">Gecko 分支</button>
+              <div class="branch-fold" data-lite-branch-row inert aria-hidden="true">
+                <div class="option-row option-branch">
+                  <span class="option-label">分支</span>
+                  <div class="branch-grid" role="group" aria-label="精简版分支">
+                    <button type="button" class="is-active" data-lite-branch="stable">稳定版</button>
+                    <button type="button" data-lite-branch="gecko">Gecko 分支</button>
+                  </div>
                 </div>
               </div>
 
@@ -297,275 +293,91 @@
             </div>
           </div>
 
-          <div class="console-release" data-release>
-            <b data-release-version>v0.8.4</b>
-            <p data-release-note>NEBBIA 星云着色器、播放页改版、AI 主题识别提速。</p>
-            <a data-changelog-link href="https://github.com/chthollyphile/folia-major/releases" target="_blank" rel="noreferrer">更新日志 <svg><use href="#i-arrow"/></svg></a>
-          </div>
-          <div class="console-unavailable" data-unavailable hidden>
-            <span data-unavailable-platform>HarmonyOS</span> 暂无发行版，可以先 <a href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验</a>，或选择其他平台。
+          <div class="release-details">
+            <div class="console-release" data-release>
+              <b data-release-version>v0.8.4</b>
+              <p data-release-note>NEBBIA 星云着色器、播放页改版、AI 主题识别提速。</p>
+              <a data-changelog-link href="https://github.com/chthollyphile/folia-major/releases" target="_blank" rel="noreferrer">更新日志 <svg><use href="#i-arrow"/></svg></a>
+            </div>
+            <div class="console-unavailable" data-unavailable hidden>
+              <span data-unavailable-platform>HarmonyOS</span> 暂无发行版，可以先 <a href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验</a>，或选择其他平台。
+            </div>
           </div>
           <div class="console-foot">
-            <span><i></i>免费 · 开源 · 无广告</span>
-            <a href="#versions">历史版本 <svg><use href="#i-arrow"/></svg></a>
+            <span><i></i>AGPL-3.0</span>
+            <a href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验 <svg><use href="#i-arrow"/></svg></a>
           </div>
         </div>
 
-        <aside class="download-aside" data-fly="right" style="--fly-delay:.1s">
+        <aside class="download-aside" data-fly="right">
           <div class="aside-card aside-system">
             <span class="aside-label">系统要求</span>
             <ul>
-              <li><b>Windows</b><span>10 / 11 · 64 位</span></li>
+              <li><b>Windows</b><span>10 / 11 (64 位)</span></li>
               <li><b>macOS</b><span>Apple Silicon / Intel</span></li>
-              <li><b>Linux</b><span>Debian · Fedora · tar.gz</span></li>
+              <li><b>Linux</b><span>Debian / Fedora / tar.gz</span></li>
               <li><b>Android</b><span>9.0 及以上</span></li>
-              <li><b>iOS</b><span>15+ · arm64 · 未签名实验包</span></li>
+              <li><b>iOS</b><span>15+，arm64 未签名实验包</span></li>
               <li><b>HarmonyOS</b><span class="unavailable">暂无发行版</span></li>
             </ul>
-            <p class="aside-alt">其他格式：
+            <p class="aside-alt">其他格式
               <a data-alt-link="macosIntel" href="https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/Folia-0.8.4-x64.dmg">Intel Mac</a>
               <a data-alt-link="linuxRpm" href="https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/folia-major-0.8.4-linux-x86_64.rpm">RPM</a>
               <a data-alt-link="linuxTar" href="https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/folia-major-0.8.4-linux-x64.tar.gz">tar.gz</a>
             </p>
           </div>
-          <a class="aside-card aside-lite" href="https://dl.folia-ce.cn/?download=lite" data-download-route="lite">
-            <span class="aside-label">只想要手机版？</span>
-            <b>Folia Lite <em>2.6.0</em></b>
-            <p>14.8 MB · 桌面歌词小部件 / 悬浮窗 / 锁屏</p>
-            <span class="aside-link">下载 APK <svg><use href="#i-arrow"/></svg></span>
-          </a>
-          <a class="aside-card aside-lite" href="https://github.com/furry-maimai-fork/folia-lite-win/releases/latest" target="_blank" rel="noreferrer">
-            <span class="aside-label">Windows 想更轻？</span>
-            <b>Folia Lite Windows <em>0.0.8</em></b>
-            <p>20.7 MB · 透明背景 / 妙控窗 / 托盘 / PlayerCap</p>
-            <span class="aside-link">查看 Release <svg><use href="#i-arrow"/></svg></span>
-          </a>
         </aside>
       </div>
     </div>
   </section>
-
-  <section class="online">
-    <div class="online-ghost" aria-hidden="true">ONLINE</div>
-    <div class="wrap online-inner">
-      <div class="online-copy" data-fly="left">
-        <div class="eyebrow"><span>WEB</span>BILIBILI TOY / 在线体验</div>
-        <h3>不安装也能用。<br />在浏览器里打开 Folia。</h3>
-        <p>Bilibili Toy 提供的在线版，桌面和手机浏览器都能打开。功能以该版本为准。</p>
-      </div>
-      <div class="online-action" data-fly="right" style="--fly-delay:.12s">
-        <a class="btn online-btn" href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验 <span>↗</span></a>
-        <small>www.bilibili.com/toy/foila</small>
-      </div>
-    </div>
-  </section>
-
-  <section class="section interface" id="interface">
-    <div class="wrap">
-      <div class="section-head" data-fly="up">
-        <div class="eyebrow"><span>02</span>INTERFACE / 界面</div>
-        <div class="head-grid">
-          <h2>全屏歌词，<br />其他都能隐藏。</h2>
-          <div class="head-copy">
-            <p>播放页会显示封面、歌词和背景动画。按钮和其他界面元素可以全部隐藏，只留下当前歌词。</p>
-            <span>Folia 0.8.4 · 全屏歌词 / 1440 × 900</span>
-          </div>
-        </div>
-      </div>
-
-      <figure class="stage" data-fly="scale">
-        <div class="stage-frame">
-          <div class="stage-bar"><span>FOLIA://NOW_PLAYING</span><span>全屏歌词</span><span>1440 × 900</span></div>
-          <div class="stage-img"><img src="styles/assets/shots/desktop-wall.webp" alt="Folia 全屏歌词界面" decoding="async" /></div>
-        </div>
-        <figcaption><span>01</span> 星屑来信 / 逐字歌词与封面取色同步。<i>FOLIA 0.8.4</i></figcaption>
-      </figure>
-
-      <div class="stage-meta" data-fly="up" style="--fly-delay:.1s">
-        <div><b>01</b><span>逐字同步</span><small>歌词按时间逐字高亮</small></div>
-        <div><b>02</b><span>AI 配色</span><small>从封面生成整套主题</small></div>
-        <div><b>03</b><span>完全可隐藏</span><small>隐藏按钮和其他界面元素</small></div>
-      </div>
-    </div>
-    <div class="ghost-section ghost-stage" aria-hidden="true" data-parallax="0.55">FULL SCREEN</div>
-  </section>
-
-  <section class="section styles" id="styles">
-    <div class="wrap">
-      <div class="section-head" data-fly="up">
-        <div class="eyebrow"><span>03</span>STYLES / 样式库</div>
-        <div class="head-grid">
-          <h2>十八种内置，<br />三十八种社区。</h2>
-          <div class="head-copy">
-            <p>每一帧都是实际渲染效果。内置歌词动画和社区模组会横向滚动，选中后可以在 Folia 里切换。</p>
-            <span>18 BUILT-IN · 38 COMMUNITY · 56 RENDERED FRAMES</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="style-rows">
-      <div class="style-row" data-style-row="builtin">
-        <div class="wrap style-row-head">
-          <span>内置样式</span><b>18</b>
-          <a href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验全部样式 <i>↗</i></a>
-        </div>
-        <div class="style-marquee" data-marquee="builtin">
-          <div class="style-track" data-style-track="builtin"></div>
-        </div>
-      </div>
-
-      <div class="style-row" data-style-row="mod">
-        <div class="wrap style-row-head">
-          <span>社区样式</span><b>38</b>
-          <a href="#mods">查看模组下载 <i>↓</i></a>
-        </div>
-        <div class="style-marquee" data-marquee="mod">
-          <div class="style-track" data-style-track="mod"></div>
-        </div>
-      </div>
-    </div>
-    <div class="ghost-section ghost-styles" aria-hidden="true">STYLES</div>
-  </section>
-
-  <section class="section features" id="features">
-    <div class="wrap">
-      <div class="section-head" data-fly="up">
-        <div class="eyebrow"><span>04</span>CAPABILITIES / 能力</div>
-        <div class="head-grid">
-          <h2>歌词、背景和样式，<br />都能改。</h2>
-          <div class="head-copy">
-            <p>歌词排版、背景、颜色和字体都可以调整。也可以只把它当作歌词播放器。</p>
-            <span>110 个模组 · 5 个音源 · 4 个平台</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="feature-grid">
-        <article class="feature-card" data-fly="left">
-          <span class="feature-symbol">✦</span>
-          <span class="feature-index">01 / LYRICS</span>
-          <h3>歌词显示</h3>
-          <p>支持逐字、逐行、整句三种模式，可以显示翻译、音译和拆词。内置歌词动画各有不同的排版和节奏。</p>
-          <div class="feature-tags"><span>逐字</span><span>逐行</span><span>翻译 / 音译</span><span>40+ 样式</span></div>
-          <div class="feature-visual lyric-visual" aria-hidden="true">
-            <span class="lv-line dim">夜空把城市调成静音</span>
-            <span class="lv-line on">星屑来信，落在窗台</span>
-            <span class="lv-line dim">我把呼吸放得很轻</span>
-          </div>
-        </article>
-
-        <article class="feature-card" data-fly="right" style="--fly-delay:.08s">
-          <span class="feature-symbol">●</span>
-          <span class="feature-index">02 / FOCUS</span>
-          <h3>界面可隐藏</h3>
-          <p>没有社交和推荐流。播放页的按钮、封面和其他界面元素都能隐藏，只留下歌词。</p>
-          <div class="feature-tags"><span>无社交</span><span>界面可隐藏</span><span>只留歌词</span></div>
-          <div class="feature-visual focus-visual" aria-hidden="true">
-            <span></span><span></span><span></span><i>UI HIDDEN</i>
-          </div>
-        </article>
-
-        <article class="feature-card" data-fly="left" style="--fly-delay:.14s">
-          <span class="feature-symbol">◆</span>
-          <span class="feature-index">03 / AI THEME</span>
-          <h3>AI 配色</h3>
-          <p>根据歌词内容和封面颜色生成整套主题，也可以直接从封面取色。</p>
-          <div class="feature-tags"><span>封面取色</span><span>歌词配色</span><span>实时生成</span></div>
-          <div class="feature-visual theme-visual" aria-hidden="true">
-            <img src="styles/assets/shots/lite-wall.webp" alt="" decoding="async" />
-            <div><i style="background:#5f55b9"></i><i style="background:#8f7de0"></i><i style="background:#43b8ae"></i><i style="background:#171324"></i><i style="background:#f2e9dc"></i></div>
-          </div>
-        </article>
-
-        <article class="feature-card" data-fly="right" style="--fly-delay:.2s">
-          <span class="feature-symbol">▲</span>
-          <span class="feature-index">04 / PLATFORM</span>
-          <h3>多来源，跨平台</h3>
-          <p>网易云、QQ 音乐、酷狗、Navidrome 与本地曲库。一次部署，Windows、macOS、Linux 与 Android 都能运行。</p>
-          <div class="feature-tags"><span>5 个音源</span><span>Web / Electron</span><span>SMTC / MPRIS</span></div>
-          <div class="feature-visual source-visual" aria-hidden="true">
-            <span>网易云</span><span>QQ 音乐</span><span>酷狗</span><span>Navidrome</span><span>本地</span>
-          </div>
-        </article>
-      </div>
-
-      <div class="feature-wide" data-fly="up">
-        <div><span>110</span><p>歌词动画、背景、音源、界面与系统集成。<br />全部来自社区，全部可以替换。</p></div>
-        <a href="#mods">去看看模组 <svg><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="lite" id="lite">
-    <div class="wrap lite-grid">
-      <div class="lite-visual" data-fly="left">
-        <div class="lite-label">FOLIA LITE / ANDROID</div>
-        <figure class="phone p1"><img src="styles/assets/shots/lite-wall.webp" alt="Folia Lite 主界面" decoding="async" /></figure>
-        <figure class="phone p2"><img src="styles/assets/shots/lite-player.webp" alt="Folia Lite 播放页" decoding="async" /></figure>
-        <span class="lite-badge">14.2<small>MB</small></span>
-      </div>
-      <div class="lite-copy" data-fly="right" style="--fly-delay:.1s">
-        <div class="eyebrow"><span>05</span>FOLIA LITE / 精简版</div>
-        <h2>手机上的<br />Folia</h2>
-        <p>基于 Folia 前端打包的 Android 客户端，支持歌词、封面、逐字动画、悬浮窗和锁屏歌词，新增动态壁纸和桌面歌词小部件。安装包 14.8 MB。</p>
-        <div class="lite-stats">
-          <div><b>14.8 MB</b><span>安装包</span></div>
-          <div><b>Android 9+</b><span>系统要求</span></div>
-          <div><b>2.6.0</b><span>最新版本</span></div>
-        </div>
-        <ul class="lite-list">
-          <li><span>01</span><div><b>通知栏取词</b><small>自动接上正在播放的网易云、QQ、酷狗或系统媒体会话。</small></div></li>
-          <li><span>02</span><div><b>悬浮窗与锁屏</b><small>在所有应用之上显示，透明度、位置与字号都能调。</small></div></li>
-          <li><span>03</span><div><b>全量模式</b><small>可以在精简版和完整网页版之间切换。</small></div></li>
-        </ul>
-        <div class="lite-actions">
-          <a class="btn btn-dark" data-lite-download href="https://github.com/furry-maimai-fork/folia-lite/releases/download/v2.6.0/Folia-Lite-2.6.0.apk">
-            下载 Folia Lite <svg><use href="#i-download"/></svg>
-          </a>
-          <a class="quiet-link" href="https://github.com/furry-maimai-fork/folia-lite" target="_blank" rel="noreferrer">Lite 仓库 <span>↗</span></a>
-        </div>
-      </div>
-    </div>
-    <div class="ghost-section ghost-lite" aria-hidden="true" data-parallax="-0.4">LITE</div>
-  </section>
-
   <section class="section mods" id="mods">
     <div class="wrap">
-      <div class="section-head" data-fly="up">
-        <div class="eyebrow"><span>06</span>MODS / 模组</div>
-        <div class="head-grid">
-          <h2>歌词动画和背景，<br />都可以换。</h2>
-          <div class="head-copy">
-            <p>社区制作的歌词动画、背景和系统集成。下载 zip 后在 Folia 里安装即可。</p>
-            <span>全部来自 Folium Compound 官方目录</span>
-          </div>
-        </div>
+      <div class="edition-head" data-fly="up">
+        <h2>社区模组</h2>
+        <a class="market-entry action solid" href="https://folium-compound.cielaniska.top" target="_blank" rel="noreferrer">
+          <span class="market-deck" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>模组市场</span><svg class="line-icon"><use href="#f-next"/></svg>
+        </a>
       </div>
 
       <div class="mod-toolbar" data-fly="up">
         <div class="mod-filters" data-mod-filters></div>
         <span class="mod-count" data-mod-count>9 个模组</span>
       </div>
-      <div class="mod-grid" data-mod-grid></div>
-      <div class="mod-footer" data-fly="up">
-        <span>这里只列出 9 个精选模组。</span>
-        <a href="https://folium-compound.cielaniska.top" target="_blank" rel="noreferrer">浏览完整模组市场 <svg><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section versions" id="versions">
-    <div class="wrap">
-      <div class="section-head" data-fly="up">
-        <div class="eyebrow"><span>07</span>ARCHIVE / 版本</div>
-        <div class="head-grid">
-          <h2>旧版本也都<br />在这里。</h2>
-          <div class="head-copy">
-            <p>需要回退或收藏旧版时，可以在 GitHub Releases 下载桌面版、电脑版精简版和安卓精简版的安装包。</p>
-            <span data-archive-hint>Windows · EXE</span>
+      <div class="mod-exhibit">
+        <div class="mod-feature">
+          <div class="mod-stage" data-mod-stage>
+            <canvas width="1600" height="900" data-mod-canvas role="img"></canvas>
+            <span class="mod-missing">预览图加载失败</span>
+          </div>
+          <div class="mod-caption">
+            <div class="mod-copy" data-mod-copy aria-live="polite">
+              <h3 class="mod-work-name"></h3>
+              <div class="mod-credits"><span data-mod-credits></span><span data-mod-version></span></div>
+              <p data-mod-description></p>
+            </div>
+            <a data-mod-download class="action solid" target="_blank" rel="noreferrer">
+              <svg class="line-icon"><use href="#f-dl"/></svg><span>下载 ZIP</span><small data-mod-size></small>
+            </a>
           </div>
         </div>
+        <div class="mod-program">
+          <div class="mod-jog">
+            <span data-mod-total></span>
+            <button class="f-icon" type="button" data-mod-previous aria-label="上一个模组"><svg class="flip"><use href="#f-next"/></svg></button>
+            <button class="f-icon" type="button" data-mod-next aria-label="下一个模组"><svg><use href="#f-next"/></svg></button>
+          </div>
+          <div class="mod-grid" data-mod-grid role="group" aria-label="社区模组"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section class="section versions" id="versions">
+    <div class="wrap">
+      <div class="edition-head" data-fly="up">
+        <h2>历史版本</h2>
+        <a class="f-link" href="#download">下载 <svg class="line-icon"><use href="#f-next"/></svg></a>
       </div>
 
       <div class="archive" data-fly="up">
@@ -582,40 +394,160 @@
       </div>
     </div>
   </section>
-
-  <section class="cta">
-    <div class="cta-ghost" aria-hidden="true" data-parallax="0.2">Folia</div>
-    <div class="wrap cta-inner">
-      <div class="eyebrow" data-fly="up"><span>08</span>START LISTENING</div>
-      <h2 data-fly="up" style="--fly-delay:.06s">选一个版本，<br />装好就能用。</h2>
-      <p data-fly="up" style="--fly-delay:.12s">支持 Windows、macOS、Linux 和 Android。AGPL-3.0 开源，免费使用。</p>
-      <div class="cta-actions" data-fly="up" style="--fly-delay:.18s">
-        <a class="btn btn-dark" data-cta-download href="https://github.com/chthollyphile/folia-major/releases/download/v0.8.4/Folia-Setup-0.8.4.exe"><span data-cta-label>下载 Folia 0.8.4</span><svg><use href="#i-download"/></svg></a>
-        <a class="quiet-link" data-repo-link href="https://github.com/chthollyphile/folia-major" target="_blank" rel="noreferrer">GitHub 仓库 <span>↗</span></a>
+</main>
+<template id="market-template">
+  <section class="market" aria-labelledby="market-title" data-market tabindex="-1">
+    <div class="market-head">
+      <h2 id="market-title" data-label="模组市场"></h2>
+      <a class="market-publisher" href="https://folium-compound.cielaniska.top" target="_blank" rel="noopener noreferrer" aria-label="Folium Compound">
+        Folium Compound <svg class="line-icon"><use href="#f-out"/></svg>
+      </a>
+      <label class="market-search">
+        <svg class="line-icon"><use href="#f-search"/></svg>
+        <input type="search" data-mod-search autocomplete="off" enterkeyhint="search">
+      </label>
+      <button type="button" class="f-icon market-view" data-market-view aria-pressed="false">
+        <svg><use href="#f-list"/></svg><svg><use href="#f-shelf"/></svg>
+      </button>
+      <button type="button" class="f-icon market-close" data-market-close data-hint="关闭模组市场">
+        <svg><use href="#f-close"/></svg>
+      </button>
+    </div>
+    <div class="market-tools">
+      <button type="button" class="f-icon" data-cat-scroll="-1" data-hint="上一组分类"><svg class="flip"><use href="#f-next"/></svg></button>
+      <div class="market-categories" data-mod-chips role="group" data-hint="模组分类"></div>
+      <button type="button" class="f-icon" data-cat-scroll="1" data-hint="下一组分类"><svg><use href="#f-next"/></svg></button>
+      <label class="market-sort">
+        <svg class="line-icon"><use href="#f-sort"/></svg>
+        <span></span>
+        <select data-hint="排序">
+          <option value="featured" data-label="推荐"></option>
+          <option value="updated" data-label="最近更新"></option>
+          <option value="name" data-label="名称"></option>
+        </select>
+      </label>
+    </div>
+    <div class="market-content">
+      <div class="market-show">
+        <div class="market-stage" data-stage role="group" data-hint="模组预览" tabindex="0"></div>
+        <div class="market-summary">
+          <button class="market-summary-ink" type="button" data-detail-open>
+            <span class="market-words">
+              <span class="market-credit"><span data-field="category"></span><span data-field="author"></span><span data-field="version"></span></span>
+              <span class="market-name"><span data-field="name"></span><svg class="line-icon"><use href="#f-next"/></svg></span>
+              <span class="market-abstract" data-field="description"></span>
+            </span>
+          </button>
+          <a class="action solid market-get" data-get target="_blank" rel="noopener noreferrer" download>
+            <svg class="line-icon"><use href="#f-dl"/></svg><span data-label="下载 ZIP"></span><small></small>
+          </a>
+        </div>
+        <div class="market-controls">
+          <button type="button" class="f-icon" data-step-mod="-1" data-hint="上一个模组"><svg class="flip"><use href="#f-next"/></svg></button>
+          <output class="market-number" aria-live="off"></output>
+          <label class="market-ruler">
+            <canvas aria-hidden="true"></canvas>
+            <input type="range" data-hint="选择模组" min="0" max="0" step="1" value="0">
+          </label>
+          <span class="market-total"></span>
+          <button type="button" class="f-icon" data-step-mod="1" data-hint="下一个模组"><svg><use href="#f-next"/></svg></button>
+        </div>
+        <div class="market-detail" inert aria-hidden="true">
+          <div class="market-target"></div>
+          <div class="market-detail-panel">
+            <button type="button" data-detail-back><svg class="line-icon flip"><use href="#f-next"/></svg><span data-label="返回"></span></button>
+            <div class="market-detail-text">
+              <span data-field="category"></span>
+              <h3 data-field="name"></h3>
+              <div class="market-credit"><span data-field="author"></span><span data-field="version"></span><time data-field="date"></time></div>
+              <p data-field="description"></p>
+            </div>
+            <a class="action solid market-get" data-get target="_blank" rel="noopener noreferrer" download>
+              <svg class="line-icon"><use href="#f-dl"/></svg><span data-label="下载 ZIP"></span><small></small>
+            </a>
+          </div>
+        </div>
       </div>
-      <span class="cta-note" data-fly="up" style="--fly-delay:.24s" data-cta-note>Windows 安装包 · 255.4 MB · AGPL-3.0</span>
+      <div class="market-list" inert aria-hidden="true"><div role="list"></div></div>
+      <div class="market-nothing" hidden>
+        <h3 data-label="没有匹配的模组"></h3>
+        <button type="button" class="action quiet" data-reset data-label="清除筛选"></button>
+      </div>
+      <span class="sr-only" role="status" data-result></span>
     </div>
   </section>
-</main>
+</template>
+<dialog class="viewer" data-viewer aria-label="样式预览" autofocus>
+  <div class="viewer-surface">
+    <div class="cinema-field" aria-hidden="true"></div>
+    <div class="viewer-head">
+      <button class="viewer-back" type="button" data-back><svg class="line-icon flip"><use href="#f-next"/></svg>返回</button>
+      <div class="position" data-position></div>
+      <button class="f-icon" type="button" data-index aria-label="样式索引" title="样式索引"><svg><use href="#f-list"/></svg></button>
+    </div>
+    <div class="viewer-body">
+      <div class="names" data-names role="group" aria-label="选择样式"></div>
+      <div class="preview">
+        <div class="preview-frame">
+          <button type="button" data-picture aria-label="放大预览">
+            <canvas width="1600" height="900" aria-hidden="true" hidden></canvas>
+            <span class="lift-caption wall-caption" aria-hidden="true"><span></span><svg class="line-icon"><use href="#f-expand"/></svg></span>
+            <span class="enlarge"><svg class="line-icon"><use href="#f-expand"/></svg></span>
+          </button>
+          <div class="preview-meta">
+            <span data-tag><span>内置样式</span><span>社区样式</span></span>
+            <a data-mod-action inert aria-hidden="true">下载模组 <svg class="line-icon"><use href="#f-dl"/></svg></a>
+            <a data-experience href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验 <svg class="line-icon"><use href="#f-out"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="viewer-steps">
+      <button class="step" type="button" data-step="-1" aria-label="上一个样式"><svg class="line-icon flip"><use href="#f-next"/></svg></button>
+      <div class="style-ribbon" data-ribbon role="slider" tabindex="0" aria-label="选择样式" aria-valuemin="1" aria-valuemax="56" aria-valuenow="1">
+        <canvas width="0" height="0" aria-hidden="true"></canvas>
+        <span aria-hidden="true" data-scrub-label></span>
+      </div>
+      <button class="step" type="button" data-step="1" aria-label="下一个样式"><svg class="line-icon"><use href="#f-next"/></svg></button>
+    </div>
+    <button class="step exit-zoom" type="button" aria-label="退出大图" data-unzoom><svg class="line-icon"><use href="#f-close"/></svg></button>
+    <span class="sr-only" aria-live="polite" data-announcement></span>
+  </div>
+</dialog>
+<dialog class="catalog" data-catalog aria-label="样式索引">
+  <div class="catalog-sheet">
+  <div class="catalog-head">
+    <svg class="line-icon"><use href="#f-search"/></svg>
+    <input type="search" placeholder="搜索样式" aria-label="搜索样式" autocomplete="off" enterkeyhint="search">
+    <button type="button" class="f-icon" data-dismiss-index aria-label="关闭"><svg><use href="#f-close"/></svg></button>
+  </div>
+  <div class="catalog-list" data-list></div>
+  <p data-empty hidden>没有匹配的样式</p>
+  </div>
+</dialog>
 
 <footer class="footer">
   <div class="wrap footer-top">
     <div class="footer-brand">
-      <a class="brand" href="#top">
-        <img class="brand-mark" src="styles/assets/icon.svg" alt="" width="26" height="26" />
-        <span class="brand-name">Folia</span>
+      <a class="footer-home" href="#top" aria-label="返回顶部">
+        <span class="footer-word">Folia</span>
+        <svg class="line-icon"><use href="#f-out"/></svg>
       </a>
       <p>歌词动画播放器。<br />桌面版、电脑版精简版与 Android 精简版。</p>
-      <span class="footer-license">AGPL-3.0 · 代码与主题开放</span>
+      <span class="footer-license">AGPL-3.0</span>
+      <small class="footer-credit">
+        <span>网站设计</span>
+        <a href="https://space.bilibili.com/194639276?spm_id_from=333.1007.0.0" target="_blank" rel="noopener noreferrer" translate="no">Huber_HaYu<svg class="line-icon" aria-hidden="true"><use href="#f-out"/></svg></a>
+      </small>
     </div>
     <div class="footer-cols">
       <div><span>下载</span><a href="#download">桌面版</a><a href="#lite">安卓精简版</a><a href="#versions">历史版本</a><a href="#mods">模组</a></div>
-      <div><span>资源</span><a href="qa.html">QA 问答</a><a href="https://api.folia-ce.cn/stage" target="_blank" rel="noreferrer">云缓存</a><a href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验</a><a href="https://folia-site.cielaniska.top/guide/" target="_blank" rel="noreferrer">使用指南</a><a href="https://folium-compound.cielaniska.top" target="_blank" rel="noreferrer">模组市场</a><a data-changelog-link href="https://github.com/chthollyphile/folia-major/releases" target="_blank" rel="noreferrer">更新日志</a><a data-repo-link href="https://github.com/chthollyphile/folia-major" target="_blank" rel="noreferrer">源代码</a></div>
+      <div><span>资源</span><a href="qa.html">常见问题</a><a href="https://api.folia-ce.cn/stage" target="_blank" rel="noreferrer">云缓存</a><a href="https://www.bilibili.com/toy/foila" target="_blank" rel="noreferrer">在线体验</a><a href="https://folia-site.cielaniska.top/guide/" target="_blank" rel="noreferrer">使用指南</a><a href="https://folium-compound.cielaniska.top" target="_blank" rel="noreferrer">模组市场</a><a data-changelog-link href="https://github.com/chthollyphile/folia-major/releases" target="_blank" rel="noreferrer">更新日志</a><a data-repo-link href="https://github.com/chthollyphile/folia-major" target="_blank" rel="noreferrer">源代码</a></div>
       <div><span>关于</span><button class="footer-group" type="button" data-group-open>交流群</button><a data-issues-link href="https://github.com/chthollyphile/folia-major/issues" target="_blank" rel="noreferrer">反馈问题</a><a data-license-link href="https://github.com/chthollyphile/folia-major/blob/main/LICENSE" target="_blank" rel="noreferrer">开源协议</a><a href="https://folia-site.cielaniska.top/" target="_blank" rel="noreferrer">项目主页</a></div>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <span>© <span data-year>2026</span> Folia · 社区下载索引</span>
+    <span>© <span data-year>2026</span> Folia</span>
     <span>安装包来自 GitHub Releases，本站不托管任何文件。</span>
     <span data-sync-date>版本数据更新于 2026.12.12</span>
   </div>
@@ -665,7 +597,7 @@
     <div class="group-foot">
       <div class="group-selection">
         <span>已选择 <b data-group-selected>1 群</b></span>
-        <small data-group-hint>群号 1050229473 · 在 QQ 中搜索添加</small>
+        <small data-group-hint>群号 1050229473，在 QQ 中搜索添加</small>
       </div>
       <div class="group-actions">
         <button type="button" class="group-copy" data-group-copy>复制群号</button>
@@ -721,17 +653,23 @@
   </div>
 </div>
 
+<script src="styles/assets/motion.js"></script>
 <script src="styles/assets/style-manifest.js"></script>
 <script src="styles/assets/data.js"></script>
+<script src="styles/assets/market-data.js"></script>
+<script src="styles/assets/market.js"></script>
 <script src="styles/assets/site.js"></script>
 <script src="styles/assets/ios-warning.js"></script>
 <script src="styles/assets/ui.js"></script>
 <script src="styles/assets/live.js"></script>
 <script src="styles/assets/group.js"></script>
-<script src="styles/assets/readability.js"></script>
+
 <script src="styles/assets/download.js"></script>
 <script src="styles/assets/embed.js"></script>
-<script src="styles/assets/readable.js"></script>
+
 <script src="styles/assets/site-i18n.js"></script>
+<script src="styles/assets/folio-locales.js"></script>
+<script src="styles/assets/folio.js"></script>
+<script src="styles/assets/gallery.js"></script>
 </body>
 </html>

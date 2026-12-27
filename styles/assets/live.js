@@ -82,6 +82,10 @@
     document.querySelectorAll('[data-live-version]').forEach((el) => { el.textContent = `v${D.latest.main}`; });
     document.querySelectorAll('[data-hero-version]').forEach((el) => { el.textContent = D.latest.main; });
     document.querySelectorAll('[data-hero-date]').forEach((el) => { el.textContent = date; });
+    document.querySelectorAll('[data-lite-download]').forEach(link=>{
+      link.href=D.fileFor('lite','android',D.latest.lite);
+      link.dataset.dlmSize=D.sizes.android;
+    });
     document.querySelectorAll('[data-alt-link]').forEach((a) => {
       const key = a.dataset.altLink;
       const href = (D.assets.main && D.assets.main[key]) || D.fileFor('main', key, D.latest.main);
@@ -223,7 +227,7 @@
   };
 
   const load = async () => {
-    if (window.location.protocol === 'file:' && !window.__FOLIA_FORCE_LIVE__) {
+    if ((window.location.protocol === 'file:' || new URLSearchParams(location.search).has('preview')) && !window.__FOLIA_FORCE_LIVE__) {
       setStatus('使用内置版本快照', 'is-fallback');
       return;
     }
@@ -232,7 +236,7 @@
     try {
       snapshot = await loadSnapshot();
       refreshUi();
-      setStatus(`正在直接检测 GitHub 最新版 · 快照 v${D.latest.main}`, 'is-loading');
+      setStatus(`正在直接检测 GitHub 最新版 快照 v${D.latest.main}`, 'is-loading');
     } catch {
       setStatus('正在直接检测 GitHub 最新版…', 'is-loading');
     }
@@ -254,11 +258,11 @@
     updatePageMeta({ main: { date: mainDate }, generatedAt: new Date().toISOString(), live: liveCount > 0 });
 
     if (liveCount > 0) {
-      setStatus(`已直接检测 GitHub 最新版 · Folia v${D.latest.main} / Lite v${D.latest.lite}`, 'is-live');
+      setStatus(`已直接检测 GitHub 最新版 Folia v${D.latest.main} / Lite v${D.latest.lite}`, 'is-live');
     } else if (snapshot) {
-      setStatus(`GitHub 直连检测失败，使用版本快照 · Lite v${D.latest.lite}`, 'is-fallback');
+      setStatus(`GitHub 直连检测失败，使用版本快照 Lite v${D.latest.lite}`, 'is-fallback');
     } else {
-      setStatus(`使用内置版本快照 · Folia v${D.latest.main} / Lite v${D.latest.lite}`, 'is-fallback');
+      setStatus(`使用内置版本快照 Folia v${D.latest.main} / Lite v${D.latest.lite}`, 'is-fallback');
     }
   };
 

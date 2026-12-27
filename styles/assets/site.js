@@ -6,112 +6,291 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
   const asset = (path) => `styles/${path}`;
-  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const esc = (s) =>
+    String(s == null ? '' : s).replace(
+      /[&<>"']/g,
+      (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
+    );
 
-  /* ---------- mobile nav ---------- */
-  const header = $('[data-header]');
-  const menuBtn = $('[data-menu-toggle]');
-  const mobileNav = $('[data-mobile-nav]');
-  const closeNav = () => {
-    document.body.classList.remove('nav-open');
-    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-    if (mobileNav) mobileNav.setAttribute('aria-hidden', 'true');
-  };
-  if (menuBtn && mobileNav) {
-    menuBtn.addEventListener('click', () => {
-      const open = !document.body.classList.contains('nav-open');
-      document.body.classList.toggle('nav-open', open);
-      menuBtn.setAttribute('aria-expanded', String(open));
-      mobileNav.setAttribute('aria-hidden', String(!open));
-    });
-    $$('a', mobileNav).forEach((a) => a.addEventListener('click', closeNav));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeNav(); });
-  }
-
-  const onScroll = () => {
-    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  /* ---------- rendered style marquees ---------- */
-  const styleData = window.FOLIA_STYLES || [];
-  const styleCard = (item, i) => `
-    <figure class="style-card">
-      <span class="style-img"><img src="${esc(item.image)}" alt="${esc(item.label)} 样式真实渲染" loading="lazy" decoding="async" width="600" height="338" /></span>
-      <figcaption><b>${esc(item.label)}</b><small>${esc(item.tag)} ${String(i + 1).padStart(2, '0')}</small><span>${esc(item.id)}</span></figcaption>
-    </figure>`;
-
-  $$('[data-style-track]').forEach((track) => {
-    const kind = track.dataset.styleTrack;
-    const list = styleData.filter((item) => item.kind === kind);
-    if (!list.length) return;
-    const cards = list.map(styleCard).join('');
-    track.innerHTML = `<div class="style-set">${cards}</div><div class="style-set" aria-hidden="true">${cards}</div>`;
-    track.style.setProperty('--style-duration', `${kind === 'builtin' ? 58 : 115}s`);
-  });
-
-  const warmAllStyles = () => {
-    $$('.style-card img').forEach((img) => { img.loading = 'eager'; });
-  };
-  window.addEventListener('load', () => {
-    if ('requestIdleCallback' in window) window.requestIdleCallback(warmAllStyles, { timeout: 2500 });
-    else window.setTimeout(warmAllStyles, 1400);
-  }, { once: true });
-
-  const styleSection = $('#styles');
-  if (styleSection && 'IntersectionObserver' in window) {
-    const warmStyles = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      $$('.style-card img').forEach((img) => { img.loading = 'eager'; });
-      warmStyles.disconnect();
-    }, { rootMargin: '1600px 0px' });
-    warmStyles.observe(styleSection);
-  }
-
-  /* ---------- mod grid ---------- */
+  /* A single featured artwork plus an index of the bundled community mods.
+     The columns roll in sequence. Each column draws two butt-joined source
+     rectangles, so scrubbing backwards never reveals a captured blend. */
+  const { track, clamp, mix, smooth, indicator, reduced, replace, fitHeight } = window.FoliaMotion;
   const grid = $('[data-mod-grid]');
   const filters = $('[data-mod-filters]');
   const count = $('[data-mod-count]');
-  const cats = ['全部', ...Array.from(new Set(D.mods.map((m) => m.category)))];
-
-  if (grid) {
-    grid.innerHTML = D.mods.map((m) => `
-      <a class="mod-card" href="${esc(m.url)}" target="_blank" rel="noreferrer" data-category="${esc(m.category)}">
-        <span class="mod-media">
-          <img src="${asset(m.preview)}" alt="${esc(m.name)}模组预览" loading="lazy" decoding="async" />
-          <span class="mod-version">v${esc(m.version)}</span>
-        </span>
-        <span class="mod-body">
-          <span class="mod-kicker"><i style="background:${esc(m.accent)}"></i>${esc(m.category)}<em>${esc(m.author)}</em></span>
-          <span class="mod-title">${esc(m.name)}<small>${esc(m.en)}</small></span>
-          <span class="mod-desc">${esc(m.desc)}</span>
-          <span class="mod-foot"><span>${esc(m.size)}</span><b>下载 ZIP <i>↓</i></b></span>
-        </span>
-      </a>`).join('');
-
-    if (filters) {
-      filters.innerHTML = cats.map((c, i) => {
-        const n = c === '全部' ? D.mods.length : D.mods.filter((m) => m.category === c).length;
-        return `<button type="button" class="filter${i === 0 ? ' is-active' : ''}" data-filter="${esc(c)}">${esc(c)}<span>${n}</span></button>`;
-      }).join('');
-
-      filters.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-filter]');
-        if (!btn) return;
-        const filter = btn.dataset.filter;
-        $$('.filter', filters).forEach((b) => b.classList.toggle('is-active', b === btn));
-        $$('.mod-card', grid).forEach((card) => {
-          card.hidden = filter !== '全部' && card.dataset.category !== filter;
-        });
-        if (count) {
-          const n = filter === '全部' ? D.mods.length : D.mods.filter((m) => m.category === filter).length;
-          count.textContent = `${n} 个模组`;
-        }
-      });
-    }
-    if (count) count.textContent = `${D.mods.length} 个模组`;
+  const cats = ['全部', ...new Set(D.mods.map((m) => m.category))];
+  const stage = $('[data-mod-stage]');
+  const display = $('[data-mod-canvas]');
+  const context = display.getContext('2d', { alpha: false });
+  const copy = $('[data-mod-copy]');
+  const caption = copy.closest('.mod-caption');
+  const exhibit = stage.closest('.mod-exhibit');
+  const action = $('[data-mod-download]');
+  const ribbon = $('[data-mod-credits]');
+  const prev = $('[data-mod-previous]'),
+    next = $('[data-mod-next]');
+  const total = $('[data-mod-total]');
+  const details = $('[data-mod-description]');
+  const focusMod = D.mods.find((m) => m.id === 'lizi-552') || D.mods[0];
+  const all = [focusMod, ...D.mods.filter((m) => m !== focusMod)];
+  const modButtons = new Map(),
+    images = new Map();
+  let pool = all,
+    selected = focusMod,
+    shown = null,
+    segment = null,
+    pending = null,
+    request = 0;
+  const width = display.width,
+    height = display.height;
+  function drawSpan(img, x, y, w, h, dy) {
+    if (h <= 0 || !img?.naturalWidth) return;
+    const ratio = Math.max(width / img.naturalWidth, height / img.naturalHeight);
+    const sx = (img.naturalWidth - width / ratio) / 2 + x / ratio,
+      sy = (img.naturalHeight - height / ratio) / 2 + y / ratio;
+    context.drawImage(img, sx, sy, w / ratio, h / ratio, x, dy, w, h);
   }
+  function drawWork(p) {
+    if (!segment) return;
+    const { from, to, sign } = segment;
+    const first = images.get(from),
+      last = images.get(to);
+    const slices = 20,
+      slit = width / slices;
+    context.fillStyle = '#111114';
+    context.fillRect(0, 0, width, height);
+    for (let i = 0; i < slices; i++) {
+      const delay = (0.27 * (sign > 0 ? i : slices - i - 1)) / (slices - 1);
+      const roll = smooth((p - delay) / 0.73);
+      const d = Math.round(height * roll),
+        x = i * slit;
+      if (sign > 0) {
+        drawSpan(first, x, d, slit, height - d, 0);
+        drawSpan(last, x, 0, slit, d, height - d);
+      } else {
+        drawSpan(first, x, 0, slit, height - d, d);
+        drawSpan(last, x, height - d, slit, d, 0);
+      }
+    }
+  }
+  const barrel = track(0, drawWork, (p) => {
+    if (!segment) return;
+    shown = p === 1 ? segment.to : segment.from;
+    segment = null;
+    const queued = pending;
+    pending = null;
+    if (queued) rollTo(queued.mod, queued.sign);
+  });
+  function rollTo(mod, sign) {
+    if (reduced.matches || !shown) {
+      barrel.stop();
+      segment = pending = null;
+      shown = mod;
+      context.fillStyle = '#111114';
+      context.fillRect(0, 0, width, height);
+      drawSpan(images.get(mod), 0, 0, width, height, 0);
+    } else if (segment) {
+      pending = null;
+      if (mod === segment.from || mod === segment.to) barrel.to(mod === segment.from ? 0 : 1, 475);
+      else {
+        pending = { mod, sign };
+        barrel.to(barrel.value < 0.38 ? 0 : 1, 125);
+      }
+    } else if (shown !== mod) {
+      segment = { from: shown, to: mod, sign };
+      barrel.set(0);
+      barrel.to(1, 762);
+    }
+  }
+  function showWork(mod, sign) {
+    const img = images.get(mod);
+    const id = ++request;
+    const displayReady = () => {
+      if (id !== request) return;
+      if (img.naturalWidth) {
+        stage.classList.remove('missing');
+        rollTo(mod, sign);
+      } else {
+        stage.classList.add('missing');
+        barrel.stop();
+        pending = segment = shown = null;
+      }
+    };
+    if (img.complete) displayReady();
+    else img.decode().then(displayReady, displayReady);
+  }
+  const mobile = matchMedia('(max-width:820px)');
+  function pick(mod, sign = 1, animate = true) {
+    const old = selected;
+    selected = mod;
+    const idx = pool.indexOf(mod);
+    for (const [key, button] of modButtons) {
+      button.setAttribute('aria-pressed', key === mod);
+      button.tabIndex = key === mod ? 0 : -1;
+    }
+    const row = modButtons.get(mod);
+    const size = pool.length;
+    total.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(size).padStart(2, '0');
+    prev.disabled = next.disabled = size <= 1;
+    if (mobile.matches) {
+      const left = row.offsetLeft - (grid.clientWidth - row.offsetWidth) / 2;
+      grid.scrollTo({ left, behavior: animate && !reduced.matches ? 'smooth' : 'instant' });
+    }
+    // Commit the package, file size and title at the same aperture boundary.
+    const update = () => {
+      const pkg = window.FoliaPackages.forFeature(mod);
+      $('.mod-work-name').textContent = mod.name;
+      ribbon.textContent = mod.author;
+      $('[data-mod-version]').textContent = 'v' + pkg.version;
+      details.textContent = mod.desc;
+      action.href = pkg.url;
+      action.dataset.dlmSize = pkg.size;
+      action.setAttribute(
+        'aria-label',
+        (window.__siteI18n?.translate('下载模组') || '下载模组') + ' ' + mod.name
+      );
+      $('[data-mod-size]').textContent = pkg.size;
+      display.setAttribute('aria-label', mod.name);
+    };
+    if (old !== mod && animate) replace(copy, () => fitHeight(caption, update), sign, 360);
+    else if (!animate) update();
+    showWork(mod, sign);
+  }
+  const advance = (dir) => {
+    if (pool.length > 1) pick(pool[(pool.indexOf(selected) + dir + pool.length) % pool.length], dir);
+  };
+  all.forEach((mod, i) => {
+    const row = document.createElement('button');
+    row.className = 'mod-work';
+    row.type = 'button';
+    row.setAttribute('data-category', mod.category);
+    row.innerHTML =
+      '<span class="mod-mini"><img alt="" draggable="false"></span>' +
+      '<span class="mod-item-name"></span><span class="mod-item-kind"></span>' +
+      '<svg class="line-icon"><use href="#f-next"/></svg>';
+    $('.mod-item-name', row).textContent = mod.name;
+    $('.mod-item-kind', row).textContent = mod.category;
+    const img = $('img', row);
+    img.decoding = 'async';
+    img.fetchPriority = 'low';
+    img.src = asset(mod.preview);
+    images.set(mod, img);
+    modButtons.set(mod, row);
+    row.addEventListener('click', () =>
+      pick(mod, Math.sign(pool.indexOf(mod) - pool.indexOf(selected)) || 1)
+    );
+    grid.append(row);
+  });
+  const filterButtons = cats.map((c, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'filter' + (!i ? ' is-active' : '');
+    button.dataset.filter = c;
+    button.setAttribute('aria-pressed', !i);
+    const total = all.filter((m) => !i || m.category === c).length;
+    button.innerHTML = esc(c) + '<span>' + total + '</span>';
+    button.addEventListener('click', () => {
+      if (button.classList.contains('is-active')) return;
+      filterButtons.forEach((btn) => {
+        btn.classList.toggle('is-active', btn === button);
+        btn.setAttribute('aria-pressed', btn === button);
+      });
+      const nextPool = all.filter((m) => !i || m.category === c);
+      const positions = new Map();
+      for (const [m, b] of modButtons)
+        if (!b.hidden) {
+          positions.set(m, { y: b.getBoundingClientRect().y, clip: getComputedStyle(b).clipPath });
+        }
+      fitHeight(
+        exhibit,
+        () => {
+          for (const [m, b] of modButtons) {
+            b.getAnimations().forEach((a) => a.cancel());
+            b.hidden = !nextPool.includes(m);
+          }
+        },
+        445
+      );
+      pool = nextPool;
+      count.textContent = pool.length + ' 个模组';
+      if (mobile.matches && filters.scrollWidth > filters.clientWidth)
+        filters.scrollTo({
+          left: button.offsetLeft - (filters.clientWidth - button.offsetWidth) / 2,
+          behavior: reduced.matches ? 'instant' : 'smooth',
+        });
+      pick(pool.includes(selected) ? selected : pool[0], 1);
+      if (!reduced.matches && !mobile.matches) {
+        for (const m of pool) {
+          const b = modButtons.get(m);
+          const before = positions.get(m),
+            after = b.getBoundingClientRect();
+          const dy = before ? before.y - after.y : 18;
+          b.animate(
+            [
+              {
+                transform: 'translateY(' + dy + 'px)',
+                clipPath: before ? (before.clip === 'none' ? 'inset(0)' : before.clip) : 'inset(0 0 100%)',
+              },
+              { transform: 'none', clipPath: 'inset(0)' },
+            ],
+            { duration: 435, easing: window.FoliaMotion.ease }
+          );
+        }
+      }
+    });
+    filters.append(button);
+    return button;
+  });
+  count.textContent = pool.length + ' 个模组';
+  indicator(filters, '.is-active');
+  pick(focusMod, 1, false);
+  document.addEventListener('folia:packages', () => pick(selected, 1, false));
+  document.addEventListener('folia:language', () => {
+    action.setAttribute(
+      'aria-label',
+      window.__siteI18n.translate('下载模组') + ' ' + window.__siteI18n.translate(selected.name)
+    );
+  });
+  prev.addEventListener('click', () => advance(-1));
+  next.addEventListener('click', () => advance(1));
+  grid.addEventListener('keydown', (e) => {
+    if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
+    e.preventDefault();
+    if (e.key === 'Home') pick(pool[0], -1);
+    else if (e.key === 'End') pick(pool.at(-1), 1);
+    else advance(e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 1);
+    modButtons.get(selected).focus({ preventScroll: true });
+  });
+  let sweep = null;
+  display.addEventListener('pointerdown', (e) => {
+    if (!e.isPrimary || e.button !== 0 || pool.length < 2) return;
+    sweep = { id: e.pointerId, x: e.clientX, sign: 0, delta: 0, stamp: e.timeStamp };
+    display.setPointerCapture(e.pointerId);
+  });
+  display.addEventListener('pointermove', (e) => {
+    if (!sweep || sweep.id !== e.pointerId || barrel.running || !shown || reduced.matches) return;
+    const dx = sweep.x - e.clientX;
+    const sign = Math.sign(dx) || 1;
+    const dest = pool[(pool.indexOf(selected) + sign + pool.length) % pool.length];
+    if (!images.get(dest).naturalWidth) return;
+    sweep.sign = sign;
+    sweep.delta = clamp(Math.abs(dx) / (display.clientWidth * 0.65));
+    segment = { from: shown, to: dest, sign };
+    barrel.set(sweep.delta);
+  });
+  function release(e) {
+    if (!sweep || sweep.id !== e.pointerId) return;
+    const dx = sweep.x - e.clientX;
+    const quick = Math.abs(dx) / Math.max(1, e.timeStamp - sweep.stamp) > 0.52;
+    if (e.type === 'pointerup' && (sweep.delta > 0.5 || (Math.abs(dx) > 32 && (quick || reduced.matches))))
+      advance(Math.sign(dx));
+    else if (sweep.sign && segment) barrel.to(0, 345);
+    sweep = null;
+  }
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((event) =>
+    display.addEventListener(event, release)
+  );
 
   /* ---------- archive tabs ---------- */
   const table = $('[data-archive-table]');
@@ -120,30 +299,40 @@
   const archiveHint = $('[data-archive-hint]');
   let currentArchive = 'main';
 
-  const platformLabel = (channel) => (channel === 'lite' ? 'Android · APK' : channel === 'winlite' ? 'Windows · EXE' : 'Windows · EXE');
+  const platformLabel = (channel) =>
+    channel === 'lite' ? 'Android APK' : channel === 'winlite' ? 'Windows EXE' : 'Windows EXE';
 
   const renderArchive = (channel) => {
     if (!table) return;
     currentArchive = channel;
-    const list = channel === 'lite' ? D.liteVersions : channel === 'winlite' ? D.winLiteVersions : D.mainVersions;
+    const list =
+      channel === 'lite' ? D.liteVersions : channel === 'winlite' ? D.winLiteVersions : D.mainVersions;
     if (archiveLink) {
-      archiveLink.href = channel === 'lite' ? D.liteRepo + '/releases' : channel === 'winlite' ? D.winLiteRepo + '/releases' : D.mainRepo + '/releases';
+      archiveLink.href =
+        channel === 'lite'
+          ? D.liteRepo + '/releases'
+          : channel === 'winlite'
+            ? D.winLiteRepo + '/releases'
+            : D.mainRepo + '/releases';
     }
     if (archiveHint) archiveHint.textContent = platformLabel(channel);
-    table.innerHTML = list.map((ver) => {
-      const url = channel === 'lite'
-        ? D.fileFor('lite', 'android', ver.v)
-        : channel === 'winlite'
-          ? D.fileFor('winlite', 'windows', ver.v)
-          : D.fileFor('main', 'windows', ver.v);
-      return `<a class="archive-row${ver.latest ? ' is-latest' : ''}" href="${esc(url)}">
+    table.innerHTML = list
+      .map((ver) => {
+        const url =
+          channel === 'lite'
+            ? D.fileFor('lite', 'android', ver.v)
+            : channel === 'winlite'
+              ? D.fileFor('winlite', 'windows', ver.v)
+              : D.fileFor('main', 'windows', ver.v);
+        return `<a class="archive-row${ver.latest ? ' is-latest' : ''}" href="${esc(url)}">
         <span class="ar-version">${esc(ver.v)}${ver.latest ? '<i>最新</i>' : ''}</span>
         <span class="ar-date">${esc(ver.date)}</span>
         <span class="ar-note">${esc(ver.note)}</span>
         <span class="ar-size">${esc(ver.size)}</span>
-        <span class="ar-download" aria-hidden="true">↓</span>
+        <span class="ar-download" aria-hidden="true"><svg class="line-icon"><use href="#f-dl"/></svg></span>
       </a>`;
-    }).join('');
+      })
+      .join('');
     if (archiveTabs) {
       $$('[data-archive]', archiveTabs).forEach((b) => {
         const on = b.dataset.archive === channel;
@@ -159,7 +348,16 @@
       archiveTabs.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-archive]');
         if (!btn) return;
-        renderArchive(btn.dataset.archive);
+        if (btn.dataset.archive === currentArchive && btn.classList.contains('is-active')) return;
+        const choices = $$('[data-archive]', archiveTabs);
+        const sign = Math.sign(
+          choices.indexOf(btn) - choices.findIndex((t) => t.classList.contains('is-active'))
+        );
+        choices.forEach((tab) => {
+          tab.classList.toggle('is-active', tab === btn);
+          tab.setAttribute('aria-selected', tab === btn);
+        });
+        replace(table, () => fitHeight(table, () => renderArchive(btn.dataset.archive), 510), sign, 415);
       });
     }
   }
@@ -168,199 +366,32 @@
     refreshArchive: () => renderArchive(currentArchive),
   };
 
-  /* ---------- scroll motion ---------- */
-  const motionReady = document.documentElement.classList.contains('motion-ready');
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (motionReady && !reduceMotion) {
-    document.documentElement.setAttribute('data-motion-init', 'true');
-
-    // Cards rendered after parse get the same fly-in treatment.
-    $$('.mod-card', grid || document).forEach((card, i) => {
-      if (!card.hasAttribute('data-fly')) {
-        card.setAttribute('data-fly', i % 2 === 0 ? 'left' : 'right');
-        card.style.setProperty('--fly-delay', `${Math.min(i * 45, 225)}ms`);
-      }
-    });
-
-    const flyEls = $$('[data-fly]');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
-        io.unobserve(entry.target);
-      });
-    }, { rootMargin: '0px 0px -7% 0px', threshold: 0.08 });
-
-    flyEls.forEach((el) => {
-      // Do not hide something already above the fold.
-      const r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.92 && r.bottom > 0) {
-        el.classList.add('is-in');
-      } else {
-        io.observe(el);
-      }
-    });
-
-    // Mod filtering should reveal cards immediately instead of waiting for an observer pass.
-    if (filters && grid) {
-      filters.addEventListener('click', () => {
-        requestAnimationFrame(() => {
-          $$('.mod-card:not([hidden])', grid).forEach((card, i) => {
-            card.style.setProperty('--fly-delay', `${Math.min(i * 40, 200)}ms`);
-            card.classList.add('is-in');
-          });
-        });
-      });
-    }
-
-    // Archive re-renders after tab switches.
-    const archiveTabsEl = $('[data-archive-tabs]');
-    if (archiveTabsEl) {
-      archiveTabsEl.addEventListener('click', () => {
-        requestAnimationFrame(() => {
-          $$('[data-archive-table] .archive-row').forEach((row, i) => {
-            row.style.setProperty('--fly-delay', `${Math.min(i * 35, 140)}ms`);
-            row.classList.add('is-in');
-          });
-        });
-      });
-    }
-  }
-
-  /* ---------- scroll progress + ghost parallax ---------- */
-  const progress = $('[data-progress]');
-  const parallaxEls = $$('[data-parallax]');
-  let ticking = false;
-
-  const updateScroll = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-    if (progress) {
-      progress.style.transform = `scaleX(${p})`;
-      progress.classList.toggle('is-on', window.scrollY > 24);
-    }
-    if (motionReady && !reduceMotion) {
-      $$('[data-fly]:not(.is-in)').forEach((el) => {
-        // Also reveal anything already scrolled past, so a fast jump never
-        // leaves a blank section behind the viewport.
-        if (el.getBoundingClientRect().top < window.innerHeight * 1.02) {
-          el.classList.add('is-in');
-        }
-      });
-    }
-    if (!reduceMotion) {
-      const vh = window.innerHeight;
-      parallaxEls.forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (r.bottom < -vh || r.top > vh * 2) return;
-        const center = r.top + r.height / 2;
-        const speed = parseFloat(el.dataset.parallax || '0');
-        const drift = Math.max(-70, Math.min(70, (center - vh / 2) * speed * 0.08));
-        el.style.setProperty('--drift', `${drift.toFixed(1)}px`);
-      });
-    }
-    ticking = false;
-  };
-
-  const onScrollMotion = () => {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(updateScroll);
-    }
-  };
-
-  updateScroll();
-  window.addEventListener('scroll', onScrollMotion, { passive: true });
-  window.addEventListener('resize', onScrollMotion);
-
-  /* ---------- hero pointer parallax ---------- */
-  const hero = $('[data-hero]');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (hero && !reduce && window.matchMedia('(pointer: fine)').matches) {
-    let raf = 0;
-    hero.addEventListener('pointermove', (e) => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        const r = hero.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        hero.style.setProperty('--px', x.toFixed(3));
-        hero.style.setProperty('--py', y.toFixed(3));
-        raf = 0;
-      });
-    });
-    hero.addEventListener('pointerleave', () => {
-      hero.style.setProperty('--px', '0');
-      hero.style.setProperty('--py', '0');
-    });
-  }
-
   /* ---------- Lite download branch ---------- */
-  const liteDownload = $('[data-download]');
-  const liteBranchRow = $('[data-lite-branch-row]');
-  const liteBranchButtons = $$('[data-lite-branch]');
-  const liteBranch = (branch) => {
-    const latest = D.latest.lite;
-    if (branch === 'gecko') {
-      return {
-        url: D.assets?.lite?.gecko
-          || `https://github.com/furry-maimai-fork/folia-lite/releases/download/v${latest}/Folia-Lite-Gecko-${latest}-arm64.apk`,
-        size: D.sizes?.gecko || '—',
-      };
-    }
-    return {
-      url: D.assets?.lite?.android || D.fileFor('lite', 'android', latest),
-      size: D.sizes?.android || D.limits?.lite || '—',
-    };
-  };
-
-  const setLiteBranch = (branch) => {
+  const liteBranches = $$('[data-lite-branch]');
+  function pickBranch(branch) {
     const next = branch === 'gecko' ? 'gecko' : 'stable';
     window.__FOLIA_LITE_BRANCH = next;
-    liteBranchButtons.forEach((button) => {
-      const active = button.dataset.liteBranch === next;
-      button.classList.toggle('is-active', active);
-      button.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-    if (liteDownload) {
-      const picked = liteBranch(next);
-      liteDownload.href = picked.url;
-      const size = document.querySelector('[data-dl-size]');
-      if (size) size.textContent = picked.size;
+    for (const button of liteBranches) {
+      const on = button.dataset.liteBranch === next;
+      button.classList.toggle('is-active', on);
+      button.setAttribute('aria-pressed', on);
     }
-    return next;
-  };
-
-  const syncLiteBranch = () => {
-    const lite = document.querySelector('[data-channel-btn].is-active')?.dataset.channel === 'lite';
-    if (liteBranchRow) liteBranchRow.hidden = !lite;
-    if (lite) setLiteBranch(window.__FOLIA_LITE_BRANCH || 'stable');
-    window.FoliaUI?.refresh();
-  };
-
-  liteBranchButtons.forEach((button) => {
+  }
+  pickBranch(new URLSearchParams(location.search).get('branch'));
+  for (const button of liteBranches) {
     button.addEventListener('click', () => {
-      const branch = setLiteBranch(button.dataset.liteBranch || 'stable');
+      pickBranch(button.dataset.liteBranch);
       window.FoliaUI?.refresh();
-      const url = new URL(window.location.href);
-      if (branch === 'stable') url.searchParams.delete('branch');
-      else url.searchParams.set('branch', branch);
-      window.history.replaceState(null, '', url);
+      if (location.protocol === 'file:') return;
+      const url = new URL(location.href);
+      if (button.dataset.liteBranch === 'stable') url.searchParams.delete('branch');
+      else url.searchParams.set('branch', 'gecko');
+      history.replaceState(null, '', url);
     });
-  });
-
-  if (liteBranchButtons.length) {
-    const requested = new URLSearchParams(window.location.search).get('branch');
-    window.__FOLIA_LITE_BRANCH = requested === 'gecko' ? 'gecko' : 'stable';
-    document.addEventListener('click', (event) => {
-      if (event.target.closest('[data-channel-btn], [data-platform-btn]')) {
-        window.setTimeout(syncLiteBranch, 0);
-      }
-    });
-    window.setTimeout(syncLiteBranch, 0);
   }
 
   const year = new Date().getFullYear();
-  $$('[data-year]').forEach((el) => { el.textContent = year; });
+  $$('[data-year]').forEach((el) => {
+    el.textContent = year;
+  });
 })();

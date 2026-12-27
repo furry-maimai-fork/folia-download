@@ -25,6 +25,7 @@
   let lastFocus = null;
   let toastTimer = 0;
   let loading = false;
+  let showingCounts = false;
 
   const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -41,8 +42,8 @@
     if (selectedLabel) selectedLabel.textContent = item.dataset.groupLabel;
     if (selectedHint) {
       selectedHint.textContent = item.classList.contains('is-full')
-        ? `群号 ${item.dataset.group} · 群已满，可复制群号`
-        : `群号 ${item.dataset.group} · 在 QQ 中搜索添加`;
+        ? `群号 ${item.dataset.group}，群已满，可复制群号`
+        : `群号 ${item.dataset.group}，在 QQ 中搜索添加`;
     }
   };
 
@@ -52,11 +53,6 @@
       if (item.disabled) return;
       select(item);
     }));
-  };
-
-  const showGroupLoading = () => {
-    if (!list) return;
-    list.innerHTML = '<div class="gp-group-loading">正在读取群列表…</div>';
   };
 
   const restoreStatic = () => {
@@ -71,7 +67,7 @@
     if (!list || !Array.isArray(groups) || groups.length === 0) return false;
     list.innerHTML = groups.map((group, index) => {
       const count = group.ok ? `${group.count}/${group.capacity}` : '';
-      const meta = count ? ` · ${count}` : '';
+      const meta = count ? ` ${count}` : '';
       const label = `${index + 1} 群`;
       const full = Boolean(group.full);
       return `
@@ -93,7 +89,9 @@
   const loadGroups = async () => {
     if (loading) return false;
     loading = true;
-    showGroupLoading();
+    // Keep the bundled list in place while the live member counts arrive.
+    const previous = selected;
+    list.setAttribute('aria-busy', 'true');
     let loaded = false;
     const controller = new AbortController();
     // 官方 QQ API 经公网/Cloudflare 往返可能超过 4.5 秒；给足时间，失败时仍恢复静态兜底。
@@ -109,7 +107,10 @@
         const data = await response.json();
         // 任何一条都查不到时，保留硬编码列表，绝不显示假人数。
         if (data?.ok && Array.isArray(data.groups) && data.groups.length > 0 && data.groups.some((group) => group.ok)) {
-          loaded = renderGroups(data.groups, data.recommended?.id);
+          const keep = previous !== selected ? selected?.dataset.group : data.recommended?.id;
+          window.FoliaMotion.fitHeight(dialog, () => {
+            loaded = renderGroups(data.groups, keep);
+          });
         }
       }
     } catch {
@@ -117,7 +118,9 @@
     } finally {
       window.clearTimeout(timer);
       loading = false;
-      if (!loaded) restoreStatic();
+      list.removeAttribute('aria-busy');
+      if (!loaded && showingCounts) window.FoliaMotion.fitHeight(dialog, restoreStatic);
+      showingCounts = loaded;
     }
     return loaded;
   };
@@ -126,15 +129,19 @@
     lastFocus = document.activeElement;
     select(selected);
     document.body.classList.add('group-open');
+    modal.inert=false;
     modal.setAttribute('aria-hidden', 'false');
+    modal.querySelector('.group-close').focus({preventScroll:true});
     // 每次打开都问一次 API；不缓存人数。
     void loadGroups();
   };
 
   const close = () => {
     document.body.classList.remove('group-open');
+    modal.inert=true;
     modal.setAttribute('aria-hidden', 'true');
-    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    if (lastFocus?.isConnected && !lastFocus.closest('[inert]')) lastFocus.focus({ preventScroll:true });
+    else document.querySelector('[data-menu-toggle]').focus({ preventScroll:true });
   };
 
   const showToast = (text) => {

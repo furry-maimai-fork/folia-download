@@ -15,7 +15,7 @@
     modal.innerHTML = [
       '<div class="ios-warning-backdrop" data-ios-warning-cancel></div>',
       '<div class="ios-warning-dialog" role="alertdialog" aria-modal="true" aria-labelledby="iosWarningTitle" aria-describedby="iosWarningDesc">',
-      '<div class="ios-warning-kicker">EXPERIMENTAL · iOS · UNSIGNED</div>',
+      '<div class="ios-warning-kicker">iOS UNSIGNED BUILD</div>',
       '<h2 id="iosWarningTitle">iOS 版是实验性安装包</h2>',
       '<p id="iosWarningDesc">iOS 版目前仍是实验性质：只覆盖前台基本播放、歌词动画与在线搜索 / 登录，功能和稳定性都不如桌面端。</p>',
       '<ul class="ios-warning-points">',
@@ -44,7 +44,7 @@
     pending = null;
     modal.classList.remove('is-open');
     document.body.classList.remove('ios-warning-open');
-    window.setTimeout(() => { if (!pending && modal) modal.hidden = true; }, 230);
+    modal.inert = true;
     if (lastFocus instanceof HTMLElement) lastFocus.focus({ preventScroll: true });
     lastFocus = null;
     resolve(accepted);
@@ -59,7 +59,9 @@
     }
     pending = resolve;
     lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    modal.inert = false;
     modal.hidden = false;
+    modal.getBoundingClientRect();
     document.body.classList.add('ios-warning-open');
     window.requestAnimationFrame(() => {
       if (!pending) return;

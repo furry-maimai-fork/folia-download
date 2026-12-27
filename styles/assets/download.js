@@ -110,9 +110,22 @@
     };
   };
 
+  const panel = modal.querySelector('.dlm-dialog');
+  let viewMotion;
   const setView = (which) => {
-    pickView.hidden = which !== 'pick';
-    progressView.hidden = which !== 'progress';
+    const old = pickView.hidden ? progressView : pickView;
+    const active = which==='pick' ? pickView : progressView;
+    if (active===old) return;
+    viewMotion?.cancel();
+    const swap = () => {
+      old.hidden=true;
+      active.hidden=false;
+      panel.scrollTop = 0;
+    };
+    if (!window.FoliaMotion.reduced.matches && modal.classList.contains('is-open')) {
+      window.FoliaMotion.fitHeight(panel, swap);
+      viewMotion = active.animate({clipPath:['inset(0 100% 0 0)','inset(0)']},{duration:380,easing:window.FoliaMotion.ease});
+    } else swap();
   };
 
   const setStatus = (text, kind = '') => {
@@ -162,7 +175,7 @@
       if (allRoutesFailed()) {
         // 测速全部失败时不再把按钮锁死：直接走 GitHub 官方直连，下载仍然可用。
         confirmBtn.disabled = false;
-        confirmBtn.textContent = '测速失败 · 改用 GitHub 官方直连';
+        confirmBtn.textContent = '测速失败，改用 GitHub 官方直连';
         return;
       }
       confirmBtn.disabled = true;
@@ -170,7 +183,7 @@
       return;
     }
     confirmBtn.disabled = false;
-    confirmBtn.textContent = `开始下载 · ${selected.ms} ms`;
+    confirmBtn.textContent = `开始下载 (${selected.ms} ms)`;
   };
 
   const displayResults = () => {
@@ -193,7 +206,7 @@
       latency.classList.toggle('is-best', result.ok && result.id === state.selected);
       latency.classList.toggle('is-fail', !result.ok);
       latency.textContent = result.ok ? `${result.ms} ms` : '不可用';
-      if (result.ok && result.id === state.selected) latency.textContent = `${result.ms} ms · 最快`;
+      if (result.ok && result.id === state.selected) latency.textContent = `${result.ms} ms (最快)`;
     });
     lines.sort((a, b) => {
       const ra = state.results.find((r) => r.id === a.dataset.route);
@@ -250,13 +263,14 @@
     state.results = [];
     confirmBtn.disabled = true;
     confirmBtn.textContent = '正在测速…';
-    renderLines();
+    if (modal.classList.contains('is-open')) window.FoliaMotion.fitHeight(panel, renderLines);
+    else renderLines();
     const results = await Promise.all(PROXIES.map(probe));
     if (token !== state.probeToken) return;
     state.results = results;
     const best = results.filter((r) => r.ok).sort((a, b) => a.ms - b.ms)[0];
     state.selected = best ? best.id : null;
-    displayResults();
+    window.FoliaMotion.fitHeight(panel, displayResults);
   };
 
   const openModal = (input) => {
@@ -281,16 +295,19 @@
     routeEl.textContent = '正在连接下载线路…';
     setStatus('');
     setView('pick');
+    panel.scrollTop = 0;
     confirmBtn.hidden = false;
     cancelBtn.hidden = false;
     closeBtn.hidden = false;
     $('[data-dlm-view="progress"] [data-dlm-close]').hidden = true;
+    // Lay out the actual routes before the first frame of the sheet.
+    runProbes();
+    modal.inert=false;
     modal.classList.add('is-open');
     modal.classList.remove('is-downloading');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('dlm-open');
-    setTimeout(() => $('.dlm-close')?.focus(), 30);
-    runProbes();
+    $('.dlm-close')?.focus({preventScroll:true});
   };
 
   const notifyStarted = (text = '已开始下载') => {
@@ -339,11 +356,12 @@
 
   const closeModal = () => {
     if (state.active) return;
+    modal.inert=true;
     modal.classList.remove('is-open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('dlm-open');
     state.probeToken += 1;
-    if (state.trigger) state.trigger.focus?.();
+    if (state.trigger) state.trigger.focus?.({preventScroll:true});
     state.trigger = null;
   };
 
@@ -378,7 +396,7 @@
 
   const startDirect = () => {
     if (nativeApp?.start) {
-      startNative(state.url, 'GitHub 官方直连 · 由 Folia Lite 下载');
+      startNative(state.url, 'GitHub 官方直连，由 Folia Lite 下载');
       return;
     }
     const a = document.createElement('a');
@@ -431,7 +449,7 @@
 
     const url = proxy.prefix + state.url;
     if (nativeApp?.start) {
-      startNative(url, `${selected.name} · 由 Folia Lite 下载`);
+      startNative(url, `${selected.name}，由 Folia Lite 下载`);
       return;
     }
 

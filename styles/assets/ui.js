@@ -16,9 +16,9 @@
 
   const os = detectOS();
   const osCopy = {
-    windows: { short: 'Windows', label: 'Windows · x64', matched: '已识别 Windows 64 位' },
-    macos: { short: 'macOS', label: 'macOS · arm64', matched: '已识别 macOS' },
-    linux: { short: 'Linux', label: 'Linux · amd64', matched: '已识别 Linux' },
+    windows: { short: 'Windows', label: 'Windows x64', matched: '已识别 Windows 64 位' },
+    macos: { short: 'macOS', label: 'macOS arm64', matched: '已识别 macOS' },
+    linux: { short: 'Linux', label: 'Linux amd64', matched: '已识别 Linux' },
     android: { short: 'Android', label: 'Android', matched: '已识别 Android' },
     ios: { short: 'iOS', label: 'iOS', matched: '已识别 iOS' },
     harmony: { short: 'HarmonyOS', label: 'HarmonyOS', matched: '已识别 HarmonyOS' },
@@ -60,7 +60,7 @@
       link.setAttribute('aria-disabled', 'false');
       delete link.dataset.dlmBypass;
       if (label) label.textContent = '在线体验 Folia';
-      if (note) note.textContent = '该平台暂无安装包，可直接在线使用 · AGPL-3.0';
+      if (note) note.textContent = '该平台暂无安装包，可直接在线使用 AGPL-3.0';
       return;
     }
     const channel = os === 'android' ? 'lite' : 'main';
@@ -77,8 +77,8 @@
     if (label) label.textContent = `下载 ${name} ${version}`;
     if (note) {
       note.textContent = platform === 'ios'
-        ? `iOS 未签名实验包 · ${size} · 需自行签名`
-        : `${meta.label} 安装包 · ${size} · AGPL-3.0`;
+        ? `iOS 未签名实验包 ${size} 需自行签名`
+        : `${meta.label} 安装包 ${size} AGPL-3.0`;
     }
   };
 
@@ -102,6 +102,8 @@
       if (!menu) return;
       menu.classList.remove('is-open');
       if (toggle) toggle.setAttribute('aria-expanded', 'false');
+      if (menu.contains(document.activeElement)) toggle.focus({preventScroll:true});
+      menu.inert=true;
       root.classList.remove('menu-open');
     };
 
@@ -118,26 +120,43 @@
       qa('[data-version-group]').forEach((group) => {
         const channel = group.dataset.versionGroup;
         const list = versionListFor(channel);
-        const head = channel === 'lite' ? '安卓精简版 · 最近版本' : channel === 'winlite' ? '电脑版精简版 · 最近版本' : '桌面版 · 最近版本';
+        const head = channel === 'lite' ? '安卓精简版最近版本' : channel === 'winlite' ? '电脑版精简版最近版本' : '桌面版最近版本';
         group.innerHTML = `<div class="ver-head">${head}</div>` + list.map((vd) => {
           const latest = vd.v === D.latest[channel];
           const active = vd.v === state.version;
           return `<button type="button" class="ver-item${active ? ' is-active' : ''}" data-version="${vd.v}">
-            <b>v${vd.v}</b><span>${latest ? '最新 · ' : ''}${vd.date}</span>
+            <b>v${vd.v}</b><span>${latest ? '最新 ' : ''}${vd.date}</span>
           </button>`;
         }).join('');
         group.hidden = channel !== state.channel;
       });
     };
 
-    const render = () => {
+    const animatedFields=qa('.download-big > div, .field-label b, .console-release p, .console-note');
+    const effects=new WeakMap();
+    function transitionValue(node) {
+      const previous=effects.get(node);
+      const start = previous?.playState === 'running' ? getComputedStyle(node).transform : 'translateY(6px)';
+      previous?.cancel();
+      // The label and the download URL change together. Never flash an
+      // empty label when several versions are selected in quick succession.
+      const animation=node.animate({ transform: [start,'translateY(0)'] },
+        {duration:342,easing:window.FoliaMotion.ease});
+      effects.set(node,animation);
+    }
+    const updateSelection = (animate) => {
+      const former=animate?animatedFields.map(n=>n.textContent):null;
       const meta = D.platformMeta[state.platform] || D.platformMeta.windows;
       const vd = versionData(state.version);
       const shownVersion = state.platform === 'ios' ? D.latest.ios : state.version;
       const isLite = state.channel === 'lite';
       const isWinLite = state.channel === 'winlite';
-      const branchRow = document.querySelector('[data-lite-branch-row]');
-      if (branchRow) branchRow.hidden = !isLite;
+      const branchRow = q('[data-lite-branch-row]');
+      if (branchRow) {
+        const closed = !isLite || state.version !== D.latest.lite;
+        branchRow.inert = closed;
+        branchRow.setAttribute('aria-hidden', String(closed));
+      }
       const unavailable = meta.available === false;
       const name = isLite ? 'Folia Lite' : isWinLite ? 'Folia Lite Windows' : 'Folia';
       const geckoBranch = isLite && window.__FOLIA_LITE_BRANCH === 'gecko' && state.version === D.latest.lite;
@@ -158,7 +177,7 @@
       const picked = versionDownloads || (state.version === D.latest[state.channel] ? latestDownloads : undefined);
       const downloadCount = isLite
         ? (geckoBranch ? picked?.gecko : picked?.android)
-        : (state.platform === 'ios' ? picked?.ios : picked?.windows);
+        : picked?.[state.platform];
       const title = unavailable ? `${meta.label} 暂无发行版` : `${name} ${shownVersion}`;
       const label = unavailable ? `${meta.label} 暂无发行版` : `下载 ${name} ${shownVersion}`;
       const detail = unavailable ? '暂无发行版' : meta.detail;
@@ -205,11 +224,13 @@
       });
       qa('[data-dl-platform]').forEach((el) => { el.textContent = detail; });
       qa('[data-sha-note]').forEach((el) => { el.textContent = unavailable ? '暂无安装包' : 'SHA256 校验在 GitHub'; });
-      qa('[data-dl-os]').forEach((el) => { el.textContent = isLite && !unavailable ? 'Android 安装包' : isWinLite && !unavailable ? 'Windows 单文件安装程序 · EXE' : detail; });
+      qa('[data-dl-os]').forEach((el) => { el.textContent = isLite && !unavailable ? 'Android 安装包' : isWinLite && !unavailable ? 'Windows 单文件安装程序 EXE' : detail; });
       qa('[data-dl-channel]').forEach((el) => {
         el.textContent = isLite ? '安卓精简版' : isWinLite ? '电脑版精简版' : (state.platform === 'ios' ? 'iOS 实验包' : '桌面完整版');
       });
-      qa('[data-latest-note]').forEach((el) => { el.textContent = `最新 ${shownVersion} · ${vd.date}`; });
+      qa('[data-latest-note]').forEach((el) => {
+        el.textContent = (atLatest ? '最新 ' : '') + shownVersion + ' (' + vd.date + ')';
+      });
       qa('[data-release-version]').forEach((el) => { el.textContent = unavailable ? '暂无' : `v${shownVersion}`; });
       qa('[data-release-note]').forEach((el) => {
         el.textContent = unavailable ? '该平台暂无发行版，可以先在线体验，或选择其他平台。' : vd.note;
@@ -220,13 +241,11 @@
       qa('[data-release]').forEach((el) => { el.hidden = unavailable; });
       qa('[data-unavailable-platform]').forEach((el) => { el.textContent = meta.label; });
 
-      renderMenus();
+      if (toggle) toggle.disabled = state.platform === 'ios' || unavailable;
+      // Leave the former rows intact while the menu is folding shut.
+      if (menu?.classList.contains('is-open')) renderMenus();
       setActive(qa('[data-channel-btn]'), state.channel);
       setActive(qa('[data-platform-btn]'), state.channel === 'lite' ? 'android' : state.platform);
-      setActive(qa('[data-version]'), state.version);
-      qa('[data-version-group]').forEach((group) => {
-        group.hidden = group.dataset.versionGroup !== state.channel;
-      });
 
       const windowsSmall = q('[data-platform-btn][data-platform="windows"] small');
       if (windowsSmall) windowsSmall.textContent = 'EXE';
@@ -235,11 +254,24 @@
         const disabled = isLite ? p !== 'android' : isWinLite ? p !== 'windows' : false;
         el.classList.toggle('is-disabled', disabled);
         el.setAttribute('aria-disabled', disabled ? 'true' : 'false');
+        el.disabled = disabled;
       });
       if (root.dataset.lockchannel !== 'true') {
-        qa('[data-channel-btn]').forEach((el) => { el.disabled = false; });
+        qa('[data-channel-btn]').forEach((el) => { el.disabled = false; el.setAttribute('aria-selected',el.dataset.channel===state.channel); });
       }
-      window.applyTextFloor?.();
+      if (animate) {
+        animatedFields.forEach((node,i)=>{
+          if (former[i] && node.textContent!==former[i] && node.getClientRects().length) transitionValue(node);
+        });
+      }
+    };
+
+    const render = () => {
+      const rect = root.getBoundingClientRect();
+      const animate = !!toggle && !window.FoliaMotion.reduced.matches && rect.top < innerHeight && rect.bottom > 0;
+      if (!animate) return updateSelection(false);
+      const { fitHeight } = window.FoliaMotion;
+      fitHeight(q('.console-main'), () => fitHeight(q('.release-details'), () => updateSelection(true)));
     };
 
     qa('[data-channel-btn]').forEach((btn) => {
@@ -285,9 +317,36 @@
     }
 
     if (toggle && menu) {
+      menu.inert=true;
+      const menuItems=()=>qa('[data-version-group]:not([hidden]) .ver-item');
+      menu.addEventListener('keydown',e=>{
+        if (!['ArrowUp','ArrowDown','Home','End'].includes(e.key)) return;
+        e.preventDefault();
+        const choices=menuItems(), idx=choices.indexOf(document.activeElement);
+        if (!choices.length) return;
+        const next=e.key==='Home'?0:e.key==='End'?choices.length-1:
+          (idx+(e.key==='ArrowUp'?-1:1)+choices.length)%choices.length;
+        choices[next].focus();
+      });
+      toggle.addEventListener('keydown',e=>{
+        if (e.key!=='ArrowDown' && e.key!=='ArrowUp') return;
+        e.preventDefault();
+        if (!menu.classList.contains('is-open')) toggle.click();
+        const items=menuItems();
+        (items.find(t=>t.classList.contains('is-active'))||items[0])?.focus();
+      });
       toggle.addEventListener('click', (e) => {
         e.stopPropagation();
         const open = !menu.classList.contains('is-open');
+        if (open) {
+          renderMenus();
+          const r=toggle.getBoundingClientRect();
+          const up=innerHeight-r.bottom<225 && r.top>300;
+          menu.classList.toggle('up',up);
+          menu.style.maxHeight=Math.min(342,Math.max(150,up?r.top-92:innerHeight-r.bottom-20))+'px';
+          menu.scrollTop=0;
+        }
+        menu.inert=!open;
         menu.classList.toggle('is-open', open);
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         root.classList.toggle('menu-open', open);

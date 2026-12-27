@@ -8,11 +8,9 @@ body.ios-warning-open { overflow: hidden; }
   display: grid;
   place-items: center;
   padding: 24px;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.22s, visibility 0.22s;
+  visibility:hidden;
 }
-.ios-warning.is-open { opacity: 1; visibility: visible; }
+.ios-warning.is-open { visibility:visible; }
 .ios-warning-backdrop {
   position: absolute;
   inset: 0;
@@ -96,7 +94,7 @@ body.ios-warning-open { overflow: hidden; }
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
-  transition: 0.16s;
+  transition:transform .28s var(--ease);
 }
 .ios-warning-btn.is-ghost {
   border: 1px solid var(--line);
