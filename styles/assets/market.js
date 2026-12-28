@@ -17,6 +17,14 @@
     const url = new URL(path, host);
     return url.origin === host && url.pathname.startsWith(prefix) ? url.href : '';
   };
+  // Awaiting-review packages are bundled with the site until upstream signs
+  // and hosts them. Their downloads stay on this origin, including file://.
+  const bundledDownload = path => {
+    if (typeof path !== 'string' || !path.startsWith('/downloads/')) return '';
+    return new URL(path.slice(1), location.href).href;
+  };
+  const downloadUrl = item => item?.pending === true
+    ? bundledDownload(item.download?.url) : asset(item?.download?.url, '/downloads/');
   // The same published packages back the small selection on the main page
   // and the community styles. Resolve IDs, not translated display names.
   const linked = new Map();
@@ -29,24 +37,25 @@
   let packages = bundled;
   const featured = new Map();
   for (const item of window.FOLIA.mods) {
-    const match = snapshot.mods.find(m => item.url === host + '/downloads/' + m.id + '-' + item.version + '.zip');
+    const match = snapshot.mods.find(m => m.id === item.id)
+      || snapshot.mods.find(m => item.url === host + '/downloads/' + m.id + '-' + item.version + '.zip');
     if (match) featured.set(item.id,match.id);
   }
   window.FoliaPackages = {
     forStyle(style) {
       const item = packages.get(linked.get(style.id));
-      return asset(item?.download?.url,'/downloads/');
+      return downloadUrl(item);
     },
     forFeature(mod) {
       const item = packages.get(featured.get(mod.id));
-      const url = asset(item?.download?.url,'/downloads/');
+      const url = downloadUrl(item);
       return url ? {...mod, version:item.version, url, size:fileSize(item.download.size)} : mod;
     },
   };
 
   // The recommended order only affects this view.
   const first = ['lizi-558-tape-memory', 'room', 'lizi-621-overpass', 'go-code-lyrics',
-    'lizi-552-rainpavilion', 'lizi-631-startrack', 'letterpress', 'particles3d'];
+    'lizi-631-startrack', 'letterpress', 'particles3d'];
   const last = ['lizi-628-paperflash', 'sonic-bg', 'lizi-561-popart', 'lizi-563-arcade', 'lizi-559-highway'];
   const rank = id => first.includes(id) ? first.indexOf(id) - first.length :
     last.includes(id) ? last.indexOf(id) + 1 : 0;
@@ -57,7 +66,7 @@
     const mods = [];
     const used = new Set();
     for (const raw of data.mods) {
-      const url = asset(raw.download?.url, '/downloads/');
+      const url = raw.pending === true ? bundledDownload(raw.download?.url) : asset(raw.download?.url, '/downloads/');
       if (!url || typeof raw.id !== 'string' || used.has(raw.id)) continue;
       used.add(raw.id);
       const { id, category, version, author } = raw;
@@ -680,7 +689,13 @@
       try {
         const res = await fetch(host + '/catalog.json', {cache:'no-cache',signal:controller.signal});
         if (!res.ok) return;
-        const next = readCatalog(await res.json());
+        // Keep bundled awaiting-review packages visible after the upstream
+        // refresh. A pending entry replaces the same id from upstream until
+        // its reviewed version is hosted there.
+        const pending = snapshot.mods.filter(m => m.pending === true);
+        const pendingIds = new Set(pending.map(m => m.id));
+        const live = await res.json();
+        const next = readCatalog({...live, mods:[...live.mods.filter(m => !pendingIds.has(m.id)), ...pending]});
         refreshed = true;
         if (next.mods.length === catalog.mods.length && next.mods.every((m,i) =>
           m.id === catalog.mods[i].id && m.url === catalog.mods[i].url && m.date === catalog.mods[i].date)) return;

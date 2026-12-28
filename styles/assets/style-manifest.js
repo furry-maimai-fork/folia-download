@@ -294,13 +294,6 @@ window.FOLIA_STYLES = [
     "image": "styles/assets/styles/lizi-510-blockwall-stage.jpg"
   },
   {
-    "id": "lizi-552-rainpavilion-stage",
-    "label": "烟雨江南",
-    "kind": "mod",
-    "tag": "社区",
-    "image": "styles/assets/styles/lizi-552-rainpavilion-stage.jpg"
-  },
-  {
     "id": "lizi-542-thunderhead-stage",
     "label": "雷暴云砧",
     "kind": "mod",
@@ -390,5 +383,439 @@ window.FOLIA_STYLES = [
     "kind": "mod",
     "tag": "社区",
     "image": "styles/assets/styles/kotonoha.png"
+  },
+  {
+    "id": "miro",
+    "label": "米偌",
+    "kind": "builtin",
+    "tag": "内置",
+    "image": "styles/assets/styles/miro.jpg"
+  },
+  {
+    "id": "tune",
+    "label": "调谐",
+    "kind": "builtin",
+    "tag": "内置",
+    "image": "styles/assets/styles/tune.jpg"
+  },
+  {
+    "id": "lizi-008-snow-stage",
+    "label": "静雪",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-008-snow-stage.jpg"
+  },
+  {
+    "id": "lizi-027-code-rain-stage",
+    "label": "代码雨",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-027-code-rain-stage.jpg"
+  },
+  {
+    "id": "lizi-305-cobalt-grid-stage",
+    "label": "钴蓝网格",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-305-cobalt-grid-stage.jpg"
+  },
+  {
+    "id": "lizi-514-heavy-type-stage",
+    "label": "重字",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-514-heavy-type-stage.jpg"
+  },
+  {
+    "id": "lizi-519-prism-euphoria-stage",
+    "label": "琉璃幻境",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-519-prism-euphoria-stage.jpg"
+  },
+  {
+    "id": "lizi-558-tape-memory-stage",
+    "label": "98磁带记忆",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-558-tape-memory-stage.jpg"
+  },
+  {
+    "id": "lizi-564-darkroom-stage",
+    "label": "暗房显影",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-564-darkroom-stage.jpg"
+  },
+  {
+    "id": "lizi-568-chainsaw-sparks-stage",
+    "label": "重工电锯火花",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-568-chainsaw-sparks-stage.jpg"
+  },
+  {
+    "id": "lizi-570-bloodmoon-crows-stage",
+    "label": "血月鸦群",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-570-bloodmoon-crows-stage.jpg"
+  },
+  {
+    "id": "lizi-581-spatial-glass-stage",
+    "label": "空间玻璃视窗",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-581-spatial-glass-stage.jpg"
+  },
+  {
+    "id": "lizi-584-architectural-blueprint-stage",
+    "label": "建筑工程蓝图",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-584-architectural-blueprint-stage.jpg"
+  },
+  {
+    "id": "lizi-618-last-metro-stage",
+    "label": "末班地铁",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-618-last-metro-stage.jpg"
+  },
+  {
+    "id": "lizi-620-fireworks-stage",
+    "label": "烟花",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-620-fireworks-stage.jpg"
+  },
+  {
+    "id": "lizi-660-mirror-tide-stage",
+    "label": "镜潮",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-660-mirror-tide-stage.jpg"
+  },
+  {
+    "id": "lizi-663-spring-verse-stage",
+    "label": "弹簧诗行",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-663-spring-verse-stage.jpg"
+  },
+  {
+    "id": "lizi-664-deep-specimen-stage",
+    "label": "深渊标本",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-664-deep-specimen-stage.jpg"
+  },
+  {
+    "id": "lizi-665-color-gazette-stage",
+    "label": "彩色刊报",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-665-color-gazette-stage.jpg"
+  },
+  {
+    "id": "lizi-666-perler-beads-stage",
+    "label": "拼豆工坊",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-666-perler-beads-stage.jpg"
+  },
+  {
+    "id": "lizi-668-polarity-kinetics-stage",
+    "label": "极性排版",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-668-polarity-kinetics-stage.jpg"
+  },
+  {
+    "id": "lizi-669-sent-ios26-stage",
+    "label": "已发送 · iOS 26",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-669-sent-ios26-stage.jpg"
+  },
+  {
+    "id": "lizi-671-four-seasons-stage",
+    "label": "四季林径",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-671-four-seasons-stage.jpg"
+  },
+  {
+    "id": "lizi-672-bobo-pop-stage",
+    "label": "啵啵白纸",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-672-bobo-pop-stage.jpg"
+  },
+  {
+    "id": "lizi-674-neon-alley-stage",
+    "label": "霓虹雨巷",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-674-neon-alley-stage.jpg"
+  },
+  {
+    "id": "lizi-675-flipbook-theater-stage",
+    "label": "手翻书剧场",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-675-flipbook-theater-stage.jpg"
+  },
+  {
+    "id": "lizi-678-kinetic-mobile-stage",
+    "label": "悬塑平衡术",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-678-kinetic-mobile-stage.jpg"
+  },
+  {
+    "id": "lizi-679-macro-cli-cinema-stage",
+    "label": "微距终端影院",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-679-macro-cli-cinema-stage.jpg"
+  },
+  {
+    "id": "lizi-680-fl-track-deck-stage",
+    "label": "FL 音轨台",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-680-fl-track-deck-stage.jpg"
+  },
+  {
+    "id": "lizi-681-kinetic-type-stage",
+    "label": "动能排版",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-681-kinetic-type-stage.jpg"
+  },
+  {
+    "id": "lizi-683-convex-mirror-stage",
+    "label": "凸镜剧场",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-683-convex-mirror-stage.jpg"
+  },
+  {
+    "id": "lizi-685-swiss-collage-stage",
+    "label": "瑞士拼贴",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-685-swiss-collage-stage.jpg"
+  },
+  {
+    "id": "lizi-686-slit-scan-stage",
+    "label": "光学狭缝",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-686-slit-scan-stage.jpg"
+  },
+  {
+    "id": "lizi-690-dada-collage-stage",
+    "label": "达达剪贴",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-690-dada-collage-stage.jpg"
+  },
+  {
+    "id": "lizi-696-washi-poetry-stage",
+    "label": "和纸诗镜",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-696-washi-poetry-stage.jpg"
+  },
+  {
+    "id": "lizi-697-glitter-stack-stage",
+    "label": "流光表情堆",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-697-glitter-stack-stage.jpg"
+  },
+  {
+    "id": "lizi-699-chrono-guillotine-stage",
+    "label": "断时巨刃",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-699-chrono-guillotine-stage.jpg"
+  },
+  {
+    "id": "lizi-700-zero-gravity-stage",
+    "label": "失重建筑",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-700-zero-gravity-stage.jpg"
+  },
+  {
+    "id": "lizi-701-daw-lens-stage",
+    "label": "声轨锁镜",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-701-daw-lens-stage.jpg"
+  },
+  {
+    "id": "lizi-702-pixel-odyssey-stage",
+    "label": "像素奇旅",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-702-pixel-odyssey-stage.jpg"
+  },
+  {
+    "id": "lizi-714-optical-diffraction-stage",
+    "label": "光栅字境",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-714-optical-diffraction-stage.jpg"
+  },
+  {
+    "id": "lizi-715-handwriting-stage",
+    "label": "手写",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-715-handwriting-stage.jpg"
+  },
+  {
+    "id": "lizi-716-walking-line-stage",
+    "label": "空间游走之线",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-716-walking-line-stage.jpg"
+  },
+  {
+    "id": "lizi-717-industrial-archive-stage",
+    "label": "暗工业档案",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-717-industrial-archive-stage.jpg"
+  },
+  {
+    "id": "lizi-720-signal-tear-stage",
+    "label": "信号撕裂",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lizi-720-signal-tear-stage.jpg"
+  },
+  {
+    "id": "cocteau-dreams",
+    "label": "Cocteau Dreams",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/cocteau-dreams.jpg"
+  },
+  {
+    "id": "stellar-stub",
+    "label": "下一站，重逢",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/stellar-stub.jpg"
+  },
+  {
+    "id": "pixel-journey",
+    "label": "像素旅途",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/pixel-journey.jpg"
+  },
+  {
+    "id": "visualizer-motionlab",
+    "label": "动字实验台",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/visualizer-motionlab.jpg"
+  },
+  {
+    "id": "signal-channel",
+    "label": "失真频道",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/signal-channel.jpg"
+  },
+  {
+    "id": "huanjing",
+    "label": "换景",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/huanjing.jpg"
+  },
+  {
+    "id": "zhaixing",
+    "label": "摘星",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/zhaixing.jpg"
+  },
+  {
+    "id": "visualizer-kinetic",
+    "label": "文字PV",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/visualizer-kinetic.jpg"
+  },
+  {
+    "id": "moonfall",
+    "label": "月落星阶",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/moonfall.jpg"
+  },
+  {
+    "id": "lyrics-motion-custom",
+    "label": "流动字幕 · 自定义",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lyrics-motion-custom.jpg"
+  },
+  {
+    "id": "lyrics-motion-picker",
+    "label": "流动字幕 · 简单配置",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/lyrics-motion-picker.jpg"
+  },
+  {
+    "id": "sandglint",
+    "label": "流麻闪粉",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/sandglint.jpg"
+  },
+  {
+    "id": "candy-flight",
+    "label": "糖果飞行",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/candy-flight.jpg"
+  },
+  {
+    "id": "huayu",
+    "label": "话语",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/huayu.jpg"
+  },
+  {
+    "id": "molten-iron-fireworks",
+    "label": "铁树银花",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/molten-iron-fireworks.jpg"
+  },
+  {
+    "id": "aftertide",
+    "label": "潮落 · 多米诺",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/aftertide.jpg"
+  },
+  {
+    "id": "salamander-superdeep",
+    "label": "Salamander SuperDeep",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/salamander-superdeep.jpg"
   }
 ];

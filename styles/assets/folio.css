@@ -381,8 +381,8 @@ footer.footer { background:var(--bg); border:0; }
 }
 
 /* Community catalogue. The words and credits stay outside the artwork. */
-.mod-exhibit { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(302px,1fr); gap:clamp(38px,5.6vw,92px); margin-top:clamp(24px,3.4svh,48px); align-items:start; }
-.mod-feature,.mod-program { min-width:0; }
+.mod-exhibit { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(302px,1fr); gap:clamp(38px,5.6vw,92px); margin-top:clamp(24px,3.4svh,48px); align-items:stretch; }
+.mod-feature,.mod-program,.mod-program-inner { min-width:0; }
 .mod-stage { position:relative; overflow:hidden; border-radius:clamp(14px,1.6vw,27px); background:var(--soft); aspect-ratio:16/9; }
 .mod-stage canvas { display:block; width:100%; height:100%; cursor:grab; touch-action:pan-y pinch-zoom; }
 .mod-stage canvas:active { cursor:grabbing; }
@@ -397,7 +397,11 @@ footer.footer { background:var(--bg); border:0; }
 .mod-caption .action { min-height:51px; padding-inline:22px; }
 .mod-caption small { padding-left:10px; border-left:1px solid color-mix(in srgb,var(--bg) 40%,var(--ink)); font-size:14px; font-weight:400; }
 .mod-program { position:relative; }
-.mod-grid { display:flex; flex-direction:column; position:relative; }
+.mod-program-inner { position:absolute; inset:0; display:flex; flex-direction:column; min-height:0; }
+.mod-grid { display:flex; flex:1 1 auto; flex-direction:column; position:relative; min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--line) transparent; }
+.mod-grid::-webkit-scrollbar { width:6px; }
+.mod-grid::-webkit-scrollbar-track { background:transparent; }
+.mod-grid::-webkit-scrollbar-thumb { background:var(--line); border-radius:999px; }
 .mod-jog { display:flex; align-items:center; gap:6px; margin-top:-6px; padding-bottom:8px; border-bottom:1px solid var(--line); }
 .mod-jog span { margin-right:auto; font-size:14px; font-weight:550; letter-spacing:.07em; font-variant-numeric:tabular-nums; }
 .mod-jog button { width:38px; height:38px; font-size:16px; background:var(--soft); }
@@ -426,10 +430,11 @@ footer.footer { background:var(--bg); border:0; }
 @media(max-width:820px) {
   .mod-exhibit { display:flex; flex-direction:column; gap:22px; }
   .mod-feature { display:contents; }
+  .mod-program-inner { display:contents; }
   .mod-stage,.mod-caption,.mod-program { width:100%; }
   .mod-caption { order:2; margin-top:0; }
   .mod-jog { display:none; }
-  .mod-grid { display:flex; flex-direction:row; gap:10px; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x proximity; overscroll-behavior-inline:contain; }
+  .mod-grid { display:flex; flex:none; flex-direction:row; gap:10px; min-height:auto; overflow-x:auto; overflow-y:hidden; overscroll-behavior:auto; overscroll-behavior-inline:contain; scrollbar-width:none; scroll-snap-type:x proximity; }
   .mod-grid::-webkit-scrollbar { display:none; }
   .mod-work { scroll-snap-align:center; display:flex; width:clamp(80px,23vw,112px); flex:none; flex-direction:column; padding:0 0 6px; gap:8px; border:0; min-height:0; }
   .mod-mini,.mod-work[aria-pressed=true] .mod-mini,.mod-work:hover .mod-mini { clip-path:inset(0 round 8px); width:100%; }

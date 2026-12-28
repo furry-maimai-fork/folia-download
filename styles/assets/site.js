@@ -12,7 +12,7 @@
       (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]
     );
 
-  /* A single featured artwork plus an index of the bundled community mods.
+  /* A single featured artwork plus an index of the curated featured mods.
      The columns roll in sequence. Each column draws two butt-joined source
      rectangles, so scrubbing backwards never reveals a captured blend. */
   const { track, clamp, mix, smooth, indicator, reduced, replace, fitHeight } = window.FoliaMotion;
@@ -32,7 +32,7 @@
     next = $('[data-mod-next]');
   const total = $('[data-mod-total]');
   const details = $('[data-mod-description]');
-  const focusMod = D.mods.find((m) => m.id === 'lizi-552') || D.mods[0];
+  const focusMod = D.mods.find((m) => m.id === 'candy-flight') || D.mods[0];
   const all = [focusMod, ...D.mods.filter((m) => m !== focusMod)];
   const modButtons = new Map(),
     images = new Map();
@@ -136,6 +136,17 @@
     if (mobile.matches) {
       const left = row.offsetLeft - (grid.clientWidth - row.offsetWidth) / 2;
       grid.scrollTo({ left, behavior: animate && !reduced.matches ? 'smooth' : 'instant' });
+    } else if (grid.scrollHeight > grid.clientHeight) {
+      // Keep the selected row in the desktop list's own viewport without
+      // letting the full catalogue stretch the exhibit.
+      const top = row.offsetTop;
+      const bottom = top + row.offsetHeight;
+      if (top < grid.scrollTop || bottom > grid.scrollTop + grid.clientHeight) {
+        grid.scrollTo({
+          top: top - (grid.clientHeight - row.offsetHeight) / 2,
+          behavior: animate && !reduced.matches ? 'smooth' : 'instant',
+        });
+      }
     }
     // Commit the package, file size and title at the same aperture boundary.
     const update = () => {

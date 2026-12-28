@@ -50,7 +50,8 @@ async function sync() {
     const {id, name, author, description, version, category, updatedAt} = mod;
     const owners = mod.owners?.map(owner => ({login: owner.login})) || [];
     return {id, name, author, owners, description, version, category, updatedAt,
-      download:{url:mod.download.url, size:mod.download.size}, preview:{url:mod.preview.url}};
+      download:{url:mod.download.url, size:mod.download.size}, preview:{url:mod.preview.url},
+      ...(mod.pending === true ? {pending: true} : {})};
   });
   let next = 0;
   async function worker() {

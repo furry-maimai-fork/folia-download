@@ -530,7 +530,6 @@
     'lizi-559-highway-stage': '#e876a3',
     machi: '#6cb9c6',
     'lizi-628-paperflash-stage': '#d3aa68',
-    'lizi-552-rainpavilion-stage': '#84b7a7',
     hanabi: '#a083fa',
     'lizi-621-overpass-stage': '#ed8750',
     pendolo: '#699aca',
