@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T22:56:04.616Z",
+  "generatedAt": "2026-12-28T02:53:57.983Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.6",
@@ -21,7 +21,7 @@
       "linux": "258.6 MB"
     },
     "downloads": {
-      "windows": 11332
+      "windows": 11861
     }
   },
   "lite": {
@@ -39,8 +39,8 @@
       "gecko": "189.8 MB"
     },
     "downloads": {
-      "android": 57,
-      "gecko": 1
+      "android": 235,
+      "gecko": 6
     }
   },
   "winlite": {
@@ -56,28 +56,28 @@
       "windows": "20.7 MB"
     },
     "downloads": {
-      "windows": 231
+      "windows": 234
     }
   },
   "downloadsByVersion": {
     "main": {
+      "limo": {
+        "windows": 1
+      },
       "0.8.6": {
-        "windows": 11332
+        "windows": 11861
       },
       "0.8.5": {
-        "windows": 597
-      },
-      "limo": {
-        "windows": 117
+        "windows": 601
       },
       "0.8.4": {
-        "windows": 119877
+        "windows": 119891
       },
       "0.8.3": {
         "windows": 2777
       },
       "0.8.2": {
-        "windows": 197573
+        "windows": 197583
       },
       "0.8.1": {
         "windows": 2138
@@ -95,7 +95,7 @@
         "windows": 78132
       },
       "0.7.28": {
-        "windows": 69841
+        "windows": 69850
       },
       "0.7.27": {
         "windows": 55844
@@ -110,7 +110,7 @@
         "windows": 9569
       },
       "0.7.23": {
-        "windows": 96743
+        "windows": 96744
       },
       "cielo-claude-nifty-bardeen-wvna8s-dc7c665": {
         "windows": 774
@@ -361,15 +361,15 @@
     },
     "lite": {
       "3.0.0": {
-        "android": 57,
-        "gecko": 1
+        "android": 235,
+        "gecko": 6
       },
       "2.7.0": {
         "android": 937,
         "gecko": 56
       },
       "2.6.0": {
-        "android": 691,
+        "android": 719,
         "gecko": 81
       },
       "2.5.0": {
@@ -433,7 +433,7 @@
         "gecko": 22
       },
       "2.1.6": {
-        "android": 882,
+        "android": 886,
         "gecko": 257
       },
       "2.1.5": {
@@ -581,7 +581,7 @@
         "windows": 4
       },
       "0.0.5": {
-        "windows": 9
+        "windows": 11
       },
       "0.0.4": {
         "windows": 4
