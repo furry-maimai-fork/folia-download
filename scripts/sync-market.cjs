@@ -61,6 +61,9 @@ async function sync() {
       const entry = entries[next++];
       const filename = path.join(folder, entry.id + '.webp');
       if (entry.pending && existsSync(filename)) continue;
+      // HD previews rendered in CI-local assets are canonical once present;
+      // don't replace them with upstream's 960px publisher still on each sync.
+      if (existsSync(filename) && (await sharp(filename).metadata()).width >= 1600) continue;
       const image = await sharp(await get(entry.preview.url)).rotate()
         .resize({width:960, withoutEnlargement:true}).webp({quality:80}).toBuffer();
       await fs.writeFile(filename, image);
