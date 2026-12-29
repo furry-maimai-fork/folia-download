@@ -223,7 +223,7 @@
           : '';
       });
       qa('[data-dl-platform]').forEach((el) => { el.textContent = detail; });
-      qa('[data-sha-note]').forEach((el) => { el.textContent = unavailable ? '暂无安装包' : 'SHA256 校验在 GitHub'; });
+      qa('[data-sha-note]').forEach((el) => { el.textContent = unavailable ? '暂无安装包' : '校验码请去 GitHub 查看'; });
       qa('[data-dl-os]').forEach((el) => { el.textContent = isLite && !unavailable ? 'Android 安装包' : isWinLite && !unavailable ? 'Windows 单文件安装程序 EXE' : detail; });
       qa('[data-dl-channel]').forEach((el) => {
         el.textContent = isLite ? '安卓精简版' : isWinLite ? '电脑版精简版' : (state.platform === 'ios' ? 'iOS 实验包' : '桌面完整版');

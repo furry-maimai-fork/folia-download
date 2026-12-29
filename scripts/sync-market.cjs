@@ -43,6 +43,11 @@ async function sync() {
   const source = input ? await fs.readFile(input) : await get('/catalog.json');
   const {categories, mods} = JSON.parse(source);
   if (!categories?.length || !mods?.length) throw new Error('Empty market catalog');
+  // Site copywriting alias, reapplied after every upstream refresh.
+  const categoryAliases = {sample: {'zh-CN': '开发者示例'}};
+  for (const category of categories) {
+    if (categoryAliases[category.id]) category.label = {...category.label, ...categoryAliases[category.id]};
+  }
   await fs.mkdir(folder, {recursive:true});
   const entries = mods.map(mod => {
     const pending = mod.pending === true;
