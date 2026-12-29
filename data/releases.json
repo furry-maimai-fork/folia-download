@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:40:55.570Z",
+  "generatedAt": "2026-12-29T13:38:49.600Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.6",
@@ -21,7 +21,7 @@
       "linux": "258.6 MB"
     },
     "downloads": {
-      "windows": 20467
+      "windows": 24749
     }
   },
   "lite": {
@@ -39,8 +39,8 @@
       "gecko": "189.8 MB"
     },
     "downloads": {
-      "android": 1247,
-      "gecko": 127
+      "android": 1412,
+      "gecko": 148
     }
   },
   "winlite": {
@@ -56,55 +56,55 @@
       "windows": "20.7 MB"
     },
     "downloads": {
-      "windows": 261
+      "windows": 268
     }
   },
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 133
+        "windows": 179
       },
       "0.8.6": {
-        "windows": 20467
+        "windows": 24749
       },
       "0.8.5": {
-        "windows": 636
+        "windows": 643
       },
       "0.8.4": {
-        "windows": 120110
+        "windows": 120146
       },
       "0.8.3": {
-        "windows": 2790
+        "windows": 2793
       },
       "0.8.2": {
-        "windows": 197946
+        "windows": 198061
       },
       "0.8.1": {
-        "windows": 2143
+        "windows": 2146
       },
       "cielo-main-2ac1f62": {
         "windows": 18
       },
       "0.8.0": {
-        "windows": 11907
+        "windows": 11908
       },
       "cielo": {
-        "windows": 1085
+        "windows": 1092
       },
       "0.7.29": {
-        "windows": 78142
+        "windows": 78183
       },
       "0.7.28": {
-        "windows": 69870
+        "windows": 69896
       },
       "0.7.27": {
-        "windows": 55845
+        "windows": 55851
       },
       "0.7.26": {
         "windows": 26466
       },
       "0.7.25": {
-        "windows": 127829
+        "windows": 127831
       },
       "0.7.24": {
         "windows": 9569
@@ -125,10 +125,10 @@
         "windows": 80984
       },
       "0.7.21": {
-        "windows": 94637
+        "windows": 94641
       },
       "0.7.20": {
-        "windows": 79897
+        "windows": 79902
       },
       "0.7.19": {
         "windows": 42712
@@ -361,19 +361,19 @@
     },
     "lite": {
       "3.0.0": {
-        "android": 1247,
-        "gecko": 127
+        "android": 1412,
+        "gecko": 148
       },
       "2.7.0": {
-        "android": 939,
+        "android": 941,
         "gecko": 56
       },
       "2.6.0": {
-        "android": 834,
+        "android": 842,
         "gecko": 83
       },
       "2.5.0": {
-        "android": 359,
+        "android": 360,
         "gecko": 45
       },
       "2.4.1": {
@@ -473,7 +473,7 @@
         "gecko": 20
       },
       "1.3.1": {
-        "android": 826,
+        "android": 828,
         "gecko": 315
       },
       "1.3.0": {
