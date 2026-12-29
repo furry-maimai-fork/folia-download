@@ -1,0 +1,11 @@
+{
+  "id": "cinerama",
+  "styleId": "cinerama-cinerama-screen",
+  "name": "巨幕",
+  "kind": "mod",
+  "version": "2026-12-29.2",
+  "modVersion": "1.0.1",
+  "width": 1200,
+  "height": 675,
+  "image": "https://dl.folia-ce.cn/styles/assets/styles/cinerama-cinerama-screen.jpg"
+}

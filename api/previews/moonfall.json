@@ -1,0 +1,11 @@
+{
+  "id": "moonfall",
+  "styleId": "moonfall",
+  "name": "月落星阶",
+  "kind": "mod",
+  "version": "2026-12-29.2",
+  "modVersion": "1.4.0",
+  "width": 1200,
+  "height": 675,
+  "image": "https://dl.folia-ce.cn/styles/assets/styles/moonfall.jpg"
+}

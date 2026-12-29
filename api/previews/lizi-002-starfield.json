@@ -1,0 +1,11 @@
+{
+  "id": "lizi-002-starfield",
+  "styleId": "lizi-002-starfield-stage",
+  "name": "星际歌词",
+  "kind": "mod",
+  "version": "2026-12-29.2",
+  "modVersion": "1.0.1",
+  "width": 1200,
+  "height": 675,
+  "image": "https://dl.folia-ce.cn/styles/assets/styles/lizi-002-starfield-stage.jpg"
+}

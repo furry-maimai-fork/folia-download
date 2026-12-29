@@ -1,0 +1,11 @@
+{
+  "id": "wenflash",
+  "styleId": "wenflash-wenflash",
+  "name": "文闪",
+  "kind": "mod",
+  "version": "2026-12-29.2",
+  "modVersion": "2.0.3",
+  "width": 1200,
+  "height": 675,
+  "image": "https://dl.folia-ce.cn/styles/assets/styles/wenflash-wenflash.jpg"
+}

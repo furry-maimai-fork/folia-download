@@ -1,0 +1,11 @@
+{
+  "id": "wave-light",
+  "styleId": "wave-light-wave-light",
+  "name": "动感波光",
+  "kind": "mod",
+  "version": "2026-12-29.2",
+  "modVersion": "1.6.0",
+  "width": 1200,
+  "height": 675,
+  "image": "https://dl.folia-ce.cn/styles/assets/styles/wave-light-wave-light.jpg"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "tune",
+  "styleId": "tune",
+  "name": "调谐",
+  "kind": "builtin",
+  "version": "2026-12-29.2",
+  "modVersion": null,
+  "width": 1200,
+  "height": 675,
+  "image": "https://dl.folia-ce.cn/styles/assets/styles/tune.jpg"
+}

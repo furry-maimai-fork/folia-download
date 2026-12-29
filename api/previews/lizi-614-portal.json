@@ -1,0 +1,11 @@
+{
+  "id": "lizi-614-portal",
+  "styleId": "lizi-614-portal-stage",
+  "name": "非欧传送门",
+  "kind": "mod",
+  "version": "2026-12-29.2",
+  "modVersion": "1.0.1",
+  "width": 1200,
+  "height": 675,
+  "image": "https://dl.folia-ce.cn/styles/assets/styles/lizi-614-portal-stage.jpg"
+}

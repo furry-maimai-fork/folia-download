@@ -1,0 +1,11 @@
+{
+  "id": "lizi-700-zero-gravity",
+  "styleId": "lizi-700-zero-gravity-stage",
+  "name": "失重建筑",
+  "kind": "mod",
+  "version": "2026-12-29.2",
+  "modVersion": "1.0.0",
+  "width": 1200,
+  "height": 675,
+  "image": "https://dl.folia-ce.cn/styles/assets/styles/lizi-700-zero-gravity-stage.jpg"
+}

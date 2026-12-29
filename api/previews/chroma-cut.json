@@ -1,0 +1,11 @@
+{
+  "id": "chroma-cut",
+  "styleId": "chroma-cut",
+  "name": "映彩 ChromaCut",
+  "kind": "mod",
+  "version": "2026-12-29.2",
+  "modVersion": "0.8.0",
+  "width": 1200,
+  "height": 675,
+  "image": "https://dl.folia-ce.cn/styles/assets/styles/chroma-cut.jpg"
+}

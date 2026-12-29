@@ -1,0 +1,11 @@
+{
+  "id": "lizi-629-motionpath",
+  "styleId": "lizi-629-motionpath-stage",
+  "name": "运动路径",
+  "kind": "mod",
+  "version": "2026-12-29.2",
+  "modVersion": "1.0.2",
+  "width": 1200,
+  "height": 675,
+  "image": "https://dl.folia-ce.cn/styles/assets/styles/lizi-629-motionpath-stage.jpg"
+}

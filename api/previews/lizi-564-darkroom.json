@@ -1,0 +1,11 @@
+{
+  "id": "lizi-564-darkroom",
+  "styleId": "lizi-564-darkroom-stage",
+  "name": "暗房显影",
+  "kind": "mod",
+  "version": "2026-12-29.2",
+  "modVersion": "1.0.0",
+  "width": 1200,
+  "height": 675,
+  "image": "https://dl.folia-ce.cn/styles/assets/styles/lizi-564-darkroom-stage.jpg"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "vinyl-disc",
+  "styleId": "vinyl-disc-disc",
+  "name": "黑胶唱片",
+  "kind": "mod",
+  "version": "2026-12-29.2",
+  "modVersion": "1.8.0",
+  "width": 1200,
+  "height": 675,
+  "image": "https://dl.folia-ce.cn/styles/assets/styles/vinyl-disc-disc.jpg"
+}

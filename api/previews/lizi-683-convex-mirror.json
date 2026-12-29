@@ -1,0 +1,11 @@
+{
+  "id": "lizi-683-convex-mirror",
+  "styleId": "lizi-683-convex-mirror-stage",
+  "name": "凸镜剧场",
+  "kind": "mod",
+  "version": "2026-12-29.2",
+  "modVersion": "1.0.0",
+  "width": 1200,
+  "height": 675,
+  "image": "https://dl.folia-ce.cn/styles/assets/styles/lizi-683-convex-mirror-stage.jpg"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "sonnet",
+  "styleId": "sonnet",
+  "name": "商籁",
+  "kind": "builtin",
+  "version": "2026-12-29.2",
+  "modVersion": null,
+  "width": 1200,
+  "height": 675,
+  "image": "https://dl.folia-ce.cn/styles/assets/styles/sonnet.jpg"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "visualizer-kinetic",
+  "styleId": "visualizer-kinetic",
+  "name": "文字PV",
+  "kind": "mod",
+  "version": "2026-12-29.2",
+  "modVersion": "1.1.12",
+  "width": 1200,
+  "height": 675,
+  "image": "https://dl.folia-ce.cn/styles/assets/styles/visualizer-kinetic.jpg"
+}
