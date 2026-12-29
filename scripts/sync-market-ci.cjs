@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
+const vm = require('node:vm');
 const origin = 'https://folium-compound.cielaniska.top';
 (async () => {
   const response = await fetch(origin + '/catalog.json?ci=' + Date.now(), {signal: AbortSignal.timeout(30000)});
@@ -11,7 +12,9 @@ const origin = 'https://folium-compound.cielaniska.top';
   if (!live.categories?.length || !live.mods?.length) throw new Error('Empty market catalog');
   const marketFile = path.resolve(__dirname, '../styles/assets/market-data.js');
   const text = fs.readFileSync(marketFile, 'utf8');
-  const current = JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
+  const sandbox = {window:{}};
+  vm.runInNewContext(text, sandbox);
+  const current = sandbox.window.FOLIA_CATALOG;
   const approvedIds = new Set(live.mods.map(m => m.id));
   // A signed release with the same id supersedes its placeholder automatically.
   const pending = current.mods.filter(m => m.pending === true && !approvedIds.has(m.id));
