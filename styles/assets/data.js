@@ -280,10 +280,10 @@ window.FOLIA = (() => {
       url: `${MARKET}/downloads/lizi-510-blockwall-1.0.2.zip`,
     },
     {
-      id: 'lizi-660-mirror-tide', name: '镜潮', en: 'MIRROR TIDE', version: '1.0.1', author: 'furry-maimai-fork',
-      category: '歌词动画', size: '283 KB', accent: '#e6a8d8', preview: 'assets/mods/lizi-660-mirror-tide.jpg',
+      id: 'lizi-660-mirror-tide', name: '镜潮', en: 'MIRROR TIDE', version: '1.0.0', author: 'furry-maimai-fork',
+      category: '歌词动画', size: '277 KB', accent: '#e6a8d8', preview: 'assets/mods/lizi-660-mirror-tide.jpg',
       desc: 'LIZI 660「镜潮」的完整 Folium 搬运版：2 项舞台参数，透明背景，跟随 Folia 字体与主题和 wordColors 关键词着色。',
-      url: 'downloads/lizi-660-mirror-tide-1.0.1.zip',
+      url: `${MARKET}/downloads/lizi-660-mirror-tide-1.0.0.zip`,
     },
     {
       id: 'lizi-701-daw-lens', name: '声轨锁镜', en: 'DAW LENS', version: '1.0.0', author: 'furry-maimai-fork',
@@ -349,13 +349,19 @@ window.FOLIA = (() => {
       id: 'aftertide', name: '潮落 · 多米诺', en: 'AFTERTIDE', version: '1.0.0', author: 'Aftertide',
       category: '歌词动画', size: '181 KB', accent: '#ffd07a', preview: 'assets/mods/aftertide.jpg',
       desc: '逐字跟拍海蓝色舞台上的多米诺骨牌。尾奏时镜头升至正上方，连锁倒下的牌面拼出正在播放的歌曲封面。支持主题与自定义关键词配色。',
-      url: 'downloads/aftertide-1.0.0.zip',
+      url: `${MARKET}/downloads/aftertide-1.0.0.zip`,
     },
     {
       id: 'salamander-superdeep', name: 'Salamander SuperDeep', en: 'SUPERDEEP', version: '1.3.0', author: 'SuperDeep Tribute',
       category: '歌词动画', size: '1.6 MB', accent: '#d7d9ff', preview: 'assets/mods/salamander-superdeep.jpg',
       desc: '来自 SalamPlayer 的 SuperDeep 沉浸歌词引擎：场景、投影和字形由 Rust/WASM 驱动；在一个模组里切换智能转场、城区、平面与空间幕布。',
-      url: 'downloads/salamander-superdeep-1.3.0.zip',
+      url: `${MARKET}/downloads/salamander-superdeep-1.3.0.zip`,
+    },
+    {
+      id: 'chroma-cut', name: '映彩 ChromaCut', en: 'CHROMACUT', version: '0.8.0', author: 'Haoyumo-123',
+      category: '歌词动画', size: '', accent: '#e5a6a0', preview: 'assets/mods/chroma-cut.jpg', pending: true,
+      desc: '纸页浮游：八方整框入场、微风卷页、慢歌吹散退场、稳定逐字排版与字影，15 种分镜 60 种构图。',
+      url: '',
     },
   ];
 

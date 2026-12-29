@@ -817,5 +817,13 @@ window.FOLIA_STYLES = [
     "kind": "mod",
     "tag": "社区",
     "image": "styles/assets/styles/salamander-superdeep.jpg"
+  },
+  {
+    "id": "chroma-cut",
+    "label": "映彩 ChromaCut",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/chroma-cut.jpg",
+    "pending": true
   }
 ];

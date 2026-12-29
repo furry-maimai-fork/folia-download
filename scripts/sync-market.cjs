@@ -44,14 +44,15 @@ async function sync() {
   if (!categories?.length || !mods?.length) throw new Error('Empty market catalog');
   await fs.mkdir(folder, {recursive:true});
   const entries = mods.map(mod => {
+    const pending = mod.pending === true;
     if (!/^[\w.-]+$/.test(mod.id) || !/^\/previews\/[\w.-]+\.(png|jpe?g|webp)$/i.test(mod.preview?.url) ||
-        !/^\/downloads\/[\w.-]+\.zip$/i.test(mod.download?.url))
+        (!pending && !/^\/downloads\/[\w.-]+\.zip$/i.test(mod.download?.url)))
       throw new Error('Unexpected market entry: ' + mod.id);
     const {id, name, author, description, version, category, updatedAt} = mod;
     const owners = mod.owners?.map(owner => ({login: owner.login})) || [];
     return {id, name, author, owners, description, version, category, updatedAt,
-      download:{url:mod.download.url, size:mod.download.size}, preview:{url:mod.preview.url},
-      ...(mod.pending === true ? {pending: true} : {})};
+      download:pending ? null : {url:mod.download.url, size:mod.download.size}, preview:{url:mod.preview.url},
+      ...(pending ? {pending: true} : {})};
   });
   let next = 0;
   async function worker() {

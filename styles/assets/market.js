@@ -17,14 +17,10 @@
     const url = new URL(path, host);
     return url.origin === host && url.pathname.startsWith(prefix) ? url.href : '';
   };
-  // Awaiting-review packages are bundled with the site until upstream signs
-  // and hosts them. Their downloads stay on this origin, including file://.
-  const bundledDownload = path => {
-    if (typeof path !== 'string' || !path.startsWith('/downloads/')) return '';
-    return new URL(path.slice(1), location.href).href;
-  };
-  const downloadUrl = item => item?.pending === true
-    ? bundledDownload(item.download?.url) : asset(item?.download?.url, '/downloads/');
+  // Unreviewed submissions are catalogue placeholders only. They have no
+  // package URL and are never hosted by this site; approved entries resolve
+  // exclusively to the upstream Folium Compound download origin.
+  const downloadUrl = item => item?.pending === true ? '' : asset(item?.download?.url, '/downloads/');
   // The same published packages back the small selection on the main page
   // and the community styles. Resolve IDs, not translated display names.
   const linked = new Map();
@@ -48,6 +44,7 @@
     },
     forFeature(mod) {
       const item = packages.get(featured.get(mod.id));
+      if (item?.pending === true) return {...mod, version:item.version, url:'', size:'', pending:true};
       const url = downloadUrl(item);
       return url ? {...mod, version:item.version, url, size:fileSize(item.download.size)} : mod;
     },
@@ -66,8 +63,9 @@
     const mods = [];
     const used = new Set();
     for (const raw of data.mods) {
-      const url = raw.pending === true ? bundledDownload(raw.download?.url) : asset(raw.download?.url, '/downloads/');
-      if (!url || typeof raw.id !== 'string' || used.has(raw.id)) continue;
+      const pending = raw.pending === true;
+      const url = pending ? '' : asset(raw.download?.url, '/downloads/');
+      if ((!url && !pending) || typeof raw.id !== 'string' || used.has(raw.id)) continue;
       used.add(raw.id);
       const { id, category, version, author } = raw;
       const sample = bundled.get(id);
@@ -78,7 +76,7 @@
       mods.push({
         id, category, name:String(raw.name || id), author:owners.join(', ') || author || 'Folia',
         version:String(version || ''), description:String(raw.description || ''), date:raw.updatedAt || '',
-        url, size:fileSize(raw.download.size), local,
+        url, pending, size:raw.download ? fileSize(raw.download.size) : '', local,
         preview:sample && sample.version === version ? local : remote || local,
         keys:[id, raw.name, author, ...owners, category, categories.get(category)].join(' ').toLowerCase(),
       });
@@ -217,11 +215,21 @@
       fillFields(headings,mod);
       label(detailButton, mod.name);
       for (const a of downloads) {
-        a.href = mod.url;
+        const pending = mod.pending === true;
+        if (pending) {
+          a.removeAttribute('href');
+          a.removeAttribute('download');
+          a.setAttribute('aria-disabled', 'true');
+        } else {
+          a.href = mod.url;
+          a.setAttribute('download', '');
+          a.removeAttribute('aria-disabled');
+        }
+        put(a.querySelector('span'), tr(pending ? '待审核' : '下载 ZIP'));
         const size = a.querySelector('small');
-        put(size, mod.size);
-        size.hidden = !mod.size;
-        a.setAttribute('aria-label', tr('下载模组') + ' ' + mod.name);
+        put(size, pending ? tr('暂未开放') : mod.size);
+        size.hidden = !pending && !mod.size;
+        a.setAttribute('aria-label', tr(pending ? '待审核' : '下载模组') + ' ' + tr(mod.name));
       }
       textPanel.scrollTop = 0;
       put(status, mod.name);
@@ -453,9 +461,19 @@
         name.textContent = mod.name;
         owner.textContent = mod.author;
         type.textContent = categoryLabel(mod.category);
-        size.textContent = mod.size || mod.version;
-        row.lastChild.href = mod.url;
-        label(row.lastChild, tr('下载模组') + ' ' + mod.name);
+        const get = row.lastChild;
+        if (mod.pending === true) {
+          get.removeAttribute('href');
+          get.removeAttribute('download');
+          get.setAttribute('aria-disabled', 'true');
+          size.textContent = tr('待审核');
+          label(get, tr('待审核') + ' ' + tr(mod.name));
+        } else {
+          get.href = mod.url;
+          get.setAttribute('download', '');
+          size.textContent = mod.size || mod.version;
+          label(get, tr('下载模组') + ' ' + tr(mod.name));
+        }
         batch.append(row);
       });
       rows.replaceChildren(batch);

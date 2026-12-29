@@ -216,7 +216,8 @@
 .market-thumb b { font-size:12px; }
 .market-row:hover .market-thumb,.market-row[data-current] .market-thumb { transform:scale(1.03); }
 .market-row:hover button > b { transform:translateX(6px); }
-.market-row a { outline-offset:1px; }
+  .market-row a { outline-offset:1px; }
+  .market-row > a[aria-disabled=true] { opacity:.3; pointer-events:none; }
 .market-row[data-current] button > span:first-child { font-weight:720; color:var(--ink); }
 .market-nothing { position:absolute; inset:0; display:grid; justify-items:center; align-content:center; gap:26px; }
 .market-nothing h3 { font-size:clamp(24px,3vw,44px); letter-spacing:-.035em; font-weight:600; }

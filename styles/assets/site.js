@@ -19,6 +19,10 @@
   const grid = $('[data-mod-grid]');
   const filters = $('[data-mod-filters]');
   const count = $('[data-mod-count]');
+  const setModCount = (n) => {
+    count.dataset.i18nVars = JSON.stringify({ count: n });
+    count.textContent = window.__siteI18n?.translate('{count} 个模组', { count: n }) ?? n + ' 个模组';
+  };
   const cats = ['全部', ...new Set(D.mods.map((m) => m.category))];
   const stage = $('[data-mod-stage]');
   const display = $('[data-mod-canvas]');
@@ -155,13 +159,23 @@
       ribbon.textContent = mod.author;
       $('[data-mod-version]').textContent = 'v' + pkg.version;
       details.textContent = mod.desc;
-      action.href = pkg.url;
+      const pending = pkg.pending === true;
+      const translate = text => window.__siteI18n?.translate(text) || text;
+      if (pending) {
+        action.removeAttribute('href');
+        action.setAttribute('aria-disabled', 'true');
+        action.querySelector('span').textContent = translate('待审核');
+      } else {
+        action.href = pkg.url;
+        action.removeAttribute('aria-disabled');
+        action.querySelector('span').textContent = translate('下载 ZIP');
+      }
       action.dataset.dlmSize = pkg.size;
       action.setAttribute(
         'aria-label',
-        (window.__siteI18n?.translate('下载模组') || '下载模组') + ' ' + mod.name
+        translate(pending ? '待审核' : '下载模组') + ' ' + translate(mod.name)
       );
-      $('[data-mod-size]').textContent = pkg.size;
+      $('[data-mod-size]').textContent = pending ? translate('暂未开放') : pkg.size;
       display.setAttribute('aria-label', mod.name);
     };
     if (old !== mod && animate) replace(copy, () => fitHeight(caption, update), sign, 360);
@@ -224,7 +238,7 @@
         445
       );
       pool = nextPool;
-      count.textContent = pool.length + ' 个模组';
+      setModCount(pool.length);
       if (mobile.matches && filters.scrollWidth > filters.clientWidth)
         filters.scrollTo({
           left: button.offsetLeft - (filters.clientWidth - button.offsetWidth) / 2,
@@ -253,14 +267,15 @@
     filters.append(button);
     return button;
   });
-  count.textContent = pool.length + ' 个模组';
+  setModCount(pool.length);
   indicator(filters, '.is-active');
   pick(focusMod, 1, false);
   document.addEventListener('folia:packages', () => pick(selected, 1, false));
   document.addEventListener('folia:language', () => {
+    const pkg = window.FoliaPackages.forFeature(selected);
     action.setAttribute(
       'aria-label',
-      window.__siteI18n.translate('下载模组') + ' ' + window.__siteI18n.translate(selected.name)
+      window.__siteI18n.translate(pkg.pending === true ? '待审核' : '下载模组') + ' ' + window.__siteI18n.translate(selected.name)
     );
   });
   prev.addEventListener('click', () => advance(-1));
