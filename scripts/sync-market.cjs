@@ -3,6 +3,7 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const sharp = require('sharp');
+const { existsSync } = require('node:fs');
 const origin = 'https://folium-compound.cielaniska.top';
 const assets = path.resolve(__dirname, '../styles/assets');
 const folder = path.join(assets, 'market');
@@ -59,6 +60,7 @@ async function sync() {
     while (next < entries.length) {
       const entry = entries[next++];
       const filename = path.join(folder, entry.id + '.webp');
+      if (entry.pending && existsSync(filename)) continue;
       const image = await sharp(await get(entry.preview.url)).rotate()
         .resize({width:960, withoutEnlargement:true}).webp({quality:80}).toBuffer();
       await fs.writeFile(filename, image);
