@@ -128,11 +128,11 @@
       'Atur posisi, transparansi dan ukuran lirik di atas aplikasi lain. Lirik juga tampil di layar kunci.',
       'Chỉnh vị trí, độ mờ và cỡ chữ của lời nhạc trên các ứng dụng khác và xem ngay cả khi khóa màn hình.',
     ],
-    '可以在精简版和完整网页版之间切换。支持 Android 9 及以上版本。': [
-      '可以在精簡版和完整網頁版之間切換。支援 Android 9 及以上版本。',
-      'Switch between Lite and the full web player on Android 9 or later.',
-      'Beralih antara Lite dan pemutar web lengkap di Android 9 atau lebih baru.',
-      'Chuyển giữa Lite và trình phát web đầy đủ trên Android 9 trở lên.',
+    '把歌词舞台变成动态壁纸：只保留画面，支持背景与场景。': [
+      '把歌詞舞台變成動態桌布：只保留畫面，支援背景與場景。',
+      'Turn the lyrics stage into a live wallpaper: just the visuals, with backgrounds and scenes.',
+      'Ubah panggung lirik menjadi wallpaper hidup: hanya visualnya, dengan latar dan adegan.',
+      'Biến sân khấu lời nhạc thành hình nền động: chỉ giữ hình ảnh, hỗ trợ nền và cảnh.',
     ],
     电脑版精简版: ['電腦版精簡版', 'Windows Lite', 'Windows Lite', 'Windows Lite'],
     实验: ['實驗', 'Beta', 'Beta', 'Thử nghiệm'],
