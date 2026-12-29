@@ -332,7 +332,7 @@
     if (!table) return;
     currentArchive = channel;
     const list =
-      channel === 'lite' ? D.liteVersions : channel === 'winlite' ? D.winLiteVersions : D.mainVersions;
+      (channel === 'lite' ? D.liteVersions : channel === 'winlite' ? D.winLiteVersions : D.mainVersions).slice(0, 5);
     if (archiveLink) {
       archiveLink.href =
         channel === 'lite'

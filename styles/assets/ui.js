@@ -45,7 +45,8 @@
     return D.platformMeta[os] && D.platformMeta[os].available !== false ? os : 'windows';
   };
   const instances = [];
-  const versionListFor = (channel) => (channel === 'lite' ? D.liteVersions : channel === 'winlite' ? (D.winLiteVersions || []) : D.mainVersions);
+  // Keep the selector short: newest five per channel, including the current release.
+  const versionListFor = (channel) => (channel === 'lite' ? D.liteVersions : channel === 'winlite' ? (D.winLiteVersions || []) : D.mainVersions).slice(0, 5);
 
   const updateCta = () => {
     const link = document.querySelector('[data-cta-download]');
