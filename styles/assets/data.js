@@ -13,8 +13,20 @@ window.FOLIA = (() => {
 
   const mainVersions = [
     {
-      v: '0.8.4', date: '2026.12.14', latest: true, size: '237.7 MB',
+      v: '0.8.6', date: '2026.12.26', latest: true, size: '258.2 MB',
+      note: '修好了莫奈连续切歌时封面停滞或空白的问题；还修复了 QQ 音乐歌单简介换行、生僻字或 Emoji 歌单名可能导致 Navi 黑屏的问题。',
+    },
+    {
+      v: '0.8.5', date: '2026.12.26', latest: false, size: '258.2 MB',
+      note: '新增独立歌词样式「米偌」（Miro），跟着歌声一笔一画写出，支持译文和罗马音；修好了 Spotify Soloist 临结束时意外暂停及旧缓存导致差分更新失败的问题。',
+    },
+    {
+      v: '0.8.4', date: '2026.12.14', latest: false, size: '237.7 MB',
       note: '修复 0.8.3 镜像地址返回错误导致应用崩溃的问题。',
+    },
+    {
+      v: '0.8.3', date: '2026.12.14', latest: false, size: '237.7 MB',
+      note: '从这一版起不再内置网易云和汽水音源；修复 Windows 高采样率音源导出视频失败的问题。',
     },
     {
       v: '0.8.2', date: '2026.11.25', latest: false, size: '255.4 MB',
@@ -26,7 +38,15 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '2.6.0', date: '2026.12.26', latest: true, size: '14.8 MB',
+      v: '3.0.0', date: '2026.12.27', latest: true, size: '15.2 MB',
+      note: '整体性能与稳定性提升：歌词匹配后继续跨源补全逐字、翻译和罗马音，支持外部歌词 API 逐字补全；优化后台资源占用、歌词缓存与 FIA 编辑器，修复设置导入与 GeckoView 兼容问题。',
+    },
+    {
+      v: '2.7.0', date: '2026.12.26', latest: false, size: '15.2 MB',
+      note: '歌词匹配更快更准；新增 FIA 歌词编辑器、米偌（Miro）歌词样式与贡献者头像墙；优化壁纸和小部件的后台资源占用。',
+    },
+    {
+      v: '2.6.0', date: '2026.12.26', latest: false, size: '14.8 MB',
       note: '新增桌面歌词小部件（跟随全局样式 + 1 / 2 / 3 号固定样式，最高 30 FPS）；限帧最低档位从 10 FPS 改为 30 FPS；修复群唱显示问题；支持独立照片 / 视频背景与隐藏字幕层。',
     },
     {
@@ -368,12 +388,12 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, winLiteVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, winLiteRepo: WINLITE_REPO, iosRepo: IOS_REPO, market: MARKET,
-    latest: { main: '0.8.4', lite: '2.6.0', winlite: '0.0.8', ios: IOS_VERSION },
+    latest: { main: '0.8.6', lite: '3.0.0', winlite: '0.0.8', ios: IOS_VERSION },
     assets: {},
     downloads: {},
-    limits: { main: '237.7 MB', lite: '14.8 MB', winlite: '20.7 MB' },
+    limits: { main: '258.2 MB', lite: '15.2 MB', winlite: '20.7 MB' },
     sizes: {
-      windows: '237.7 MB', macos: '266.1 MB', linux: '237.7 MB', android: '14.8 MB', gecko: '189.5 MB',
+      windows: '258.2 MB', macos: '287.2 MB', linux: '258.6 MB', android: '15.2 MB', gecko: '189.8 MB',
       winlite: '20.7 MB', ios: '110.2 MB', harmony: '—',
     },
   };
