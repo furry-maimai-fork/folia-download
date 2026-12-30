@@ -32,7 +32,7 @@
   }[c]));
 
   const select = (item) => {
-    if (!item) return;
+    if (!item || item.disabled) return;
     selected = item;
     items.forEach((el) => {
       const on = el === item;
@@ -71,7 +71,7 @@
       const label = `${index + 1} 群`;
       const full = Boolean(group.full);
       return `
-        <button type="button" class="group-item${full ? ' is-full' : ''}" data-group="${esc(group.id)}" data-group-label="${esc(label)}" aria-selected="false">
+        <button type="button" class="group-item${full ? ' is-full' : ''}" data-group="${esc(group.id)}" data-group-label="${esc(label)}" aria-selected="false"${full ? ' disabled aria-disabled="true"' : ''}>
           <span class="g-id">${String(index + 1).padStart(2, '0')}</span>
           <span class="g-name">${esc(group.name || label)}${full ? '<em class="g-full">已满</em>' : ''}</span>
           <span class="g-number">${esc(group.id)}${esc(meta)}</span>
@@ -79,7 +79,8 @@
         </button>`;
     }).join('');
     replaceItems(Array.from(list.querySelectorAll('.group-item')));
-    const recommended = items.find((item) => item.dataset.group === String(recommendedId))
+    const suggested = items.find((item) => item.dataset.group === String(recommendedId))
+    const recommended = (suggested && !suggested.disabled ? suggested : null)
       || items.find((item) => !item.disabled)
       || items[0];
     select(recommended);
