@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T21:16:19.866Z",
+  "generatedAt": "2026-12-30T01:57:33.409Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.6",
@@ -21,7 +21,7 @@
       "linux": "258.6 MB"
     },
     "downloads": {
-      "windows": 27237
+      "windows": 27539
     }
   },
   "lite": {
@@ -39,8 +39,8 @@
       "gecko": "189.8 MB"
     },
     "downloads": {
-      "android": 1568,
-      "gecko": 168
+      "android": 1614,
+      "gecko": 169
     }
   },
   "winlite": {
@@ -56,28 +56,28 @@
       "windows": "20.7 MB"
     },
     "downloads": {
-      "windows": 282
+      "windows": 283
     }
   },
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 203
+        "windows": 210
       },
       "0.8.6": {
-        "windows": 27237
+        "windows": 27539
       },
       "0.8.5": {
         "windows": 654
       },
       "0.8.4": {
-        "windows": 120168
+        "windows": 120171
       },
       "0.8.3": {
         "windows": 2794
       },
       "0.8.2": {
-        "windows": 198155
+        "windows": 198157
       },
       "0.8.1": {
         "windows": 2146
@@ -89,13 +89,13 @@
         "windows": 11908
       },
       "cielo": {
-        "windows": 1092
+        "windows": 1093
       },
       "0.7.29": {
         "windows": 78194
       },
       "0.7.28": {
-        "windows": 69899
+        "windows": 69922
       },
       "0.7.27": {
         "windows": 55869
@@ -164,7 +164,7 @@
         "windows": 3038
       },
       "0.7.7": {
-        "windows": 11078
+        "windows": 11080
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 20
@@ -361,8 +361,8 @@
     },
     "lite": {
       "3.0.0": {
-        "android": 1568,
-        "gecko": 168
+        "android": 1614,
+        "gecko": 169
       },
       "2.7.0": {
         "android": 945,
@@ -389,7 +389,7 @@
         "gecko": 79
       },
       "2.3.6": {
-        "android": 193,
+        "android": 194,
         "gecko": 16
       },
       "2.3.5": {
