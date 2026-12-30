@@ -823,7 +823,20 @@ window.FOLIA_STYLES = [
     "label": "映彩 ChromaCut",
     "kind": "mod",
     "tag": "社区",
-    "image": "styles/assets/styles/chroma-cut.jpg",
-    "pending": true
+    "image": "styles/assets/styles/chroma-cut.jpg"
+  },
+  {
+    "id": "visualizer-lanterne",
+    "label": "祈灯歌词特效",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/visualizer-lanterne.jpg"
+  },
+  {
+    "id": "folium-rhyme-rap",
+    "label": "韵脚说唱 Rhyme Rap",
+    "kind": "mod",
+    "tag": "社区",
+    "image": "styles/assets/styles/folium-rhyme-rap.jpg"
   }
 ];

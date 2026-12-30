@@ -1,0 +1,11 @@
+{
+  "id": "visualizer-lanterne",
+  "styleId": "visualizer-lanterne",
+  "name": "祈灯歌词特效",
+  "kind": "mod",
+  "version": "2026-12-30.1",
+  "modVersion": "1.0.0",
+  "width": 1200,
+  "height": 675,
+  "image": "https://dl.folia-ce.cn/styles/assets/styles/visualizer-lanterne.jpg"
+}

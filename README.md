@@ -49,7 +49,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 GET https://dl.folia-ce.cn/api/previews/{modId}.json
 ```
 
-返回 `id`、`styleId`、`name`、`version`（截图生成版本）、`modVersion`（模组版本，内置样式为 `null`）、`width`、`height` 与 `image`（官网实际使用的截图链接）。索引文件为 `/api/previews.json`，其中 `items` 以模组 ID 为键。当前公开 API 只列出已确认有文字的 113 张截图；截图来自《神文之诗》真实渲染，生成版本为 `2026-12-29.5`。
+返回 `id`、`styleId`、`name`、`version`（截图生成版本）、`modVersion`（模组版本，内置样式为 `null`）、`width`、`height` 与 `image`（官网实际使用的截图链接）。索引文件为 `/api/previews.json`，其中 `items` 以模组 ID 为键。当前公开 API 只列出已确认有文字的 115 张截图；截图来自《神文之诗》真实渲染，生成版本为 `2026-12-30.1`。
 
 原项目在常见问题页使用了一段约 16 秒的无声动态 WebP。仓库保留了 [原始动图](styles/assets/qa-guide.webp)，并随附按原始帧时长生成的 [H.264 视频](styles/assets/qa-guide.mp4) 和首帧封面。浏览器无法播放视频时，演示页改用原始动图。
 

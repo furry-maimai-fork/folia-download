@@ -379,9 +379,21 @@ window.FOLIA = (() => {
     },
     {
       id: 'chroma-cut', name: '映彩 ChromaCut', en: 'CHROMACUT', version: '0.8.0', author: 'Haoyumo-123',
-      category: '歌词动画', size: '', accent: '#e5a6a0', preview: 'assets/mods/chroma-cut.jpg', pending: true,
+      category: '歌词动画', size: '193 KB', accent: '#e5a6a0', preview: 'assets/mods/chroma-cut.jpg',
       desc: '纸页浮游：八方整框入场、微风卷页、慢歌吹散退场、稳定逐字排版与字影，15 种分镜 60 种构图。',
-      url: '',
+      url: `${MARKET}/downloads/chroma-cut-0.8.0.zip`,
+    },
+    {
+      id: 'visualizer-lanterne', name: '祈灯歌词特效', en: 'LANTERNE', version: '1.0.0', author: 'tumuyan',
+      category: '歌词动画', size: '166 KB', accent: '#ffb45e', preview: 'assets/mods/visualizer-lanterne.jpg',
+      desc: '从屏幕底部的河面放河灯，逐字点亮，顺水漂远。',
+      url: `${MARKET}/downloads/visualizer-lanterne-1.0.0.zip`,
+    },
+    {
+      id: 'folium-rhyme-rap', name: '韵脚说唱 Rhyme Rap', en: 'RHYME RAP', version: '2.1.3', author: 'Folia Community',
+      category: '歌词动画', size: '258 KB', accent: '#c4a1ff', preview: 'assets/mods/folium-rhyme-rap.jpg',
+      desc: '莫奈式多行歌词墙的 Rap 风格动画：识别行尾单押、双押、三押，韵脚字按押韵组霓虹着色，唱到时按深度弹跳；Flow 侧栏实时显示押韵率、节奏密度、押韵结构与 BPM。',
+      url: `${MARKET}/downloads/folium-rhyme-rap-2.1.3.zip`,
     },
   ];
 
