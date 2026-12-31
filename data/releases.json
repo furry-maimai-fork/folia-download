@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T15:23:38.299Z",
+  "generatedAt": "2026-12-31T21:55:03.938Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.6",
@@ -21,7 +21,7 @@
       "linux": "258.6 MB"
     },
     "downloads": {
-      "windows": 42315
+      "windows": 44132
     }
   },
   "lite": {
@@ -39,8 +39,8 @@
       "gecko": "189.8 MB"
     },
     "downloads": {
-      "android": 2589,
-      "gecko": 258
+      "android": 2734,
+      "gecko": 275
     }
   },
   "winlite": {
@@ -56,28 +56,28 @@
       "windows": "20.7 MB"
     },
     "downloads": {
-      "windows": 341
+      "windows": 352
     }
   },
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 183
+        "windows": 209
       },
       "0.8.6": {
-        "windows": 42315
+        "windows": 44132
       },
       "0.8.5": {
-        "windows": 700
+        "windows": 704
       },
       "0.8.4": {
-        "windows": 120310
+        "windows": 120312
       },
       "0.8.3": {
         "windows": 2810
       },
       "0.8.2": {
-        "windows": 198923
+        "windows": 199022
       },
       "0.8.1": {
         "windows": 2151
@@ -89,13 +89,13 @@
         "windows": 11916
       },
       "cielo": {
-        "windows": 1112
+        "windows": 1115
       },
       "0.7.29": {
-        "windows": 78199
+        "windows": 78200
       },
       "0.7.28": {
-        "windows": 69950
+        "windows": 69955
       },
       "0.7.27": {
         "windows": 55872
@@ -104,13 +104,13 @@
         "windows": 26471
       },
       "0.7.25": {
-        "windows": 127842
+        "windows": 127844
       },
       "0.7.24": {
         "windows": 9569
       },
       "0.7.23": {
-        "windows": 96749
+        "windows": 96750
       },
       "cielo-claude-nifty-bardeen-wvna8s-dc7c665": {
         "windows": 774
@@ -125,10 +125,10 @@
         "windows": 81000
       },
       "0.7.21": {
-        "windows": 94643
+        "windows": 94644
       },
       "0.7.20": {
-        "windows": 79947
+        "windows": 79950
       },
       "0.7.19": {
         "windows": 42713
@@ -137,7 +137,7 @@
         "windows": 94528
       },
       "0.7.17": {
-        "windows": 49798
+        "windows": 49802
       },
       "0.7.16": {
         "windows": 17316
@@ -164,7 +164,7 @@
         "windows": 3038
       },
       "0.7.7": {
-        "windows": 11085
+        "windows": 11088
       },
       "cielo-wip-qq-cdn-build-patch-cea9d32": {
         "windows": 20
@@ -361,28 +361,28 @@
     },
     "lite": {
       "3.0.0": {
-        "android": 2589,
-        "gecko": 258
+        "android": 2734,
+        "gecko": 275
       },
       "2.7.0": {
-        "android": 945,
+        "android": 957,
         "gecko": 56
       },
       "2.6.0": {
-        "android": 843,
+        "android": 849,
         "gecko": 83
       },
       "2.5.0": {
-        "android": 363,
+        "android": 367,
         "gecko": 45
       },
       "2.4.1": {
-        "android": 1295,
+        "android": 1301,
         "gecko": 117
       },
       "2.4.0": {
-        "android": 545,
-        "gecko": 84
+        "android": 548,
+        "gecko": 85
       },
       "2.3.7": {
         "android": 749,
