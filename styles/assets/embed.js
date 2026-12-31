@@ -2,7 +2,7 @@
  * inside the current page. No target=_blank navigation is left for these. */
 (() => {
   const ONLINE_URL = 'https://www.bilibili.com/toy/foila';
-  const CLOUD_URL = 'https://api.folia-ce.cn/stage';
+  const CLOUD_URL = 'themes/index.html';
   const inlineGuide = document.querySelector('[data-guide-clip]');
   let guideTime = 0;
   let guideHeld = false;
@@ -63,7 +63,7 @@
     if (href.includes('folium-compound.cielaniska.top')
       && !href.includes('/downloads/')
       && !href.includes('/previews/')) return 'mods';
-    if (href.includes('api.folia-ce.cn/stage')) return 'cloud';
+    if (href.includes('/themes/index.html') || href.includes('api.folia-ce.cn/stage')) return 'cloud';
     if (/(^|\/)qa\.html(?:[?#]|$)/.test(href))
       return new URL(href, document.baseURI).searchParams.has('demo') ? 'demo' : 'qa';
     return '';
@@ -97,9 +97,9 @@
     mode = nextMode;
     modsBox.hidden = true;
     navigate(url);
-    const titles = { online:'在线体验', cloud:'云缓存', demo:'实机演示', qa:'常见问题' };
+    const titles = { online:'在线体验', cloud:'主题', demo:'实机演示', qa:'常见问题' };
     titleEl.textContent = window.__siteI18n.translate(titles[nextMode]);
-    domainEl.textContent = isGuide(nextMode) ? 'Folia Lite' : url.replace(/^https?:\/\//, '').replace(/\?.*$/, '');
+    domainEl.textContent = nextMode === 'cloud' ? '内置演示 · 24 个主题' : isGuide(nextMode) ? 'Folia Lite' : url.replace(/^https?:\/\//, '').replace(/\?.*$/, '');
     external.href = isGuide(nextMode) ? url.replace('embed=1&', '') : url;
     external.hidden = false;
     reloadBtn.hidden = false;
