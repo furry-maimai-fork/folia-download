@@ -2,7 +2,7 @@
  * inside the current page. No target=_blank navigation is left for these. */
 (() => {
   const ONLINE_URL = 'https://www.bilibili.com/toy/foila';
-  const CLOUD_URL = 'themes/index.html';
+  const CLOUD_URL = 'themes/index.html?v=static24';
   const inlineGuide = document.querySelector('[data-guide-clip]');
   let guideTime = 0;
   let guideHeld = false;
