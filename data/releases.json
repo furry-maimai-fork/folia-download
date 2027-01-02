@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T19:02:39.746Z",
+  "generatedAt": "2027-01-02T20:49:49.905Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.7",
@@ -21,7 +21,7 @@
       "linux": "265.0 MB"
     },
     "downloads": {
-      "windows": 1
+      "windows": 178
     }
   },
   "lite": {
@@ -39,8 +39,8 @@
       "gecko": "195.9 MB"
     },
     "downloads": {
-      "android": 0,
-      "gecko": 0
+      "android": 39,
+      "gecko": 7
     }
   },
   "winlite": {
@@ -72,31 +72,31 @@
       "android": "19.5 MB"
     },
     "downloads": {
-      "android": 20
+      "android": 23
     }
   },
   "downloadsByVersion": {
     "main": {
       "0.8.7": {
-        "windows": 1
+        "windows": 178
       },
       "limo": {
-        "windows": 209
+        "windows": 226
       },
       "0.8.6": {
-        "windows": 64100
+        "windows": 64113
       },
       "0.8.5": {
-        "windows": 762
+        "windows": 763
       },
       "0.8.4": {
-        "windows": 120433
+        "windows": 120435
       },
       "0.8.3": {
-        "windows": 2820
+        "windows": 2821
       },
       "0.8.2": {
-        "windows": 199946
+        "windows": 199957
       },
       "0.8.1": {
         "windows": 2156
@@ -114,7 +114,7 @@
         "windows": 78212
       },
       "0.7.28": {
-        "windows": 70102
+        "windows": 70106
       },
       "0.7.27": {
         "windows": 55873
@@ -377,11 +377,11 @@
     },
     "lite": {
       "3.1.0": {
-        "android": 0,
-        "gecko": 0
+        "android": 39,
+        "gecko": 7
       },
       "3.0.0": {
-        "android": 4307,
+        "android": 4308,
         "gecko": 482
       },
       "2.7.0": {
@@ -594,9 +594,6 @@
       }
     },
     "winlite": {
-      "0.0.8": {
-        "windows": 406
-      },
       "0.0.7": {
         "windows": 7
       },
@@ -621,7 +618,7 @@
     },
     "kotlin": {
       "0.2.2": {
-        "android": 20
+        "android": 23
       },
       "0.2.1": {
         "android": 15
