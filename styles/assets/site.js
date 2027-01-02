@@ -158,13 +158,16 @@
       $('.mod-work-name').textContent = mod.name;
       ribbon.textContent = mod.author;
       $('[data-mod-version]').textContent = 'v' + pkg.version;
-      details.textContent = mod.desc;
       const pending = pkg.pending === true;
+      const delisted = pkg.delisted === true;
       const translate = text => window.__siteI18n?.translate(text) || text;
-      if (pending) {
+      details.textContent = delisted
+        ? mod.desc + '\n' + translate('已下架') + (pkg.reason ? '：' + pkg.reason : '')
+        : mod.desc;
+      if (pending || delisted) {
         action.removeAttribute('href');
         action.setAttribute('aria-disabled', 'true');
-        action.querySelector('span').textContent = translate('待审核');
+        action.querySelector('span').textContent = translate(delisted ? '已下架' : '待审核');
       } else {
         action.href = pkg.url;
         action.removeAttribute('aria-disabled');
@@ -173,9 +176,9 @@
       action.dataset.dlmSize = pkg.size;
       action.setAttribute(
         'aria-label',
-        translate(pending ? '待审核' : '下载模组') + ' ' + translate(mod.name)
+        translate(delisted ? '已下架' : pending ? '待审核' : '下载模组') + ' ' + translate(mod.name)
       );
-      $('[data-mod-size]').textContent = pending ? translate('暂未开放') : pkg.size;
+      $('[data-mod-size]').textContent = delisted ? translate('已下架') : pending ? translate('暂未开放') : pkg.size;
       display.setAttribute('aria-label', mod.name);
     };
     if (old !== mod && animate) replace(copy, () => fitHeight(caption, update), sign, 360);
@@ -275,7 +278,8 @@
     const pkg = window.FoliaPackages.forFeature(selected);
     action.setAttribute(
       'aria-label',
-      window.__siteI18n.translate(pkg.pending === true ? '待审核' : '下载模组') + ' ' + window.__siteI18n.translate(selected.name)
+      window.__siteI18n.translate(pkg.delisted === true ? '已下架' : pkg.pending === true ? '待审核' : '下载模组') + ' ' +
+        window.__siteI18n.translate(selected.name)
     );
   });
   prev.addEventListener('click', () => advance(-1));

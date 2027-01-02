@@ -219,8 +219,9 @@
   .market-row a { outline-offset:1px; }
   .market-row > a[aria-disabled=true] { opacity:.3; pointer-events:none; }
 .market-row[data-current] button > span:first-child { font-weight:720; color:var(--ink); }
-.market-nothing { position:absolute; inset:0; display:grid; justify-items:center; align-content:center; gap:26px; }
+.market-nothing { position:absolute; inset:0; display:grid; justify-items:center; align-content:center; gap:26px; padding-inline:var(--ledge); text-align:center; }
 .market-nothing h3 { font-size:clamp(24px,3vw,44px); letter-spacing:-.035em; font-weight:600; }
+.market-retired-reason { max-width:min(700px,100%); color:var(--muted); font-size:clamp(15px,1.15vw,19px); line-height:1.8; overflow-wrap:anywhere; white-space:pre-line; text-wrap:pretty; }
 
 @media (max-width:980px) {
   .market { --size:40px; --ledge:var(--edge); }

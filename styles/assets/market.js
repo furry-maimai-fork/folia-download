@@ -4,6 +4,16 @@
   const { clamp, mix, smooth, track, indicator, reduced } = window.FoliaMotion;
   const host = window.FOLIA.market;
   const snapshot = window.FOLIA_CATALOG;
+  // Delistings are explicit catalog v3 records. A mod merely missing from
+  // `mods`, or an older catalog without this field, is never assumed delisted.
+  function listDelisted(data) {
+    const list = new Map();
+    for (const raw of Array.isArray(data?.delisted) ? data.delisted : []) {
+      if (!raw || typeof raw.id !== 'string' || !raw.id || list.has(raw.id)) continue;
+      list.set(raw.id, { id: raw.id, reason: typeof raw.reason === 'string' ? raw.reason : '' });
+    }
+    return list;
+  }
   const bundled = new Map(snapshot.mods.map(item => [item.id, item]));
   const cells = new Map(snapshot.mods.map((item, i) => [item.id, i]));
   const sheetRows = Math.ceil(cells.size / snapshot.columns);
@@ -31,6 +41,7 @@
     if (match) linked.set(s.id,match.id);
   }
   let packages = bundled;
+  let delisted = listDelisted(snapshot);
   const featured = new Map();
   for (const item of window.FOLIA.mods) {
     const match = snapshot.mods.find(m => m.id === item.id)
@@ -43,6 +54,8 @@
       return downloadUrl(item);
     },
     forFeature(mod) {
+      const retired = delisted.get(mod.id);
+      if (retired) return {...mod, url:'', size:'', delisted:true, reason:retired.reason};
       const item = packages.get(featured.get(mod.id));
       if (item?.pending === true) return {...mod, version:item.version, url:'', size:'', pending:true};
       const url = downloadUrl(item);
@@ -60,9 +73,12 @@
   function readCatalog(data) {
     const categories = new Map([['all', '全部']]);
     for (const c of data.categories) categories.set(c.id, c.label?.['zh-CN'] || c.label?.en || c.id);
+    const retired = listDelisted(data);
     const mods = [];
     const used = new Set();
     for (const raw of data.mods) {
+      // An explicit delisting wins even if a stale catalog still lists the mod.
+      if (retired.has(raw.id)) continue;
       const pending = raw.pending === true;
       const url = pending ? '' : asset(raw.download?.url, '/downloads/');
       if ((!url && !pending) || typeof raw.id !== 'string' || used.has(raw.id)) continue;
@@ -82,8 +98,8 @@
       });
     }
     if (!mods.length) throw new Error('Empty market');
-    return {mods:mods.sort((a,b) => rank(a.id) - rank(b.id)), categories,
-      packages:new Map(data.mods.map(item => [item.id,item]))};
+    return {mods:mods.sort((a,b) => rank(a.id) - rank(b.id)), categories, delisted:retired,
+      packages:new Map(data.mods.filter(item => !retired.has(item.id)).map(item => [item.id,item]))};
   }
 
   window.createFoliaMarket = (mount, close) => {
@@ -117,6 +133,8 @@
     const total = $('.market-total');
     const status = $('[data-result]');
     const empty = $('.market-nothing');
+    const emptyTitle = $('.market-nothing h3');
+    const emptyReason = $('.market-nothing .market-retired-reason');
     const headings = [...detail.querySelectorAll('[data-field]')];
     const downloads = $$('[data-get]');
     const label = (el, text) => {
@@ -131,6 +149,7 @@
     let pool = [], category = 'all', chosen = null, target = 0;
     let shown = false, initialized = false, listing = false, expanded = false;
     let pending = null, drag = null, activeRow = null, rowsDirty = true;
+    let notice = null;
     let layout = null, fetching = false, refreshed = false;
     const categoryLabel = id => tr(catalog.categories.get(id) || id);
     const circular = () => pool.length > 6;
@@ -362,6 +381,26 @@
       categoryArrows();
     }
 
+    // Delisted records are matched by id or their plain-text reason. They are
+    // deliberately absent from the browsing pool, search results and packages;
+    // this notice only explains why a particular lookup has nothing to show.
+    function retiredMatch(query) {
+      const words = String(query || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+      if (!words.length || !catalog.delisted.size) return null;
+      for (const entry of catalog.delisted.values()) {
+        const haystack = (entry.id + ' ' + entry.reason).toLowerCase();
+        if (words.every(word => haystack.includes(word))) return entry;
+      }
+      return null;
+    }
+    function renderEmpty() {
+      put(emptyTitle, tr(notice ? '该模组已从模组市场下架' : '没有匹配的模组'));
+      put(emptyReason, notice ? notice.reason : '');
+      emptyReason.hidden = !notice || !notice.reason;
+      empty.toggleAttribute('data-retired', !!notice);
+      put(status, notice ? tr('该模组已从模组市场下架') + ' ' + notice.id : tr('没有匹配的模组'));
+    }
+
     // Long jumps and filter changes share a single reversible fold. Only the
     // most recent request gets installed at its closed position.
     function installPending() {
@@ -379,10 +418,16 @@
       put(total, count(pool.length));
       axis.set(target);
       if (!pool.length) {
-        put(status,tr('没有匹配的模组'));
+        notice = retiredMatch(search.value);
+        renderEmpty();
         for (const el of covers.values()) el.remove();
         covers.clear();
       } else {
+        notice = null;
+        put(emptyTitle, tr('没有匹配的模组'));
+        put(emptyReason, '');
+        emptyReason.hidden = true;
+        empty.removeAttribute('data-retired');
         measure();
       }
       if (listing && rowsDirty) buildList();
@@ -556,7 +601,9 @@
         items.sort((a,b) => collator.compare(a.name,b.name));
       }
       const next = preserve ? Math.max(0,items.findIndex(m => m.id === chosen?.id)) : 0;
-      if (!pending && items.length === pool.length && items.every((m,i) => pool[i] === m)) return;
+      // With an empty pool the notice still depends on the query, so only an
+      // unchanged non-empty result can skip the update.
+      if (!pending && items.length && items.length === pool.length && items.every((m,i) => pool[i] === m)) return;
       switchTo(items, next, true);
     }
     function setCategory(id) {
@@ -687,6 +734,7 @@
       buildTabs();
       for (const line of lines) line.item = null;
       if (chosen) updateInfo(chosen);
+      if (!pool.length) renderEmpty();
       rowsDirty = true;
       if (listing) buildList();
     }
@@ -707,17 +755,22 @@
       try {
         const res = await fetch(host + '/catalog.json', {cache:'no-cache',signal:controller.signal});
         if (!res.ok) return;
+        const live = await res.json();
+        const retiredIds = new Set((Array.isArray(live.delisted) ? live.delisted : [])
+          .map(m => m?.id).filter(Boolean));
         // Keep bundled awaiting-review packages visible after the upstream
         // refresh. A pending entry replaces the same id from upstream until
-        // its reviewed version is hosted there.
-        const pending = snapshot.mods.filter(m => m.pending === true);
+        // its reviewed version is hosted there; an explicit delisting removes it.
+        const pending = snapshot.mods.filter(m => m.pending === true && !retiredIds.has(m.id));
         const pendingIds = new Set(pending.map(m => m.id));
-        const live = await res.json();
         const next = readCatalog({...live, mods:[...live.mods.filter(m => !pendingIds.has(m.id)), ...pending]});
         refreshed = true;
-        if (next.mods.length === catalog.mods.length && next.mods.every((m,i) =>
+        const sameDelisted = next.delisted.size === catalog.delisted.size &&
+          [...next.delisted].every(([id, entry]) => catalog.delisted.get(id)?.reason === entry.reason);
+        if (sameDelisted && next.mods.length === catalog.mods.length && next.mods.every((m,i) =>
           m.id === catalog.mods[i].id && m.url === catalog.mods[i].url && m.date === catalog.mods[i].date)) return;
         packages = next.packages;
+        delisted = next.delisted;
         document.dispatchEvent(new CustomEvent('folia:packages'));
         if (!shown || drag || listing || expanded || pending || axis.running) deferredCatalog = next;
         else useCatalog(next);
@@ -740,6 +793,18 @@
           initialized = true;
           localize();
           switchTo(catalog.mods, 0, true);
+          // Catalog v3 keeps old #mod-<id> links meaningful for delisted mods:
+          // route the id through the normal search so the notice explains why
+          // there is no download. Live ids get selected the same way.
+          const linked = /^#mod-(.+)$/.exec(location.hash || '');
+          if (linked) {
+            let id = linked[1];
+            try { id = decodeURIComponent(id); } catch (_) {}
+            if (catalog.delisted.has(id) || catalog.mods.some(m => m.id === id)) {
+              search.value = id;
+              applyFilters(false);
+            }
+          }
         } else if (deferredCatalog) {
           useCatalog(deferredCatalog);
           deferredCatalog = null;

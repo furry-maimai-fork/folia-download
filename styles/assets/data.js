@@ -350,12 +350,6 @@ window.FOLIA = (() => {
       url: `${MARKET}/downloads/lizi-716-walking-line-1.0.0.zip`,
     },
     {
-      id: 'cloud-cache', name: '主题供应商', en: 'CLOUD CACHE', version: '0.1.2', author: 'furry-maimai-fork',
-      category: 'AI', size: '395 KB', accent: '#8ec5ff', preview: 'assets/mods/cloud-cache.webp',
-      desc: '把 Folia 的 AI 主题请求接到本地：先查共享主题，命中直接返回；未命中再转发到你自己的 OpenAI 兼容上游，并可按需把生成结果回传云端。',
-      url: `${MARKET}/downloads/cloud-cache-0.1.2.zip`,
-    },
-    {
       id: 'listening-archive', name: '听歌档案', en: 'LISTENING ARCHIVE', version: '1.4.0', author: 'imicola',
       category: '数据与统计', size: '320 KB', accent: '#f6c76b', preview: 'assets/mods/listening-archive.webp',
       desc: 'Folia 本机听歌统计与网易云榜单、时长报告；倾斜密铺封面墙与热力图主视角，支持 Folium 2。',

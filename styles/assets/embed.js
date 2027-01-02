@@ -240,5 +240,9 @@
   const initial = new URLSearchParams(location.search).get('embed');
   if (initial && ['online', 'cloud', 'mods', 'qa', 'demo'].includes(initial)) {
     window.setTimeout(() => open(initial), 250);
+  } else if (/^#mod-/.test(location.hash)) {
+    // Old per-mod links (including catalog v3 / #mod-<id> delisted notices)
+    // open the in-page market, which resolves the id against its catalog.
+    window.setTimeout(() => open('mods'), 250);
   }
 })();
