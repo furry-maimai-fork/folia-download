@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T07:51:32.073Z",
+  "generatedAt": "2027-01-02T13:47:29.800Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.6",
@@ -21,7 +21,7 @@
       "linux": "258.6 MB"
     },
     "downloads": {
-      "windows": 57449
+      "windows": 61606
     }
   },
   "lite": {
@@ -39,8 +39,8 @@
       "gecko": "189.8 MB"
     },
     "downloads": {
-      "android": 3796,
-      "gecko": 445
+      "android": 4036,
+      "gecko": 466
     }
   },
   "winlite": {
@@ -56,46 +56,62 @@
       "windows": "20.7 MB"
     },
     "downloads": {
-      "windows": 387
+      "windows": 398
+    }
+  },
+  "kotlin": {
+    "tag": "0.2.2",
+    "date": "2027.01.01",
+    "publishedAt": "2027-01-01T10:14:25Z",
+    "url": "https://github.com/yue784/Folia-kotlin-android/releases/tag/v0.2.2",
+    "note": "变更记录由 GitHub 根据提交自动生成",
+    "assets": {
+      "android": "https://github.com/yue784/Folia-kotlin-android/releases/download/v0.2.2/folia-v0.2.2.apk"
+    },
+    "sizes": {
+      "android": "19.5 MB"
+    },
+    "downloads": {
+      "android": 3
     }
   },
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 51
+        "windows": 172
       },
       "0.8.6": {
-        "windows": 57449
+        "windows": 61606
       },
       "0.8.5": {
-        "windows": 741
+        "windows": 757
       },
       "0.8.4": {
-        "windows": 120403
+        "windows": 120426
       },
       "0.8.3": {
-        "windows": 2817
+        "windows": 2818
       },
       "0.8.2": {
-        "windows": 199519
+        "windows": 199733
       },
       "0.8.1": {
-        "windows": 2155
+        "windows": 2156
       },
       "cielo-main-2ac1f62": {
         "windows": 18
       },
       "0.8.0": {
-        "windows": 11921
+        "windows": 11925
       },
       "cielo": {
-        "windows": 1123
+        "windows": 1128
       },
       "0.7.29": {
         "windows": 78212
       },
       "0.7.28": {
-        "windows": 70019
+        "windows": 70048
       },
       "0.7.27": {
         "windows": 55873
@@ -104,7 +120,7 @@
         "windows": 26472
       },
       "0.7.25": {
-        "windows": 127844
+        "windows": 127849
       },
       "0.7.24": {
         "windows": 9571
@@ -128,7 +144,7 @@
         "windows": 94649
       },
       "0.7.20": {
-        "windows": 80015
+        "windows": 80028
       },
       "0.7.19": {
         "windows": 42713
@@ -143,7 +159,7 @@
         "windows": 17317
       },
       "0.7.15": {
-        "windows": 8015
+        "windows": 8017
       },
       "0.7.13": {
         "windows": 29602
@@ -361,8 +377,8 @@
     },
     "lite": {
       "3.0.0": {
-        "android": 3796,
-        "gecko": 445
+        "android": 4036,
+        "gecko": 466
       },
       "2.7.0": {
         "android": 963,
@@ -509,11 +525,11 @@
         "gecko": 66
       },
       "1.2.3": {
-        "android": 286,
+        "android": 287,
         "gecko": 0
       },
       "1.2.2": {
-        "android": 339,
+        "android": 340,
         "gecko": 0
       },
       "1.2.1": {
@@ -594,6 +610,26 @@
       },
       "0.0.1": {
         "windows": 9
+      }
+    },
+    "kotlin": {
+      "0.2.2": {
+        "android": 3
+      },
+      "0.2.1": {
+        "android": 15
+      },
+      "0.2.0": {
+        "android": 6
+      },
+      "0.1.1": {
+        "android": 4
+      },
+      "0.1.0": {
+        "android": 2
+      },
+      "0.0.1": {
+        "android": 5
       }
     }
   }
