@@ -44,7 +44,7 @@
     img.decoding = 'async';
     img.fetchPriority = i < 9 ? 'high' : 'low';
     // Versioned URL so a refreshed background render isn't hidden behind an old browser cache entry.
-    img.src = style.image + '?v=2026-12-30.1';
+    img.src = style.image + '?v=2027-01-03.1';
     button.querySelector('.wall-caption span').textContent = style.label;
     const tile = { style, button, img, ribbonCell: manifest.indexOf(style), row: 0, col: 0, count: 0 };
     button.addEventListener('click', (e) => {

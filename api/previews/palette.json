@@ -1,0 +1,11 @@
+{
+  "id": "palette",
+  "styleId": "palette",
+  "name": "色卡",
+  "kind": "builtin",
+  "version": "2027-01-03.1",
+  "modVersion": null,
+  "width": 1200,
+  "height": 675,
+  "image": "https://dl.folia-ce.cn/styles/assets/styles/palette.jpg"
+}

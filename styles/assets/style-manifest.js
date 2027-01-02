@@ -838,5 +838,26 @@ window.FOLIA_STYLES = [
     "kind": "mod",
     "tag": "社区",
     "image": "styles/assets/styles/folium-rhyme-rap.jpg"
+  },
+  {
+    "id": "bit",
+    "label": "比特",
+    "kind": "builtin",
+    "tag": "内置",
+    "image": "styles/assets/styles/bit.jpg"
+  },
+  {
+    "id": "glacial",
+    "label": "冰凝",
+    "kind": "builtin",
+    "tag": "内置",
+    "image": "styles/assets/styles/glacial.jpg"
+  },
+  {
+    "id": "palette",
+    "label": "色卡",
+    "kind": "builtin",
+    "tag": "内置",
+    "image": "styles/assets/styles/palette.jpg"
   }
 ];
