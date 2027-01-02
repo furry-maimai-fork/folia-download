@@ -48,7 +48,7 @@
     "date": "2026.12.20",
     "publishedAt": "2026-12-20T11:11:39Z",
     "url": "https://github.com/furry-maimai-fork/folia-lite-win/releases/tag/v0.0.8",
-    "note": "修复 AI 主题云缓存延迟测试/查询被系统代理卡住而超时的问题；包含 0.0.7 的歌词、模组下载、设置页、封面/随机样式修复。",
+    "note": "修复 AI 主题主题延迟测试/查询被系统代理卡住而超时的问题；包含 0.0.7 的歌词、模组下载、设置页、封面/随机样式修复。",
     "assets": {
       "windows": "https://github.com/furry-maimai-fork/folia-lite-win/releases/download/v0.0.8/Folia-Lite-Win-Setup-v0.0.8.exe"
     },

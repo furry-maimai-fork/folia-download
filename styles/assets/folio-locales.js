@@ -397,7 +397,7 @@
     "Ubah panggung lirik menjadi wallpaper hidup: hanya visualnya, dengan latar dan adegan.",
     "Biến sân khấu lời nhạc thành hình nền động: chỉ giữ hình ảnh, hỗ trợ nền và cảnh."
   ],
-  "电脑版精简版": [
+  "Win Lite版": [
     "電腦版精簡版",
     "Windows Lite",
     "Windows Lite",
@@ -439,7 +439,7 @@
     "Gaya tidak ditemukan",
     "Không tìm thấy kiểu phù hợp"
   ],
-  "桌面版、电脑版精简版与 Android 精简版。": [
+  "桌面版、Win Lite版与 Android 精简版。": [
     "桌面版、電腦精簡版與 Android 精簡版。",
     "Desktop, Windows Lite and Android Lite.",
     "Desktop, Windows Lite dan Android Lite.",

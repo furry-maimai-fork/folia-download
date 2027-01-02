@@ -121,7 +121,7 @@
       qa('[data-version-group]').forEach((group) => {
         const channel = group.dataset.versionGroup;
         const list = versionListFor(channel);
-        const head = channel === 'lite' ? '安卓精简版最近版本' : channel === 'winlite' ? '电脑版精简版最近版本' : '桌面版最近版本';
+        const head = channel === 'lite' ? '安卓Lite版最近版本' : channel === 'winlite' ? 'Win Lite版最近版本' : '桌面版最近版本';
         group.innerHTML = `<div class="ver-head">${head}</div>` + list.map((vd) => {
           const latest = vd.v === D.latest[channel];
           const active = vd.v === state.version;
@@ -227,7 +227,7 @@
       qa('[data-sha-note]').forEach((el) => { el.textContent = unavailable ? '暂无安装包' : '校验码请去 GitHub 查看'; });
       qa('[data-dl-os]').forEach((el) => { el.textContent = isLite && !unavailable ? 'Android 安装包' : isWinLite && !unavailable ? 'Windows 单文件安装程序 EXE' : detail; });
       qa('[data-dl-channel]').forEach((el) => {
-        el.textContent = isLite ? '安卓精简版' : isWinLite ? '电脑版精简版' : (state.platform === 'ios' ? 'iOS 实验包' : '桌面完整版');
+        el.textContent = isLite ? '安卓Lite版' : isWinLite ? 'Win Lite版' : (state.platform === 'ios' ? 'iOS 实验包' : 'PC版版');
       });
       qa('[data-latest-note]').forEach((el) => {
         el.textContent = (atLatest ? '最新 ' : '') + shownVersion + ' (' + vd.date + ')';

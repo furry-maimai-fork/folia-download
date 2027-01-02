@@ -178,7 +178,7 @@ window.FOLIA = (() => {
   const winLiteVersions = [
     {
       v: '0.0.8', date: '2026.12.20', latest: true, size: '20.7 MB',
-      note: '修复 AI 主题云缓存 / 测延迟被系统代理卡超时（改直连）；含 0.0.7 的 PlayerCap 歌词恢复、模组下载、设置页点空白、封面同步与安卓 2.3.7 随机样式同步。',
+      note: '修复 AI 主题主题 / 测延迟被系统代理卡超时（改直连）；含 0.0.7 的 PlayerCap 歌词恢复、模组下载、设置页点空白、封面同步与安卓 2.3.7 随机样式同步。',
     },
     {
       v: '0.0.7', date: '2026.12.20', latest: false, size: '20.7 MB',
@@ -318,9 +318,9 @@ window.FOLIA = (() => {
       url: `${MARKET}/downloads/lizi-716-walking-line-1.0.0.zip`,
     },
     {
-      id: 'cloud-cache', name: '云缓存供应商', en: 'CLOUD CACHE', version: '0.1.2', author: 'furry-maimai-fork',
+      id: 'cloud-cache', name: '主题供应商', en: 'CLOUD CACHE', version: '0.1.2', author: 'furry-maimai-fork',
       category: 'AI', size: '395 KB', accent: '#8ec5ff', preview: 'assets/mods/cloud-cache.webp',
-      desc: '把 Folia 的 AI 主题请求接到本地：先查共享云缓存，命中直接返回；未命中再转发到你自己的 OpenAI 兼容上游，并可按需把生成结果回传云端。',
+      desc: '把 Folia 的 AI 主题请求接到本地：先查共享主题，命中直接返回；未命中再转发到你自己的 OpenAI 兼容上游，并可按需把生成结果回传云端。',
       url: `${MARKET}/downloads/cloud-cache-0.1.2.zip`,
     },
     {
