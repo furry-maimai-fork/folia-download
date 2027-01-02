@@ -15,7 +15,11 @@ window.FOLIA = (() => {
 
   const mainVersions = [
     {
-      v: '0.8.6', date: '2026.12.26', latest: true, size: '258.2 MB',
+      v: '0.8.7', date: '2027.01.02', latest: true, size: '264.6 MB',
+      note: '修复 Windows 上登录 YouTube Music 时误报「浏览器意外关闭」。',
+    },
+    {
+      v: '0.8.6', date: '2026.12.26', latest: false, size: '258.2 MB',
       note: '修好了莫奈连续切歌时封面停滞或空白的问题；还修复了 QQ 音乐歌单简介换行、生僻字或 Emoji 歌单名可能导致 Navi 黑屏的问题。',
     },
     {
@@ -40,7 +44,11 @@ window.FOLIA = (() => {
   ];
   const liteVersions = [
     {
-      v: '3.0.0', date: '2026.12.27', latest: true, size: '15.2 MB',
+      v: '3.1.0', date: '2027.01.02', latest: true, size: '21.2 MB',
+      note: '删除 AI 主题、云缓存与标题清洗，新增本地推理关键词着色、比特/冰凝/色卡三种歌词样式和模组下架提示；修复纯音乐时桌面壁纸消失及手动搜索歌词时切换歌曲导致界面关闭的问题。',
+    },
+    {
+      v: '3.0.0', date: '2026.12.27', latest: false, size: '15.2 MB',
       note: '整体性能与稳定性提升：歌词匹配后继续跨源补全逐字、翻译和罗马音，支持外部歌词 API 逐字补全；优化后台资源占用、歌词缓存与 FIA 编辑器，修复设置导入与 GeckoView 兼容问题。',
     },
     {
@@ -426,12 +434,12 @@ window.FOLIA = (() => {
   return {
     mainVersions, liteVersions, winLiteVersions, kotlinVersions, mods, platformMeta, fileFor,
     mainRepo: MAIN_REPO, liteRepo: LITE_REPO, winLiteRepo: WINLITE_REPO, kotlinRepo: KOTLIN_REPO, iosRepo: IOS_REPO, market: MARKET,
-    latest: { main: '0.8.6', lite: '3.0.0', winlite: '0.0.8', kotlin: '0.2.2', ios: IOS_VERSION },
+    latest: { main: '0.8.7', lite: '3.1.0', winlite: '0.0.8', kotlin: '0.2.2', ios: IOS_VERSION },
     assets: {},
     downloads: {},
-    limits: { main: '258.2 MB', lite: '15.2 MB', winlite: '20.7 MB', kotlin: '19.5 MB' },
+    limits: { main: '264.6 MB', lite: '21.2 MB', winlite: '20.7 MB', kotlin: '19.5 MB' },
     sizes: {
-      windows: '258.2 MB', macos: '287.2 MB', linux: '258.6 MB', android: '15.2 MB', gecko: '189.8 MB',
+      windows: '264.6 MB', macos: '293.7 MB', linux: '265.0 MB', android: '21.2 MB', gecko: '195.9 MB',
       winlite: '20.7 MB', kotlin: '19.5 MB', ios: '110.2 MB', harmony: '—',
     },
   };
