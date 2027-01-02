@@ -24,7 +24,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 - 在「界面」里选择「安卓Lite版」或横向滑动切换版本。演示在左侧手机画面内播放，点画面从当前进度放大，点「实机演示」从头观看。可用 `index.html?embed=demo#lite` 直接打开演示。
 - 放大后可暂停、回放、拖动时间轴或直接点四个步骤。进度条获得焦点时，左右键可前后跳一秒。下方收录首次使用步骤与歌词无法显示时的排查方法。
 - 菜单可切换语言和明暗主题。系统启用「减少动态效果」时，视频由用户手动播放。
-- 下载区提供桌面版、Win Lite版、安卓Lite版和历史发行包入口，保留系统识别、镜像选择、iOS 实验包提示、模组筛选和交流群入口。
+- 下载区提供桌面版、Win Lite版、安卓Lite版、安卓KT版和历史发行包入口，保留系统识别、镜像选择、iOS 实验包提示、模组筛选和交流群入口。
 
 ### 国际化占位符
 
@@ -85,7 +85,7 @@ node scripts/sync-market.cjs
 
 ## 版本同步与发布
 
-普通 HTTP 访问会使用项目快照并查询 GitHub Releases。发行信息来自 [Folia 桌面版](https://github.com/chthollyphile/folia-major/releases)、[安卓Lite版](https://github.com/furry-maimai-fork/folia-lite/releases) 和 [Win Lite版](https://github.com/furry-maimai-fork/folia-lite-win/releases)。安装包由上游发行页提供。另见 [模组目录](https://folium-compound.cielaniska.top/catalog.json) 和 [使用指南](https://folia-site.cielaniska.top/guide/)。
+普通 HTTP 访问会使用项目快照并查询 GitHub Releases。发行信息来自 [Folia 桌面版](https://github.com/chthollyphile/folia-major/releases)、[安卓Lite版](https://github.com/furry-maimai-fork/folia-lite/releases)、[Win Lite版](https://github.com/furry-maimai-fork/folia-lite-win/releases) 和 [安卓KT版](https://github.com/yue784/Folia-kotlin-android/releases)。安装包由上游发行页提供。另见 [模组目录](https://folium-compound.cielaniska.top/catalog.json) 和 [使用指南](https://folia-site.cielaniska.top/guide/)。
 
 原项目的 `.github/workflows/sync-releases.yml` 设定在每小时第 17 分钟同步，支持手动触发。工作流在快照有变化时提交 `data/releases.json`。在本地已登录 GitHub CLI 的环境中，可运行以下命令更新快照。
 

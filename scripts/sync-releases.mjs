@@ -122,6 +122,22 @@ const winLiteRelease = (release) => {
   };
 };
 
+const kotlinRelease = (release) => {
+  const tag = String(release.tag_name || '').replace(/^v/, '');
+  const assets = release.assets || [];
+  const android = asset(assets, (name) => name.endsWith('.apk'));
+  return {
+    tag,
+    date: String(release.published_at || '').slice(0, 10).replaceAll('-', '.'),
+    publishedAt: release.published_at,
+    url: release.html_url,
+    note: summaryFromBody(release.body),
+    assets: { android: android?.browser_download_url || null },
+    sizes: { android: formatSize(android?.size) },
+    downloads: { android: Number(android?.download_count || 0) },
+  };
+};
+
 /** 每个版本自己的下载次数：版本选择器切到旧版本时，计数要跟着换。 */
 const collectDownloads = (releases, pick) => {
   const out = {};
@@ -138,12 +154,14 @@ const collectDownloads = (releases, pick) => {
 const main = await latestRelease('chthollyphile/folia-major');
 const lite = await latestRelease('furry-maimai-fork/folia-lite');
 const winlite = await latestRelease('furry-maimai-fork/folia-lite-win');
+const kotlin = await latestRelease('yue784/Folia-kotlin-android');
 const payload = {
   generatedAt: new Date().toISOString(),
   source: 'GitHub Releases API',
   main: mainRelease(main),
   lite: liteRelease(lite),
   winlite: winLiteRelease(winlite),
+  kotlin: kotlinRelease(kotlin),
   // 版本选择器用：{ lite: { '2.1.2': { android, gecko } }, main: { '0.8.3': { windows } } }
   downloadsByVersion: {
     main: collectDownloads(await allReleases('chthollyphile/folia-major'), (assets) => {
@@ -163,6 +181,10 @@ const payload = {
       const inst = assets.find((item) => String(item.name).endsWith('.exe') && /setup/i.test(item.name));
       return inst ? { windows: Number(inst.download_count || 0) } : null;
     }),
+    kotlin: collectDownloads(await allReleases('yue784/Folia-kotlin-android'), (assets) => {
+      const apk = assets.find((item) => String(item.name).endsWith('.apk'));
+      return apk ? { android: Number(apk.download_count || 0) } : null;
+    }),
   },
 };
 
@@ -172,7 +194,7 @@ await mkdir(dirname(OUT), { recursive: true });
 // run would create an empty daily commit.
 try {
   const previous = JSON.parse(await readFile(OUT, 'utf8'));
-  const fingerprint = (value) => JSON.stringify({ source: value.source, main: value.main, lite: value.lite, winlite: value.winlite, downloadsByVersion: value.downloadsByVersion });
+  const fingerprint = (value) => JSON.stringify({ source: value.source, main: value.main, lite: value.lite, winlite: value.winlite, kotlin: value.kotlin, downloadsByVersion: value.downloadsByVersion });
   if (fingerprint(previous) === fingerprint(payload)) {
     payload.generatedAt = previous.generatedAt;
   }
@@ -182,4 +204,4 @@ try {
 
 await writeFile(OUT, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
 console.log(`[sync] ${payload.main.tag} / ${payload.lite.tag} -> ${OUT}`);
-console.log(`[sync] winlite ${payload.winlite.tag} -> ${OUT}`);
+console.log(`[sync] winlite ${payload.winlite.tag} / kotlin ${payload.kotlin.tag} -> ${OUT}`);

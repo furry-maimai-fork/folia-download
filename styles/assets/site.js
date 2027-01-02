@@ -326,30 +326,42 @@
   let currentArchive = 'main';
 
   const platformLabel = (channel) =>
-    channel === 'lite' ? 'Android APK' : channel === 'winlite' ? 'Windows EXE' : 'Windows EXE';
+    (channel === 'lite' || channel === 'kotlin')
+      ? 'Android APK'
+      : channel === 'winlite' ? 'Windows EXE' : 'Windows EXE';
 
   const renderArchive = (channel) => {
     if (!table) return;
     currentArchive = channel;
     const list =
-      (channel === 'lite' ? D.liteVersions : channel === 'winlite' ? D.winLiteVersions : D.mainVersions).slice(0, 5);
+      (channel === 'lite'
+        ? D.liteVersions
+        : channel === 'winlite'
+          ? D.winLiteVersions
+          : channel === 'kotlin'
+            ? D.kotlinVersions
+            : D.mainVersions).slice(0, 5);
     if (archiveLink) {
       archiveLink.href =
-        channel === 'lite'
-          ? D.liteRepo + '/releases'
-          : channel === 'winlite'
-            ? D.winLiteRepo + '/releases'
-            : D.mainRepo + '/releases';
+        channel === 'kotlin'
+          ? D.kotlinRepo + '/releases'
+          : channel === 'lite'
+            ? D.liteRepo + '/releases'
+            : channel === 'winlite'
+              ? D.winLiteRepo + '/releases'
+              : D.mainRepo + '/releases';
     }
     if (archiveHint) archiveHint.textContent = platformLabel(channel);
     table.innerHTML = list
       .map((ver) => {
         const url =
-          channel === 'lite'
-            ? D.fileFor('lite', 'android', ver.v)
-            : channel === 'winlite'
-              ? D.fileFor('winlite', 'windows', ver.v)
-              : D.fileFor('main', 'windows', ver.v);
+          channel === 'kotlin'
+            ? D.fileFor('kotlin', 'android', ver.v)
+            : channel === 'lite'
+              ? D.fileFor('lite', 'android', ver.v)
+              : channel === 'winlite'
+                ? D.fileFor('winlite', 'windows', ver.v)
+                : D.fileFor('main', 'windows', ver.v);
         return `<a class="archive-row${ver.latest ? ' is-latest' : ''}" href="${esc(url)}">
         <span class="ar-version">${esc(ver.v)}${ver.latest ? '<i>最新</i>' : ''}</span>
         <span class="ar-date">${esc(ver.date)}</span>

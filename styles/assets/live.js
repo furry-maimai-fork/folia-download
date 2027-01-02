@@ -9,6 +9,7 @@
     main: 'chthollyphile/folia-major',
     lite: 'furry-maimai-fork/folia-lite',
     winlite: 'furry-maimai-fork/folia-lite-win',
+    kotlin: 'yue784/Folia-kotlin-android',
   };
 
   const setStatus = (text, state) => {
@@ -31,6 +32,15 @@
       }
       return;
     }
+    // Kotlin 原生版和安卓精简版都产出 APK：体积单独存到 sizes.kotlin，
+    // 避免覆盖 D.sizes.android（否则安卓精简版会显示成 Kotlin 的体积）。
+    if (channel === 'kotlin') {
+      if (sizes.android) {
+        D.sizes.kotlin = sizes.android;
+        D.limits.kotlin = sizes.android;
+      }
+      return;
+    }
     const keys = channel === 'lite' ? ['android', 'gecko'] : ['windows', 'macos', 'linux'];
     keys.forEach((key) => {
       if (sizes[key]) D.sizes[key] = sizes[key];
@@ -44,12 +54,17 @@
     const version = String(rel.tag).replace(/^v/, '');
     const isLite = channel === 'lite';
     const isWinLite = channel === 'winlite';
-    const list = isWinLite ? D.winLiteVersions : isLite ? D.liteVersions : D.mainVersions;
-    const size = isWinLite
-      ? (rel.sizes && rel.sizes.windows) || D.limits.winlite
-      : isLite
-        ? (rel.sizes && rel.sizes.android) || D.limits.lite
-        : (rel.sizes && rel.sizes.windows) || D.limits.main;
+    const isKotlin = channel === 'kotlin';
+    const list = isKotlin
+      ? D.kotlinVersions
+      : isWinLite ? D.winLiteVersions : isLite ? D.liteVersions : D.mainVersions;
+    const size = isKotlin
+      ? (rel.sizes && rel.sizes.android) || D.limits.kotlin
+      : isWinLite
+        ? (rel.sizes && rel.sizes.windows) || D.limits.winlite
+        : isLite
+          ? (rel.sizes && rel.sizes.android) || D.limits.lite
+          : (rel.sizes && rel.sizes.windows) || D.limits.main;
 
     D.latest[channel] = version;
     D.assets[channel] = rel.assets || {};
@@ -157,6 +172,13 @@
         downloads.windows = Number(asset.download_count || 0);
         return;
       }
+      if (channel === 'kotlin') {
+        if (!name.endsWith('.apk')) return;
+        assets.android = url;
+        sizes.android = formatSize(asset.size);
+        downloads.android = Number(asset.download_count || 0);
+        return;
+      }
       // 同一个 Release 里还有 arm64 / aarch64 的包。只按后缀取最后一个，
       // 会把 amd64 的 Linux 安装包换成 arm64 的；每种平台按文件名精确匹配。
       if (name.endsWith('.exe')) {
@@ -217,6 +239,7 @@
     applyRelease('main', data.main);
     if (data.lite && data.lite.tag) applyRelease('lite', data.lite);
     if (data.winlite && data.winlite.tag) applyRelease('winlite', data.winlite);
+    if (data.kotlin && data.kotlin.tag) applyRelease('kotlin', data.kotlin);
     updatePageMeta(data);
     return data;
   };
@@ -241,12 +264,12 @@
       setStatus('正在直接检测 GitHub 最新版…', 'is-loading');
     }
 
-    const results = await Promise.allSettled([fetchLatest('main'), fetchLatest('lite'), fetchLatest('winlite')]);
+    const results = await Promise.allSettled([fetchLatest('main'), fetchLatest('lite'), fetchLatest('winlite'), fetchLatest('kotlin')]);
     let liveCount = 0;
     let mainDate = snapshot?.main?.date || D.mainVersions[0].date;
     results.forEach((result, index) => {
       if (result.status !== 'fulfilled') return;
-      const channel = index === 0 ? 'main' : index === 1 ? 'lite' : 'winlite';
+      const channel = ['main', 'lite', 'winlite', 'kotlin'][index];
       const rel = result.value;
       if (!rel?.tag) return;
       liveCount += 1;
