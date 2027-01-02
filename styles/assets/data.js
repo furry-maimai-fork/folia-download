@@ -3,9 +3,11 @@ window.FOLIA = (() => {
   const MAIN_BASE = 'https://github.com/chthollyphile/folia-major/releases/download';
   const LITE_BASE = 'https://github.com/furry-maimai-fork/folia-lite/releases/download';
   const WINLITE_BASE = 'https://github.com/furry-maimai-fork/folia-lite-win/releases/download';
+  const KOTLIN_BASE = 'https://github.com/yue784/Folia-kotlin-android/releases/download';
   const MAIN_REPO = 'https://github.com/chthollyphile/folia-major';
   const LITE_REPO = 'https://github.com/furry-maimai-fork/folia-lite';
   const WINLITE_REPO = 'https://github.com/furry-maimai-fork/folia-lite-win';
+  const KOTLIN_REPO = 'https://github.com/yue784/Folia-kotlin-android';
   const IOS_REPO = 'https://github.com/furry-maimai-fork/folia-sonnet';
   const IOS_VERSION = '0.8.4.8';
   const IOS_DOWNLOAD_BASE = `${IOS_REPO}/releases/download/${IOS_VERSION}`;
@@ -210,6 +212,33 @@ window.FOLIA = (() => {
     },
   ];
 
+  const kotlinVersions = [
+    {
+      v: '0.2.2', date: '2027.01.01', latest: true, size: '19.5 MB',
+      note: '对齐 folia-major 0.8.6 的全局动效、控制栏与歌词样式（米偌、网格、墙面），修复浮名歌词 KRC 词区间为空时闪退。',
+    },
+    {
+      v: '0.2.1', date: '2026.12.25', latest: false, size: '57.4 MB',
+      note: '对齐 major 歌词生态并复刻主题乐园与封面取色主题；播放页、网格与墙面布局同步上游，修复播放/暂停延迟与歌词慢一拍。',
+    },
+    {
+      v: '0.2.0', date: '2026.12.16', latest: false, size: '51.1 MB',
+      note: '补齐本地歌词识别与歌词设置；纯 Kotlin 移植花火、莫奈、镜台、调谐、凝彩等逐字歌词样式并完成横竖屏适配。',
+    },
+    {
+      v: '0.1.1', date: '2026.12.12', latest: false, size: '41.1 MB',
+      note: '新增智能混音、双实例交叉淡化、统一音频时钟与探索页/私有歌单；修复登录/搜索布局和前台服务崩溃。',
+    },
+    {
+      v: '0.1.0', date: '2026.12.11', latest: false, size: '41.0 MB',
+      note: '测试版：支持 Folia ↔ Lite 联动与实时频谱旁路，降低轮询与缓存功耗，需与 Lite 1.2.3 配套使用。',
+    },
+    {
+      v: '0.0.1', date: '2026.12.10', latest: false, size: '2.7 MB',
+      note: '首个原生版：网格与 Bravais 主题、Media3 ExoPlayer 播放引擎、三平台登录与在线歌单、十段均衡器。',
+    },
+  ];
+
   const fileFor = (channel, platform, v) => {
     const live = window.FOLIA && window.FOLIA.assets && window.FOLIA.assets[channel];
     if (live && v === window.FOLIA.latest[channel] && live[platform]) return live[platform];
@@ -218,6 +247,9 @@ window.FOLIA = (() => {
     }
     if (channel === 'winlite') {
       return `${WINLITE_BASE}/v${v}/Folia-Lite-Win-Setup-v${v}.exe`;
+    }
+    if (channel === 'kotlin') {
+      return `${KOTLIN_BASE}/v${v}/folia-v${v}.apk`;
     }
     const map = {
       windows: `${MAIN_BASE}/v${v}/Folia-Setup-${v}.exe`,
@@ -398,15 +430,15 @@ window.FOLIA = (() => {
   ];
 
   return {
-    mainVersions, liteVersions, winLiteVersions, mods, platformMeta, fileFor,
-    mainRepo: MAIN_REPO, liteRepo: LITE_REPO, winLiteRepo: WINLITE_REPO, iosRepo: IOS_REPO, market: MARKET,
-    latest: { main: '0.8.6', lite: '3.0.0', winlite: '0.0.8', ios: IOS_VERSION },
+    mainVersions, liteVersions, winLiteVersions, kotlinVersions, mods, platformMeta, fileFor,
+    mainRepo: MAIN_REPO, liteRepo: LITE_REPO, winLiteRepo: WINLITE_REPO, kotlinRepo: KOTLIN_REPO, iosRepo: IOS_REPO, market: MARKET,
+    latest: { main: '0.8.6', lite: '3.0.0', winlite: '0.0.8', kotlin: '0.2.2', ios: IOS_VERSION },
     assets: {},
     downloads: {},
-    limits: { main: '258.2 MB', lite: '15.2 MB', winlite: '20.7 MB' },
+    limits: { main: '258.2 MB', lite: '15.2 MB', winlite: '20.7 MB', kotlin: '19.5 MB' },
     sizes: {
       windows: '258.2 MB', macos: '287.2 MB', linux: '258.6 MB', android: '15.2 MB', gecko: '189.8 MB',
-      winlite: '20.7 MB', ios: '110.2 MB', harmony: '—',
+      winlite: '20.7 MB', kotlin: '19.5 MB', ios: '110.2 MB', harmony: '—',
     },
   };
 })();
