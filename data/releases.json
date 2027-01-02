@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T13:47:29.800Z",
+  "generatedAt": "2027-01-02T15:25:37.742Z",
   "source": "GitHub Releases API",
   "main": {
     "tag": "0.8.6",
@@ -21,7 +21,7 @@
       "linux": "258.6 MB"
     },
     "downloads": {
-      "windows": 61606
+      "windows": 62846
     }
   },
   "lite": {
@@ -39,8 +39,8 @@
       "gecko": "189.8 MB"
     },
     "downloads": {
-      "android": 4036,
-      "gecko": 466
+      "android": 4201,
+      "gecko": 471
     }
   },
   "winlite": {
@@ -48,7 +48,7 @@
     "date": "2026.12.20",
     "publishedAt": "2026-12-20T11:11:39Z",
     "url": "https://github.com/furry-maimai-fork/folia-lite-win/releases/tag/v0.0.8",
-    "note": "修复 AI 主题主题延迟测试/查询被系统代理卡住而超时的问题；包含 0.0.7 的歌词、模组下载、设置页、封面/随机样式修复。",
+    "note": "修复 AI 主题云缓存延迟测试/查询被系统代理卡住而超时的问题；包含 0.0.7 的歌词、模组下载、设置页、封面/随机样式修复。",
     "assets": {
       "windows": "https://github.com/furry-maimai-fork/folia-lite-win/releases/download/v0.0.8/Folia-Lite-Win-Setup-v0.0.8.exe"
     },
@@ -72,28 +72,28 @@
       "android": "19.5 MB"
     },
     "downloads": {
-      "android": 3
+      "android": 11
     }
   },
   "downloadsByVersion": {
     "main": {
       "limo": {
-        "windows": 172
+        "windows": 194
       },
       "0.8.6": {
-        "windows": 61606
+        "windows": 62846
       },
       "0.8.5": {
-        "windows": 757
+        "windows": 762
       },
       "0.8.4": {
-        "windows": 120426
+        "windows": 120430
       },
       "0.8.3": {
-        "windows": 2818
+        "windows": 2820
       },
       "0.8.2": {
-        "windows": 199733
+        "windows": 199858
       },
       "0.8.1": {
         "windows": 2156
@@ -105,13 +105,13 @@
         "windows": 11925
       },
       "cielo": {
-        "windows": 1128
+        "windows": 1130
       },
       "0.7.29": {
         "windows": 78212
       },
       "0.7.28": {
-        "windows": 70048
+        "windows": 70066
       },
       "0.7.27": {
         "windows": 55873
@@ -141,10 +141,10 @@
         "windows": 81010
       },
       "0.7.21": {
-        "windows": 94649
+        "windows": 94650
       },
       "0.7.20": {
-        "windows": 80028
+        "windows": 80032
       },
       "0.7.19": {
         "windows": 42713
@@ -153,13 +153,13 @@
         "windows": 94528
       },
       "0.7.17": {
-        "windows": 49814
+        "windows": 49826
       },
       "0.7.16": {
         "windows": 17317
       },
       "0.7.15": {
-        "windows": 8017
+        "windows": 8018
       },
       "0.7.13": {
         "windows": 29602
@@ -377,8 +377,8 @@
     },
     "lite": {
       "3.0.0": {
-        "android": 4036,
-        "gecko": 466
+        "android": 4201,
+        "gecko": 471
       },
       "2.7.0": {
         "android": 963,
@@ -413,7 +413,7 @@
         "gecko": 133
       },
       "2.3.4": {
-        "android": 136,
+        "android": 137,
         "gecko": 16
       },
       "2.3.3": {
@@ -614,7 +614,7 @@
     },
     "kotlin": {
       "0.2.2": {
-        "android": 3
+        "android": 11
       },
       "0.2.1": {
         "android": 15
