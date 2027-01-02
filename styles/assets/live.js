@@ -20,7 +20,7 @@
     });
   };
 
-  // D.sizes 是页面按当前平台取体积的扁平表。PC版版和Win Lite版的 Windows
+  // D.sizes 是页面按当前平台取体积的扁平表。PC版和Win Lite版的 Windows
   // 安装包都叫 windows，但体积不同：精简版的体积只能写进 D.sizes.winlite，
   // 不能覆盖 D.sizes.windows（否则完整版会显示成精简版的 20.7 MB）。
   const applySizes = (channel, sizes) => {

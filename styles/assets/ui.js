@@ -252,7 +252,7 @@
       qa('[data-dl-channel]').forEach((el) => {
         el.textContent = isKotlin
           ? '安卓KT版'
-          : isLite ? '安卓Lite版' : isWinLite ? 'Win Lite版' : (state.platform === 'ios' ? 'iOS 实验包' : 'PC版版');
+          : isLite ? '安卓Lite版' : isWinLite ? 'Win Lite版' : (state.platform === 'ios' ? 'iOS 实验包' : 'PC版');
       });
       qa('[data-latest-note]').forEach((el) => {
         el.textContent = (atLatest ? '最新 ' : '') + shownVersion + ' (' + vd.date + ')';
